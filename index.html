@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en" class="booting" style="--boot-bg:#141018;--boot-accent:#ffcc33;--boot-ink:#c9b8a2;--boot-title:'Waking up…'">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#141018" />
+  <meta name="description" content="Uno Games — card games in the browser: Uno, No Mercy, Flip and Switchback. Solo vs bots or with friends by room code." />
+  <title>Uno Games</title>
+  <link rel="stylesheet" href="shared/boot.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23141018'/><rect x='12' y='12' width='34' height='34' rx='8' fill='%23ffcc33'/><rect x='54' y='12' width='34' height='34' rx='8' fill='%23c41e3a'/><rect x='12' y='54' width='34' height='34' rx='8' fill='%232e8b3a'/><rect x='54' y='54' width='34' height='34' rx='8' fill='%231b5eaa'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #f6efe4;
+      --muted: #c9b8a2;
+      --felt: #141018;
+      --tile: #1e1814;
+      --line: #3a322c;
+      --gold: #ffcc33;
+      --red: #c41e3a;
+      --green: #2e8b3a;
+      --blue: #1b5eaa;
+      --safe: env(safe-area-inset-top, 0px);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      font-family: Fredoka, "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--ink);
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, #3a2418 0%, transparent 55%),
+        radial-gradient(circle at 8% 18%, #ffcc3322 0 42px, transparent 43px),
+        radial-gradient(circle at 92% 12%, #c41e3a33 0 56px, transparent 57px),
+        radial-gradient(circle at 88% 88%, #2e8b3a28 0 70px, transparent 71px),
+        radial-gradient(circle at 10% 86%, #1b5eaa33 0 50px, transparent 51px),
+        repeating-linear-gradient(0deg, transparent 0 27px, #ffffff05 27px 28px),
+        repeating-linear-gradient(90deg, transparent 0 27px, #ffffff05 27px 28px),
+        var(--felt);
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: calc(28px + var(--safe)) 0 calc(40px + var(--safe-b));
+    }
+
+    .preview-warn {
+      background: #ffcc33;
+      color: #111;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 24px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 7px;
+      border-radius: 16px;
+      background: #0c0a0c;
+      border: 2px solid #f6efe4;
+      box-shadow: 6px 6px 0 #000;
+      flex-shrink: 0;
+    }
+    .logo i { display: block; border-radius: 5px; }
+    .logo i:nth-child(1) { background: var(--gold); }
+    .logo i:nth-child(2) { background: var(--red); }
+    .logo i:nth-child(3) { background: var(--green); }
+    .logo i:nth-child(4) { background: var(--blue); }
+
+    .brand h1 {
+      font-size: clamp(32px, 7vw, 52px);
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+    }
+    .brand p {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .jump a {
+      color: #111;
+      background: var(--gold);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 0 #9a7a12;
+    }
+    .jump a:active { transform: translateY(2px); box-shadow: 0 2px 0 #9a7a12; }
+
+    .catalog-section {
+      margin-bottom: 28px;
+    }
+    .catalog-section:last-of-type { margin-bottom: 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 2px solid var(--line);
+      background: #0c0a0c;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .toolbar .label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .view-toggle {
+      display: inline-flex;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0c0a0c;
+    }
+    .view-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .view-toggle button[aria-pressed="true"] {
+      background: var(--gold);
+      color: #111;
+    }
+    .view-toggle button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .view-ico {
+      width: 14px;
+      height: 14px;
+      display: inline-grid;
+      gap: 2px;
+    }
+    .view-ico.grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .view-ico.grid i {
+      display: block;
+      background: currentColor;
+      border-radius: 1px;
+    }
+    .view-ico.list {
+      grid-template-rows: repeat(3, 1fr);
+      align-content: stretch;
+    }
+    .view-ico.list i {
+      display: block;
+      height: 2px;
+      background: currentColor;
+      border-radius: 1px;
+      align-self: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    /* List view — compact rows */
+    .grid.list-view {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .grid.list-view a.tile,
+    .grid.list-view .tile {
+      flex-direction: row;
+      align-items: stretch;
+      min-height: 0;
+      border-radius: 16px;
+      box-shadow: 5px 5px 0 #000;
+    }
+    .grid.list-view a.tile:hover,
+    .grid.list-view a.tile:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 7px 7px 0 #000;
+    }
+    .grid.list-view .art {
+      width: 112px;
+      min-width: 112px;
+      height: auto;
+      align-self: stretch;
+    }
+    .grid.list-view .disc {
+      width: 64px;
+      height: 64px;
+      font-size: 28px;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, .2);
+    }
+    .grid.list-view .uno-oval {
+      width: 78px;
+      height: 48px;
+      box-shadow: 3px 4px 0 rgba(0, 0, 0, .22);
+    }
+    .grid.list-view .uno-oval span { font-size: 18px; }
+    .grid.list-view .soon-mark {
+      font-size: 11px;
+      padding: 6px 10px;
+      letter-spacing: 0.08em;
+    }
+    .grid.list-view .body {
+      padding: 12px 14px;
+      gap: 6px;
+      min-width: 0;
+      justify-content: center;
+    }
+    .grid.list-view .body h2 { font-size: 22px; }
+    .grid.list-view .body p {
+      font-size: 13px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .grid.list-view .tags { gap: 4px; }
+    .grid.list-view .tag { font-size: 11px; padding: 3px 7px; }
+    .grid.list-view .play {
+      margin-top: 4px;
+      width: auto;
+      align-self: flex-start;
+      padding: 8px 14px;
+      font-size: 13px;
+      box-shadow: 0 3px 0 #9a7a12;
+    }
+    @media (max-width: 520px) {
+      .grid.list-view .art {
+        width: 88px;
+        min-width: 88px;
+      }
+      .grid.list-view .body p { -webkit-line-clamp: 2; }
+    }
+
+    a.tile,
+    .tile {
+      display: flex;
+      flex-direction: column;
+      color: inherit;
+      text-decoration: none;
+      background: var(--tile);
+      border: 2px solid #f6efe4;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 8px 8px 0 #000;
+    }
+    a.tile { cursor: pointer; }
+    a.tile:hover,
+    a.tile:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 12px 12px 0 #000;
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+    a.tile:active {
+      transform: translateY(2px);
+      box-shadow: 4px 4px 0 #000;
+    }
+    .tile.soon {
+      border-style: dashed;
+      border-color: var(--line);
+      box-shadow: none;
+      opacity: 0.72;
+    }
+
+    .art {
+      height: 168px;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+    .art.dobble {
+      background:
+        radial-gradient(circle 28px at 12% 22%, #ff2d3a 99%, transparent 100%),
+        radial-gradient(circle 22px at 88% 18%, #00c2ff 99%, transparent 100%),
+        radial-gradient(circle 34px at 82% 78%, #7bff3a 99%, transparent 100%),
+        radial-gradient(circle 18px at 16% 76%, #ff7a00 99%, transparent 100%),
+        #ffcc33;
+    }
+    .art.uno {
+      background: radial-gradient(ellipse at center, #3caf58 0%, #1f7a38 58%, #14602c 100%);
+    }
+    .art.unonomercy {
+      background:
+        radial-gradient(ellipse at 50% 40%, #5a1018 0%, transparent 55%),
+        linear-gradient(160deg, #2a060c 0%, #0a0204 70%);
+    }
+    .art.unoflip {
+      background: linear-gradient(120deg, #3caf58 0 50%, #3b0764 50%);
+    }
+    .art.switchback {
+      background:
+        linear-gradient(45deg, #ffd100 0 18%, transparent 18%),
+        repeating-linear-gradient(135deg, #ffffff10 0 8px, transparent 8px 16px),
+        linear-gradient(150deg, #2f56c9 0%, #14276b 100%);
+    }
+    .art.switchback .sb-mark {
+      width: 64px; height: 64px;
+      border-radius: 14%;
+      background: #fff;
+      transform: rotate(45deg);
+      display: grid; place-items: center;
+      box-shadow: 0 0 0 4px #ffd10088;
+    }
+    .art.switchback .sb-mark span {
+      transform: rotate(-45deg);
+      font: 900 22px/1 Impact, "Arial Black", sans-serif;
+      color: #14276b;
+    }
+    .art.cubestacc {
+      background:
+        radial-gradient(circle at 30% 40%, #5eead466 0 40px, transparent 41px),
+        linear-gradient(145deg, #1a5a94 0%, #0b3d6e 55%, #062438 100%);
+    }
+    .art.bullet {
+      background:
+        radial-gradient(circle at 50% 55%, #d4a57433 0 50px, transparent 51px),
+        linear-gradient(160deg, #3d2817 0%, #1a1008 60%, #0c0806 100%);
+    }
+    .art.lastevidence {
+      background: #12141c url(assets/lastevidence/house.webp) center 35% / cover no-repeat;
+    }
+    .art.soon {
+      background: repeating-linear-gradient(-32deg, #1a1612 0 12px, #241e18 12px 24px);
+    }
+
+    .disc {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #1b1b1b;
+      display: grid;
+      place-items: center;
+      font-size: 46px;
+      box-shadow: 5px 6px 0 rgba(0, 0, 0, .22);
+    }
+
+    .uno-oval {
+      width: 132px;
+      height: 82px;
+      border-radius: 50%;
+      background: #111;
+      transform: rotate(-22deg);
+      display: grid;
+      place-items: center;
+      box-shadow: 6px 8px 0 rgba(0, 0, 0, .28);
+      position: relative;
+    }
+    .uno-oval::after {
+      content: "";
+      position: absolute;
+      inset: 8%;
+      background: var(--red);
+      border-radius: 50%;
+    }
+    .uno-oval span {
+      position: relative;
+      z-index: 1;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-style: italic;
+      font-size: 34px;
+      color: var(--gold);
+      text-shadow: -2px -2px 0 #111, 2px -2px 0 #111, -2px 2px 0 #111, 2px 2px 0 #111;
+    }
+
+    .soon-mark {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 2px dashed var(--line);
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: #0c0a0c;
+    }
+
+    .body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .body h2 {
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .body p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #0c0a0c;
+      color: var(--gold);
+      border: 1px solid #5a4a28;
+    }
+
+    .play {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #111;
+      background: var(--gold);
+      box-shadow: 0 4px 0 #9a7a12;
+    }
+    .tile.soon .play {
+      background: #2a2420;
+      color: var(--muted);
+      box-shadow: none;
+    }
+
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      justify-content: space-between;
+    }
+    footer a {
+      color: var(--gold);
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
+
+    .warmup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(10, 8, 8, .78);
+    }
+    .warmup.show { display: flex; }
+    .warmup-card {
+      width: min(360px, 100%);
+      background: #1e1814;
+      color: var(--ink);
+      border: 2px solid #f6efe4;
+      border-radius: 20px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 8px 8px 0 #000;
+    }
+    .warmup-spin {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 14px;
+      border: 4px solid #3a322c;
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: warmup-spin .8s linear infinite;
+    }
+    @keyframes warmup-spin { to { transform: rotate(360deg); } }
+    .warmup-card b { display: block; font-size: 18px; margin-bottom: 8px; }
+    .warmup-card p { color: var(--muted); font-size: 14px; line-height: 1.4; }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 24px, 1080px); }
+      .art { height: 148px; }
+      .logo { width: 56px; height: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="warmup" class="warmup" aria-live="polite">
+    <div class="warmup-card">
+      <div class="warmup-spin" aria-hidden="true"></div>
+      <b id="warmup-title">Opening the game…</b>
+      <p id="warmup-text">The site may be asleep. Wait here — don’t tap again.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div>
+          <h1>Uno Games</h1>
+          <p>Shedding card games. Open a table and play.</p>
+        </div>
+      </div>
+      <div class="meta">
+        <span class="chip">No install</span>
+        <span class="chip">No account</span>
+        <span class="chip">Friends via room code</span>
+      </div>
+    </header>
+
+    <nav class="jump" aria-label="Quick links">
+      <a href="Switchback.html">Switchback</a>
+      <a href="unoflip.html">Flip</a>
+      <a href="Uno.html">Uno</a>
+      <a href="UnoNoMercy.html">No Mercy</a>
+    </nav>
+
+    <div class="toolbar">
+      <span class="label">Catalog</span>
+      <div class="view-toggle" role="group" aria-label="Catalog layout">
+        <button type="button" id="view-grid" aria-pressed="true" title="Grid view">
+          <span class="view-ico grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          Grid
+        </button>
+        <button type="button" id="view-list" aria-pressed="false" title="List view">
+          <span class="view-ico list" aria-hidden="true"><i></i><i></i><i></i></span>
+          List
+        </button>
+      </div>
+    </div>
+
+    <section class="catalog-section" aria-labelledby="main-games-title">
+      <div class="section-head">
+        <h2 id="main-games-title">Main games</h2>
+        <p>Uno · No Mercy · Flip · Switchback</p>
+      </div>
+      <main class="grid" id="game-catalog">
+        <a class="tile" href="Switchback.html">
+          <div class="art switchback" aria-hidden="true">
+            <div class="sb-mark"><span>SB</span></div>
+          </div>
+          <div class="body">
+            <h2>Switchback</h2>
+            <p>Two-sided cards. While your power is on, play a card's other side: a new colour, Skip All, Target +4. Flip icons recharge you.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Power cards</span>
+              <span class="tag">Max 8 players</span>
+            </div>
+            <span class="play">Play Switchback</span>
+          </div>
+        </a>
+
+        <a class="tile" href="unoflip.html">
+          <div class="art unoflip" aria-hidden="true">
+            <div class="uno-oval"><span>FLIP</span></div>
+          </div>
+          <div class="body">
+            <h2>Flip</h2>
+            <p>Same table as Uno, plus a Flip card. Light and dark sides, +1 / +5, skip everyone.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Flip</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play Flip</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html">
+          <div class="art uno" aria-hidden="true">
+            <div class="uno-oval"><span>UNO</span></div>
+          </div>
+          <div class="body">
+            <h2>Uno</h2>
+            <p>Match color or number. Stack +2 and +4, call UNO, play with voice at the table.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Voice</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play Uno</span>
+          </div>
+        </a>
+
+        <a class="tile" href="UnoNoMercy.html">
+          <div class="art unonomercy" aria-hidden="true">
+            <div class="uno-oval"><span>NM</span></div>
+          </div>
+          <div class="body">
+            <h2>UNO No Mercy</h2>
+            <p>Stack +2/+4/+6/+10, swap on 7s, Discard All, Color Roulette. Hit 25 cards and you’re out.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Mercy rule</span>
+              <span class="tag">Max 6 players</span>
+            </div>
+            <span class="play">Play No Mercy</span>
+          </div>
+        </a>
+      </main>
+    </section>
+
+    <section class="catalog-section" aria-labelledby="soon-games-title">
+      <div class="section-head">
+        <h2 id="soon-games-title">Coming soon</h2>
+        <p>More one-file games</p>
+      </div>
+      <div class="grid" id="soon-catalog">
+        <div class="tile soon">
+          <div class="art soon" aria-hidden="true">
+            <span class="soon-mark">Soon</span>
+          </div>
+          <div class="body">
+            <h2>More games</h2>
+            <p>Party and reaction titles will land here the same way: one HTML file, open and play.</p>
+            <div class="tags">
+              <span class="tag">Coming soon</span>
+            </div>
+            <span class="play">Not playable yet</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Host anywhere static. Rooms stay in the browser.</span>
+      <span>
+        <a href="docs/Switchback.md">Switchback notes</a>
+        ·
+        <a href="docs/UnoFlip.md">Flip notes</a>
+        ·
+        <a href="docs/Uno.md">Uno notes</a>
+        ·
+        <a href="docs/UnoNoMercy.md">No Mercy notes</a>
+      </span>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      document.documentElement.classList.remove("booting");
+      var proto = location.protocol;
+      if (proto === "blob:" || proto.indexOf("vscode") === 0) {
+        var bar = document.createElement("div");
+        bar.className = "preview-warn";
+        bar.textContent = "This editor preview cannot open the other game files. Open index.html in Safari or Chrome instead.";
+        var wrap = document.querySelector(".wrap");
+        wrap.insertBefore(bar, wrap.firstChild);
+      }
+
+      var VIEW_KEY = "minigames-hub-view";
+      var catalog = document.getElementById("game-catalog");
+      var btnGrid = document.getElementById("view-grid");
+      var btnList = document.getElementById("view-list");
+      function setView(mode) {
+        var list = mode === "list";
+        catalog.classList.toggle("list-view", list);
+        var soon = document.getElementById("soon-catalog");
+        if (soon) soon.classList.toggle("list-view", list);
+        btnGrid.setAttribute("aria-pressed", list ? "false" : "true");
+        btnList.setAttribute("aria-pressed", list ? "true" : "false");
+        try { localStorage.setItem(VIEW_KEY, list ? "list" : "grid"); } catch (e) {}
+      }
+      btnGrid.addEventListener("click", function () { setView("grid"); });
+      btnList.addEventListener("click", function () { setView("list"); });
+      try {
+        var saved = localStorage.getItem(VIEW_KEY);
+        if (saved === "list" || saved === "grid") setView(saved);
+      } catch (e) {}
+
+      var opening = false;
+      var warmup = document.getElementById("warmup");
+      var title = document.getElementById("warmup-title");
+      function openGame(href, name) {
+        if (opening) return;
+        opening = true;
+        title.textContent = "Opening " + name + "…";
+        warmup.classList.add("show");
+        window.location.href = href;
+      }
+      document.querySelectorAll("a[href$='.html']").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === "_blank") return;
+          e.preventDefault();
+          var href = a.getAttribute("href") || "";
+          var name =  /Switchback/i.test(href) ? "Switchback" : /unoflip/i.test(href) ? "Flip" : /UnoNoMercy/i.test(href) ? "No Mercy" : /Uno/i.test(href) ? "Uno" : "the game";
+          openGame(href, name);
+        });
+      });
+      window.addEventListener("pageshow", function () {
+        opening = false;
+        warmup.classList.remove("show");
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Pretty / case-insensitive aliases. Exact files still win.
+# Do not add /* /index.html — that would break the games.
+
+/uno       /Uno.html     200
+/uno.html  /Uno.html     200
+/nomercy   /UnoNoMercy.html 200
+/unonomercy /UnoNoMercy.html 200
+/unoflip   /unoflip.html 200
+/UnoFlip.html /unoflip.html 200
+/flip      /unoflip.html 200
+/switchback /Switchback.html 200
+/switchback.html /Switchback.html 200
+/docs      /docs/README.md 200

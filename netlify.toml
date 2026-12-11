@@ -1,0 +1,58 @@
+# Netlify: this folder is the site.
+# /                 → index.html (Uno games hub)
+# /Uno.html         → Uno · /UnoNoMercy.html → No Mercy
+# /unoflip.html     → Flip · /Switchback.html → Switchback
+# Do NOT add a catch-all /* rewrite — that would hide the games.
+
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/uno"
+  to = "/Uno.html"
+  status = 200
+
+[[redirects]]
+  from = "/uno.html"
+  to = "/Uno.html"
+  status = 200
+
+[[redirects]]
+  from = "/nomercy"
+  to = "/UnoNoMercy.html"
+  status = 200
+
+[[redirects]]
+  from = "/unonomercy"
+  to = "/UnoNoMercy.html"
+  status = 200
+
+[[redirects]]
+  from = "/unoflip"
+  to = "/unoflip.html"
+  status = 200
+
+[[redirects]]
+  from = "/UnoFlip.html"
+  to = "/unoflip.html"
+  status = 200
+
+[[redirects]]
+  from = "/flip"
+  to = "/unoflip.html"
+  status = 200
+
+[[redirects]]
+  from = "/switchback"
+  to = "/Switchback.html"
+  status = 200
+
+[[redirects]]
+  from = "/switchback.html"
+  to = "/Switchback.html"
+  status = 200
+
+[[redirects]]
+  from = "/docs"
+  to = "/docs/README.md"
+  status = 200
