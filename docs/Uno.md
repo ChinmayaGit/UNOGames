@@ -202,6 +202,24 @@ Each pack adds 16 cards (108 + 16 per pack). The host's choice travels in the lo
   - Defense: Shield ×2 per colour (cancels a same-colour penalty; played normally it sets `player.shield`, which blocks the next forced draw of any kind, via `forceDraw` and `offerStackOrForce`), Wild Block (cancels any penalty), Wild Mirror (passes the penalty on unchanged).
   - Comeback: Catch Up ×2 per colour (fewest-card players other than you draw 2), Wild Fresh Start (if you held the most cards, every card of the chosen colour goes under the discard pile; `g.freshOk`), Wild Even Out (everyone with fewer cards than you draws 1).
 
+### Game modes (setup chips; `MODES`, `MODE_INFO`, `buildModeDeck`)
+
+The host picks one mode: Classic, Liar's UNO, All Wild or Teams. The mode travels in the lobby snapshot (`md`) and is stored as `g.mode`. Add-on packs and +2/+4 stacking apply only in Classic. Every mode deck has 112 cards.
+
+- **Liar's UNO** (Mattel JLH43):
+  - Cards with the speech-bubble icon (`lr`) may be played face down with a claimed colour and value. The claim must match the top card.
+  - Everyone else has 7 s to challenge (`g.claim`, `CLAIM_MS`). If the claim was a lie, the player takes the card back and draws 1. If it was true, the challenger draws 1, and the claimed effect then happens.
+  - Liar's 7 swaps hands with a chosen player. Liar's 0 passes every hand one seat.
+  - Wild Liar's Challenge (`g.liarRound`): everyone puts down a card face down. The challenge is resolved like a normal claim, and a player who empties their hand this way wins.
+- **All Wild** (Mattel HHL33): every card is wild, so any card can always be played. Wild Skip, Skip Two, Reverse, Draw Two, Draw Four, Targeted Draw Two and Forced Swap.
+  - The Mattel sheet gives no card counts, so the split is our own; see `buildModeDeck`.
+- **Teams** (Mattel HXT58 / JLG93): 2 teams of 2, with partners sitting opposite each other. Empty seats are filled by bots.
+  - Before play starts, everyone passes 1 card to their partner. Cards with a Passing Symbol make you pass 1 more.
+  - When you go out, your partner gives you half of their cards (chosen at random), and you keep playing.
+  - Wild Team Play: the turn goes straight to your partner (`g.teamPlay`). If your partner can't play, you draw 2.
+  - Wild Team Draw Four: the next opponent and their partner each draw 2.
+  - The team wins when both partners have emptied their hands. A partner may call UNO for you.
+
 ## Summary
 
 > “Uno here is a pure rules engine behind a host-authoritative WebRTC shell — stacked draws as an FSM, private views, and reconnect/NAT hardening so the multiplayer story survives the real world.”

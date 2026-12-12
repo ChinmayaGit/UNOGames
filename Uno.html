@@ -825,6 +825,30 @@
     .choice-cards .ucard { cursor: pointer; }
     .speed-chip { display: none; margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #ffd100; color: #111; white-space: nowrap; }
     .speed-chip.show { display: inline-block; }
+    .mode-block { margin-bottom: 10px; }
+    .mode-chips { flex-wrap: wrap; }
+    .mode-help { margin: 6px 0 0; font-size: 12px; opacity: .75; }
+    .liar-badge, .pass-badge { position: absolute; z-index: 3; width: 22%; aspect-ratio: 1; border-radius: 50%;
+      display: grid; place-items: center; background: #fff; color: #111; box-shadow: 0 0 0 1.5px #111; }
+    .liar-badge { top: 4%; right: 6%; }
+    .pass-badge { bottom: 4%; left: 6%; }
+    .liar-badge .ico, .pass-badge .ico { width: 70%; height: 70%; }
+    .ucard.liar-card .card-face { outline: 2px dashed rgba(255,255,255,.75); outline-offset: -5px; }
+    .ucard.claimed .card-face { filter: grayscale(.35) brightness(.92); }
+    .ucard.claimed .card-face::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: repeating-linear-gradient(-45deg, rgba(0,0,0,.18) 0 6px, transparent 6px 12px); pointer-events: none; }
+    .claim-tag { position: absolute; z-index: 3; left: 50%; bottom: 6%; transform: translateX(-50%); padding: 1px 6px; border-radius: 999px;
+      background: #111; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .claim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 6px; max-height: 52vh; overflow: auto; margin: 8px 0; }
+    .claim-grid button { padding: 0; border: 0; background: none; cursor: pointer; }
+    .claim-bar { height: 6px; border-radius: 999px; background: rgba(127,127,127,.25); overflow: hidden; margin: 8px 0; }
+    .claim-bar i { display: block; height: 100%; width: 100%; background: #7c3aed; transform-origin: left; }
+    .claim-bar i.run { animation: claim-run linear forwards; }
+    @keyframes claim-run { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+    .opp-tag { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 999px; font-size: 10px; font-weight: 800; background: #2e8b3a; color: #fff; }
+    .opp-tag.foe { background: #555; }
+    .opp-tag.down { background: #7c3aed; }
+    body.mode-allwild #color-chip { background: conic-gradient(#c41e3a 0 25%, #1b5eaa 0 50%, #ffd100 0 75%, #2e8b3a 0) !important; }
     .shield-chip { background: #4fc3f7; margin-left: 4px; }
     .opp-shield { display: inline-flex; width: 14px; height: 14px; margin-left: 4px; color: #4fc3f7; vertical-align: middle; }
     .opp-shield .ico { width: 14px; height: 14px; }
@@ -1225,6 +1249,34 @@
     </div>
   </div>
 
+  <div class="overlay" id="claim-make" role="dialog" aria-modal="true">
+    <div class="panel">
+      <b>Bluff!</b>
+      <p class="hint" id="claim-make-sub">This card doesn't match. Play it face down and say it is…</p>
+      <div class="claim-grid" id="claim-grid"></div>
+      <button class="btn ghost" id="btn-claim-cancel" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="claim-ask" role="dialog" aria-modal="true">
+    <div class="panel">
+      <b id="claim-ask-title">Face-down card</b>
+      <div class="drawn-card" id="claim-ask-card"></div>
+      <p class="hint" id="claim-ask-sub">Do you believe them?</p>
+      <div class="claim-bar"><i id="claim-bar"></i></div>
+      <button class="btn" id="btn-claim-challenge" type="button" style="background:#7c3aed">Challenge!</button>
+      <button class="btn ghost" id="btn-claim-believe" type="button">Let it go</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="pick-card" role="dialog" aria-modal="true">
+    <div class="panel">
+      <b id="pick-title">Pick a card</b>
+      <p class="hint" id="pick-sub"></p>
+      <div class="choice-cards" id="pick-cards"></div>
+    </div>
+  </div>
+
   <div class="uno-pop" id="uno-pop" role="status" aria-live="polite"></div>
 
   <div class="turn-pop" id="turn-pop">
@@ -1305,7 +1357,77 @@
       catchUp: "Catch Up",
       wildFreshStart: "Wild Fresh Start",
       wildEvenOut: "Wild Even Out",
+      wildReverse: "Wild Reverse",
+      wildSkip: "Wild Skip",
+      wildSkip2: "Wild Skip Two",
+      wildDraw2: "Wild Draw Two",
+      wildTarget2: "Wild Targeted Draw Two",
+      wildSwap: "Wild Forced Swap",
+      wildLiar: "Wild Liar's Challenge",
+      wildTeamPlay: "Wild Team Play",
+      wildTeam4: "Wild Team Draw Four",
     };
+
+    // ===== Game modes (Mattel instruction sheets: Liar's UNO JLH43, UNO All Wild HHL33, UNO Teams HXT58) =====
+    const MODES = ["classic", "liar", "allwild", "teams"];
+    const MODE_KEY = "uno-mode";
+    const MODE_CODE = { classic: "c", liar: "l", allwild: "a", teams: "t" };
+    const MODE_DECODE = { c: "classic", l: "liar", a: "allwild", t: "teams" };
+    const LIAR_VALUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, "skip", "reverse", "draw2"];
+    const CLAIM_MS = 7000;
+    const TEAM_SIZE = 4;
+    const MODE_INFO = {
+      classic: {
+        name: "Classic UNO",
+        short: "Match color or number. Add-on packs below",
+        intro: "The classic game, with the house +2/+4 stacking rule and optional add-on packs.",
+        cards: [],
+      },
+      liar: {
+        name: "Liar's UNO",
+        short: "Play cards face down and bluff",
+        intro: "Official rules (Mattel JLH43). 112 cards. Every number appears twice per color: one Regular card (played face up, must match) and one Liar's card (played face down). Skip, Reverse, +2 and Wild Draw 4 are all Liar's cards. No stacking.",
+        cards: [
+          ["Liar's cards", "marked with a speech bubble", "Always played face down. If it matches the top card you must say what it really is. If it doesn't match, you lie: name any card that would match (same color, same number or symbol) or a Wild Draw 4."],
+          ["Challenge", "anyone, before the next turn", "Think someone lied? Tap Challenge. Truth: the challenger draws 1. Lie: the liar takes the card back and draws 1, and their turn ends. Unchallenged, the card counts as what they said, action included."],
+          ["7 · Swap", "", "Play a 7 and you must swap hands with a player you choose."],
+          ["0 · Pass", "", "Play a 0 and everyone passes their hand to the next player. If a 7 or 0 is challenged, the penalty card is drawn after the hands move."],
+          ["Wild Liar's Challenge", "4 cards, face up", "Pick a color. Everyone else puts one card face down and says it is that color (Wilds don't count). You challenge them one by one: liars take the card back and draw 1. Once someone shows the real color, they and everyone you haven't challenged discard their card. Going out this way wins, even together."],
+        ],
+      },
+      allwild: {
+        name: "UNO All Wild",
+        short: "Every card is wild, no matching",
+        intro: "Official rules (Mattel HHL33). Every card is wild, so any card can be played on any card and there are no colors. The rule sheet doesn't list how many of each card there are, so this deck uses our own split of 112 cards.",
+        cards: [
+          ["Wild", "28 cards", "No action, just one card fewer in your hand."],
+          ["Wild Reverse", "12 cards", "Reverse the direction of play (with 2 players it works like a skip)."],
+          ["Wild Skip", "12 cards", "The next player loses their turn."],
+          ["Wild Skip Two", "12 cards", "The next two players lose their turns."],
+          ["Wild Draw Two", "16 cards", "The next player draws 2 and loses their turn."],
+          ["Wild Draw Four", "8 cards", "The next player draws 4 and loses their turn."],
+          ["Wild Targeted Draw Two", "12 cards", "A player you choose draws 2. They don't lose their turn."],
+          ["Wild Forced Swap", "12 cards", "You must swap hands with another player you choose."],
+          ["Draw instead", "", "You may draw instead of playing. Then play the drawn card or keep it and pass."],
+        ],
+      },
+      teams: {
+        name: "UNO Teams",
+        short: "2 vs 2, partners sit across",
+        intro: "Official rules (Mattel HXT58). 4 players in 2 teams; your partner sits across from you. Empty seats are filled with bots. A team wins when both partners are out of cards. The rule sheet doesn't list card counts or which cards carry the Passing Symbol, so this deck uses our own split: classic numbers and actions, 4 Wild, 4 Wild Team Play, 4 Wild Team Draw Four, and the Passing Symbol on one 2, 5 and 8 of each color.",
+        cards: [
+          ["Start", "", "After the deal, everyone passes one card to their partner."],
+          ["Going out", "", "Empty your hand and your partner passes you half their cards (they keep the bigger half). If they have only 1 card, you stay out. If your partner draws cards while you're out, they pass you half and you're back in."],
+          ["Passing Symbol", "one 2, 5 and 8 per color", "Play one and you and your partner each pass the other 1 card."],
+          ["Wild Team Play", "4 cards", "Pick a color; play skips straight to your partner. If they can't play a card, you draw 2."],
+          ["Wild Team Draw Four", "4 cards", "The next player draws 2 and loses their turn, and their partner draws 2 too (even if they are out). Pick a color."],
+          ["UNO", "", "Your partner may call UNO for you."],
+        ],
+      },
+    };
+    function normalizeMode(m) {
+      return MODES.includes(m) ? m : "classic";
+    }
 
     // ===== Add-on packs (rules from Mattel's official pack instruction sheets) =====
     const PACKS = ["reverse", "stack", "swap", "speed", "frenemies", "defense", "comeback"];
@@ -1676,7 +1798,43 @@
       }
     }
 
-    function buildDeck(packs) {
+    function buildModeDeck(mode) {
+      const cards = [];
+      let id = 1;
+      if (mode === "allwild") {
+        const counts = { wild: 28, wildReverse: 12, wildSkip: 12, wildSkip2: 12, wildDraw2: 16, wild4: 8, wildTarget2: 12, wildSwap: 12 };
+        for (const v of Object.keys(counts)) for (let k = 0; k < counts[v]; k++) cards.push({ id: id++, color: "wild", value: v });
+        return cards;
+      }
+      if (mode === "liar") {
+        for (const color of COLORS) {
+          for (let n = 0; n <= 9; n++) {
+            cards.push({ id: id++, color, value: n });
+            cards.push({ id: id++, color, value: n, lr: 1 });
+          }
+          for (const v of ["skip", "reverse", "draw2"]) for (let k = 0; k < 2; k++) cards.push({ id: id++, color, value: v, lr: 1 });
+        }
+        for (let k = 0; k < 4; k++) cards.push({ id: id++, color: "wild", value: "wild4", lr: 1 });
+        for (let k = 0; k < 4; k++) cards.push({ id: id++, color: "wild", value: "wildLiar" });
+        return cards;
+      }
+      // teams
+      for (const color of COLORS) {
+        cards.push({ id: id++, color, value: 0 });
+        for (let n = 1; n <= 9; n++) {
+          const c = { id: id++, color, value: n };
+          if (n === 2 || n === 5 || n === 8) c.pass = 1;
+          cards.push(c);
+          cards.push({ id: id++, color, value: n });
+        }
+        for (const v of ["skip", "reverse", "draw2"]) for (let k = 0; k < 2; k++) cards.push({ id: id++, color, value: v });
+      }
+      for (const v of ["wild", "wildTeamPlay", "wildTeam4"]) for (let k = 0; k < 4; k++) cards.push({ id: id++, color: "wild", value: v });
+      return cards;
+    }
+
+    function buildDeck(packs, mode) {
+      if (mode && mode !== "classic") return buildModeDeck(mode);
       packs = packs || [];
       const cards = [];
       let id = 1;
@@ -1729,6 +1887,40 @@
       try { localStorage.setItem(PACK_KEY, JSON.stringify(state.packs)); } catch (e) {}
       paintPacks();
     }
+    function modeBlockHtml() {
+      const chips = MODES.map((m) => '<button type="button" class="level-chip" data-game-mode="' + m + '">'
+        + MODE_INFO[m].name.replace(/^UNO /, "").replace(/^Classic UNO$/, "Classic") + "</button>").join("");
+      return '<div class="mode-block"><label class="level-label">Game <button type="button" class="info-btn" data-pack-info="__mode" aria-label="Game rules">i</button></label>'
+        + '<div class="level-chips mode-chips">' + chips + "</div>"
+        + '<p class="mode-help" data-mode-help></p></div>';
+    }
+    function loadMode() {
+      // a library tile links here as Uno.html?mode=liar|allwild|teams; that wins over the saved choice
+      try {
+        const asked = new URLSearchParams(location.search).get("mode");
+        if (asked && MODES.includes(asked)) {
+          localStorage.setItem(MODE_KEY, asked);
+          return asked;
+        }
+      } catch (e) {}
+      try { return normalizeMode(localStorage.getItem(MODE_KEY)); } catch (e) { return "classic"; }
+    }
+    function paintMode(opts) {
+      const mode = normalizeMode((opts && opts.mode) || state.mode);
+      const locked = !!(opts && opts.locked);
+      document.querySelectorAll("[data-game-mode]").forEach((btn) => {
+        btn.classList.toggle("on", btn.getAttribute("data-game-mode") === mode);
+        btn.disabled = locked;
+      });
+      document.querySelectorAll("[data-mode-help]").forEach((el) => { el.textContent = MODE_INFO[mode].short; });
+      document.querySelectorAll(".packs-only").forEach((el) => { el.style.display = mode === "classic" ? "" : "none"; });
+      const bc = $("bot-count");
+      if (bc) {
+        bc.disabled = mode === "teams";
+        if (mode === "teams") bc.value = "3";
+      }
+    }
+
     function packsBlockHtml() {
       const rows = PACKS.map((k) => '<div class="pack-row"><label><input type="checkbox" data-pack="' + k + '" />'
         + '<span><b>' + PACK_INFO[k].name + '</b><small>' + PACK_INFO[k].short + '</small></span></label>'
@@ -1736,7 +1928,7 @@
       const off = Object.keys(PACKS_UNAVAILABLE).map((k) => '<div class="pack-row off"><label><input type="checkbox" disabled />'
         + '<span><b>' + PACKS_UNAVAILABLE[k].name + '</b><small>Rules not available yet</small></span></label>'
         + '<button type="button" class="info-btn" data-pack-info="' + k + '" aria-label="' + PACKS_UNAVAILABLE[k].name + ' info">i</button></div>');
-      return '<label class="level-label">Add-on packs</label><div class="pack-list">' + rows.join("") + off.join("") + "</div>";
+      return modeBlockHtml() + '<div class="packs-only"><label class="level-label">Add-on packs</label><div class="pack-list">' + rows.join("") + off.join("") + "</div></div>";
     }
     function paintPacks(opts) {
       const list = normalizePacks((opts && opts.list) || state.packs || []);
@@ -1747,7 +1939,8 @@
       });
     }
     function openPackInfo(key) {
-      const info = PACK_INFO[key];
+      if (key === "__mode") key = normalizeMode((state.view && state.view.phase === "lobby" && !state.isHost && state.view.mode) || state.mode);
+      const info = PACK_INFO[key] || MODE_INFO[key];
       const box = $("pack-info-body");
       box.replaceChildren();
       if (info) {
@@ -1785,13 +1978,16 @@
       swap1: "swap", refresh: "refresh", wildForceTrade: "trade", wildPassHands: "cw", wildDoubleSpeed: "speed",
       gift: "gift", wildBetray: "target", wildShare: "users", shield: "shield", wildBlock: "shield", wildMirror: "mirror",
       catchUp: "catchUp", wildFreshStart: "refresh", wildEvenOut: "scale",
+      wildReverse: "reverse", wildSkip: "skip", wildSkip2: "skip", wildTarget2: "target", wildSwap: "trade",
+      wildLiar: "chat", wildTeamPlay: "users", wildTeam4: "users",
     };
     const MARK_EXTRA = {
       reverseDraw2: "+2", reverseSkip: "skip", wildPowerReverse: "!", stack1: "+1", stack2: "+2",
       wildStack3: "+3", wildStackNum: "+?", wildDoubleSpeed: "×2",
       wildBetray: "+2", wildShare: "+1", catchUp: "+2", wildEvenOut: "+1",
+      wildSkip2: "×2", wildTarget2: "+2", wildTeam4: "+4",
     };
-    const MARK_TEXT = { wild: "W", wild4: "+4", wildNoU: "No U" };
+    const MARK_TEXT = { wild: "W", wild4: "+4", wildNoU: "No U", wildDraw2: "+2" };
     function paintMark(el, card) {
       const ic = MARK_ICON[card.value];
       if (!ic) {
@@ -1856,6 +2052,28 @@
         oval.append(face);
       }
       faceBox.append(tl, oval, br);
+      if (card.lr) {
+        el.classList.add("liar-card");
+        const badge = document.createElement("span");
+        badge.className = "liar-badge";
+        badge.title = "Liar's card: always played face down";
+        badge.innerHTML = MiniGames.icon("chat");
+        faceBox.append(badge);
+      }
+      if (card.pass) {
+        const badge = document.createElement("span");
+        badge.className = "pass-badge";
+        badge.title = "Passing Symbol: you and your partner swap a card";
+        badge.innerHTML = MiniGames.icon("trade");
+        faceBox.append(badge);
+      }
+      if (card.faceDown) {
+        el.classList.add("claimed");
+        const tag = document.createElement("span");
+        tag.className = "claim-tag";
+        tag.textContent = "said";
+        faceBox.append(tag);
+      }
       if (card.sp) {
         const badge = document.createElement("span");
         badge.className = "speed-badge";
@@ -1877,10 +2095,11 @@
       }
       cards.push({ id: id++, color: "wild", value: "wild" });
       cards.push({ id: id++, color: "wild", value: "wild4" });
-      const extra = buildDeck(PACKS).slice(108);
+      const extra = buildDeck(PACKS).slice(108)
+        .concat(buildModeDeck("allwild"), buildModeDeck("liar").filter((c) => c.color === "wild" || (c.color === "red" && c.lr)), buildModeDeck("teams").slice(-12));
       const seen = new Set();
       for (const c of extra) {
-        const key = c.color + ":" + c.value + (c.sp ? ":sp" : "");
+        const key = c.color + ":" + c.value + (c.sp ? ":sp" : "") + (c.lr ? ":lr" : "");
         if (seen.has(key)) continue;
         seen.add(key);
         cards.push({ ...c, id: id++ });
@@ -2458,7 +2677,10 @@
     }
 
     function topCard(g) {
-      return g.discard[g.discard.length - 1];
+      const c = g.discard[g.discard.length - 1];
+      // Liar's UNO: a face-down card counts as what its player said it was
+      if (c && c.fd) return { id: c.id, color: c.fd.color, value: c.fd.value, faceDown: true };
+      return c;
     }
 
     function hasColor(hand, color, exceptId) {
@@ -2467,6 +2689,8 @@
 
     function canStackCard(g, card) {
       if (!g.pendingDraw) return false;
+      // Draw stacking is a classic house rule; the other modes' rule sheets have none
+      if (g.mode && g.mode !== "classic") return false;
       const v = card.value;
       const last = g.pendingKind;
       if (v === "wildNoU" || v === "wildStack3" || v === "wildStackNum") return true;
@@ -2486,9 +2710,15 @@
     }
 
     function canPlayCard(g, hand, card) {
-      if (g.stackChoice || g.prompt) return false;
+      if (g.stackChoice || g.prompt || g.picks || g.claim || g.liarRound) return false;
       if (g.pendingDraw) return canStackCard(g, card);
       if (g.drawnCardId && card.id !== g.drawnCardId) return false;
+      if (g.mode === "allwild") return true;
+      if (g.mode === "liar") {
+        // Liar's cards always go down (truth if they match, a lie if not); Wild Liar's Challenge is a normal wild
+        if (card.lr || card.color === "wild") return true;
+        return card.color === g.currentColor || symbolMatch(card, topCard(g));
+      }
       if (card.value === "wild4") return !hasColor(hand, g.currentColor, card.id);
       if (card.color === "wild") return true;
       const top = topCard(g);
@@ -2610,6 +2840,7 @@
         wild: 30, wild4: 31, wildPowerReverse: 32, wildNoU: 33, wildStack3: 34, wildStackNum: 35,
         wildForceTrade: 36, wildPassHands: 37, wildDoubleSpeed: 38,
         gift: 19, shield: 20, catchUp: 21, wildBetray: 39, wildShare: 40, wildBlock: 41, wildMirror: 42, wildFreshStart: 43, wildEvenOut: 44,
+        wildReverse: 45, wildSkip: 46, wildSkip2: 47, wildDraw2: 48, wildTarget2: 49, wildSwap: 50, wildLiar: 51, wildTeamPlay: 52, wildTeam4: 53,
       }[v] || 20);
       return hand.slice().sort((a, b) => order[a.color] - order[b.color] || val(a.value) - val(b.value));
     }
@@ -2618,6 +2849,7 @@
       if (g.deck.length) return;
       if (g.discard.length <= 1) return;
       const top = g.discard.pop();
+      for (const c of g.discard) delete c.fd;
       g.deck = shuffle(g.discard);
       g.discard = [top];
     }
@@ -2632,6 +2864,7 @@
       player.hand.push(...got);
       if (player.hand.length > 1) player.calledUno = false;
       if (player.hand.length !== 1) closeCatchWindow(player.id);
+      if (got.length && g.mode === "teams" && g.phase === "playing") teamTagBack(g, player);
       return got;
     }
 
@@ -2641,7 +2874,8 @@
       for (let s = 0; s < steps; s++) {
         for (let k = 0; k < n; k++) {
           i = (i + g.direction + n) % n;
-          if (g.players[i].connected !== false && !g.players[i].kicked) break;
+          if (g.players[i].connected !== false && !g.players[i].kicked
+            && !(g.mode === "teams" && !g.players[i].hand.length)) break;
         }
       }
       return i;
@@ -2676,6 +2910,24 @@
         speed: game.speed || 1,
         turnPlays: game.turnPlays || 0,
         packs: game.packs || [],
+        mode: game.mode || "classic",
+        claim: game.claim ? {
+          by: game.claim.by,
+          until: game.claim.until,
+          answered: game.claim.by === id || game.claim.declined.includes(id),
+        } : null,
+        picks: game.picks ? {
+          kind: game.picks.kind,
+          color: game.picks.color || "",
+          mine: game.picks.need.includes(id) && game.picks.chosen[id] == null,
+          waiting: game.picks.need.filter((pid) => game.picks.chosen[pid] == null).length,
+        } : null,
+        liar: game.liarRound ? {
+          by: game.liarRound.by,
+          color: game.liarRound.color,
+          entries: game.liarRound.entries.map((e) => [e.id, game.liarRound.challenged.includes(e.id) ? 1 : 0]),
+        } : null,
+        winTeam: game.winTeam == null ? -1 : game.winTeam,
         you: {
           id,
           hand: sortHand(hand),
@@ -2705,6 +2957,7 @@
           bot: !!x.bot,
           mic: micOf(x.id),
           shield: !!x.shield,
+          team: x.team == null ? -1 : x.team,
         })),
       };
     }
@@ -2715,14 +2968,19 @@
     function packCard(c) {
       if (!c) return 0;
       const v = typeof c.value === "number" ? c.value : ({ skip: "s", reverse: "r", draw2: "d", wild: "w", wild4: "f" }[c.value] || c.value);
-      return c.sp ? [c.id, c.color[0], v, 1] : [c.id, c.color[0], v];
+      const flags = (c.sp ? "s" : "") + (c.lr ? "l" : "") + (c.pass ? "p" : "") + (c.faceDown ? "d" : "");
+      return flags ? [c.id, c.color[0], v, flags] : [c.id, c.color[0], v];
     }
 
     function unpackCard(a) {
       if (!a) return null;
       const value = typeof a[2] === "number" ? a[2] : (V1[a[2]] || a[2]);
       const card = { id: a[0], color: C1[a[1]] || a[1], value };
-      if (a[3]) card.sp = 1;
+      const f = a[3] === 1 ? "s" : String(a[3] || "");
+      if (f.includes("s")) card.sp = 1;
+      if (f.includes("l")) card.lr = 1;
+      if (f.includes("p")) card.pass = 1;
+      if (f.includes("d")) card.faceDown = true;
       return card;
     }
 
@@ -2737,6 +2995,7 @@
           vc: (view.voice || []).map((v) => [v.vid, v.pid, v.on ? 1 : 0]),
           lv: LEVEL_PACK[view.difficulty] || "m",
           xp: packsCode(view.packs),
+          md: MODE_CODE[view.mode] || "c",
         };
       }
       return {
@@ -2758,6 +3017,11 @@
         pr: view.prompt ? [view.prompt.kind, view.prompt.targetId || 0] : 0,
         spd: [view.speed || 1, view.turnPlays || 0],
         xp: packsCode(view.packs),
+        md: MODE_CODE[view.mode] || "c",
+        cl: view.claim ? [view.claim.by, view.claim.until, view.claim.answered ? 1 : 0] : 0,
+        pc: view.picks ? [view.picks.kind, view.picks.color, view.picks.mine ? 1 : 0, view.picks.waiting] : 0,
+        lr: view.liar ? [view.liar.by, view.liar.color, view.liar.entries] : 0,
+        wt: view.winTeam,
         y: [view.you.id, (view.you.hand || []).map(packCard), view.you.calledUno ? 1 : 0, view.you.isTurn ? 1 : 0],
         g: view.legal || [],
         lp: view.lastPlay ? [view.lastPlay.seq, view.lastPlay.playerId, packCard(view.lastPlay.card)] : 0,
@@ -2768,7 +3032,7 @@
         nt: view.notice ? [view.notice.seq, view.notice.text] : 0,
         ps: view.paused ? 1 : 0,
         aw: (view.away || []).map((x) => [x.id, x.name]),
-        pl: (view.players || []).map((x) => [x.id, x.name, x.color, x.count, x.connected === false ? 0 : 1, x.calledUno ? 1 : 0, x.isTurn ? 1 : 0, x.bot ? 1 : 0, x.mic ? 1 : 0, x.shield ? 1 : 0]),
+        pl: (view.players || []).map((x) => [x.id, x.name, x.color, x.count, x.connected === false ? 0 : 1, x.calledUno ? 1 : 0, x.isTurn ? 1 : 0, x.bot ? 1 : 0, x.mic ? 1 : 0, x.shield ? 1 : 0, x.team == null ? -1 : x.team]),
         vc: (view.voice || []).map((v) => [v.vid, v.pid, v.on ? 1 : 0]),
       };
     }
@@ -2785,6 +3049,7 @@
           voice: (raw.vc || []).map((v) => ({ vid: v[0], pid: v[1], on: !!v[2] })),
           difficulty: LEVEL_UNPACK[raw.lv] || "medium",
           packs: packsDecode(raw.xp),
+          mode: MODE_DECODE[raw.md] || "classic",
         };
       }
       const you = raw.y || [];
@@ -2808,6 +3073,11 @@
         speed: (raw.spd && raw.spd[0]) || 1,
         turnPlays: (raw.spd && raw.spd[1]) || 0,
         packs: packsDecode(raw.xp),
+        mode: MODE_DECODE[raw.md] || "classic",
+        claim: raw.cl ? { by: raw.cl[0], until: raw.cl[1], answered: !!raw.cl[2] } : null,
+        picks: raw.pc ? { kind: raw.pc[0], color: raw.pc[1], mine: !!raw.pc[2], waiting: raw.pc[3] } : null,
+        liar: raw.lr ? { by: raw.lr[0], color: raw.lr[1], entries: raw.lr[2] || [] } : null,
+        winTeam: raw.wt == null ? -1 : raw.wt,
         you: {
           id: you[0],
           hand: (you[1] || []).map(unpackCard),
@@ -2833,6 +3103,7 @@
           bot: !!x[7],
           mic: !!x[8],
           shield: !!x[9],
+          team: x[10] == null ? -1 : x[10],
         })),
         voice: (raw.vc || []).map((v) => ({ vid: v[0], pid: v[1], on: !!v[2] })),
       };
@@ -2859,6 +3130,7 @@
 
     // Official start-card rules: the first card turned over takes effect as if played by the dealer
     function applyStartCard(g) {
+      if (g.mode && g.mode !== "classic") return g;
       const top = topCard(g);
       const first = g.players[0];
       const v = top && top.value;
@@ -2884,8 +3156,9 @@
 
     function createGame(people) {
       clearAllCatchWindows();
-      const packs = normalizePacks(state.packs);
-      const deck = shuffle(buildDeck(packs));
+      const mode = normalizeMode(state.mode);
+      const packs = mode === "classic" ? normalizePacks(state.packs) : [];
+      const deck = shuffle(buildDeck(packs, mode));
       const players = people.map((p, i) => ({
         id: p.id,
         name: p.name,
@@ -2896,13 +3169,17 @@
         calledUno: false,
         kicked: false,
         bot: !!p.bot,
+        team: mode === "teams" ? i % 2 : null,
       }));
       dealOpeningHands(deck, players, isUnoPower);
       let top = deck.pop();
       const parked = [];
       // Official: only a Wild Draw 4 is returned to the deck; other start cards take effect (applyStartCard).
       // Add-on pack action cards aren't covered by the start rules, so they are returned too.
-      const classicStart = (c) => typeof c.value === "number" || ["skip", "reverse", "draw2", "wild"].includes(c.value);
+      // Liar's UNO / Teams: an action start card is set aside. All Wild: any card, its action is ignored.
+      const classicStart = mode === "allwild" ? () => true
+        : mode === "classic" ? (c) => typeof c.value === "number" || ["skip", "reverse", "draw2", "wild"].includes(c.value)
+          : (c) => typeof c.value === "number";
       while (top && !classicStart(top)) {
         parked.push(top);
         top = deck.pop();
@@ -2934,6 +3211,14 @@
         speedAdd: 0,
         turnPlays: 0,
         prompt: null,
+        mode,
+        picks: mode === "teams"
+          ? { kind: "teamPass", need: players.map((p) => p.id), chosen: {} }
+          : null,
+        claim: null,
+        liarRound: null,
+        teamPlay: null,
+        winTeam: null,
       };
     }
 
@@ -3045,7 +3330,13 @@
 
     function afterPlay(g, player, card) {
       if (player.hand.length === 1 && !player.calledUno) openCatchWindow(g, player);
+      if (!player.hand.length && g.mode === "teams" && teamContinues(g, player)) {
+        // partner still holds cards: the card's action still happens
+        applyActionThenAdvance(g, card);
+        return;
+      }
       if (!player.hand.length) {
+        if (g.mode === "teams") g.winTeam = player.team;
         if (card.color === "wild") return;
         if (DRAW_ADD[card.value]) {
           if (card.value === "reverseDraw2") g.direction *= -1;
@@ -3063,6 +3354,26 @@
       g.drawnCardId = null;
       const v = card.value;
       const me = g.players[g.turn];
+      if (g.mode === "teams" && card.pass && me.hand.length) {
+        const mate = partnerOf(g, me);
+        const need = [me].concat(mate && !mate.kicked && mate.hand.length ? [mate] : []).map((x) => x.id);
+        g.picks = { kind: "symbolPass", need, chosen: {} };
+      }
+      if (g.mode === "liar" && v === 7) {
+        if (othersOf(g, me).length) {
+          g.prompt = { kind: "handSwap", by: me.id, why: "seven" };
+          g.banner = me.name + " played a 7 and must swap hands";
+          return;
+        }
+      }
+      if (g.mode === "liar" && v === 0) {
+        rotateHands(g);
+        g.players.forEach((x) => fixUnoFlags(g, x));
+        g.turn = nextSeat(g, g.turn);
+        g.banner = "0 — everyone passes their hand";
+        applyClaimPenalty(g);
+        return;
+      }
       if (v === "reverse") {
         if (g.players.filter((x) => !x.kicked).length === 2) {
           g.turn = nextSeat(g, g.turn, 2);
@@ -3125,21 +3436,374 @@
       g.banner = next.name + "'s turn";
     }
 
-    function hostPlay(playerId, cardId) {
+    // ===== Mode engines =====
+    function partnerOf(g, p) {
+      if (!g || g.mode !== "teams" || !p) return null;
+      const i = g.players.indexOf(p);
+      return i < 0 ? null : g.players[(i + 2) % g.players.length] || null;
+    }
+
+    // Teams: you're out but your partner holds cards — they pass you half (they keep the bigger half)
+    function teamContinues(g, p) {
+      const mate = partnerOf(g, p);
+      if (!mate || mate.kicked || !mate.hand.length) return false;
+      const n = Math.floor(mate.hand.length / 2);
+      if (n > 0) {
+        shuffle(mate.hand);
+        p.hand.push(...mate.hand.splice(0, n));
+        flashAll(g, p.name + " is out — " + mate.name + " passes " + n + " card" + (n === 1 ? "" : "s"), "uno");
+      } else {
+        flashAll(g, p.name + " is out of cards", "uno");
+      }
+      fixUnoFlags(g, p);
+      fixUnoFlags(g, mate);
+      return true;
+    }
+
+    // Teams: while you're out, any draw by your partner tags you back in with half their cards
+    function teamTagBack(g, p) {
+      const mate = partnerOf(g, p);
+      if (!mate || mate.kicked || mate.hand.length || p.hand.length < 2) return;
+      const n = Math.floor(p.hand.length / 2);
+      shuffle(p.hand);
+      mate.hand.push(...p.hand.splice(0, n));
+      flashAll(g, p.name + " drew and tags " + mate.name + " back in (" + n + " cards)", "uno");
+      fixUnoFlags(g, p);
+      fixUnoFlags(g, mate);
+    }
+
+    function claimName(c) {
+      return c.value === "wild4" ? "Wild Draw 4" : cardName(c);
+    }
+
+    function claimPlausible(g, c) {
+      if (!c || typeof c !== "object") return false;
+      if (c.value === "wild4") return c.color === "wild";
+      if (!COLORS.includes(c.color) || !LIAR_VALUES.includes(c.value)) return false;
+      const top = topCard(g);
+      return c.color === g.currentColor || (!!top && c.value === top.value);
+    }
+
+    // Liar's UNO: play a Liar's card face down and say what it is
+    function liarPlay(g, p, card, claim) {
+      const top = topCard(g);
+      const matches = card.color === "wild" || card.color === g.currentColor || symbolMatch(card, top);
+      let shown = matches ? { color: card.color, value: card.value } : null;
+      if (!matches) {
+        if (!claim) return false;
+        shown = { color: claim.color, value: typeof claim.value === "string" && /^\d$/.test(claim.value) ? Number(claim.value) : claim.value };
+        if (!claimPlausible(g, shown)) return false;
+      }
+      const prevColor = g.currentColor;
+      p.hand = p.hand.filter((c) => c.id !== card.id);
+      card.fd = shown;
+      g.discard.push(card);
+      if (shown.color !== "wild") g.currentColor = shown.color;
+      g.playSeq = (g.playSeq || 0) + 1;
+      g.lastPlay = { seq: g.playSeq, playerId: p.id, card: { id: card.id, color: shown.color, value: shown.value, faceDown: true } };
+      g.drawnCardId = null;
+      sfx("play");
+      if (p.hand.length === 1 && !p.calledUno) openCatchWindow(g, p);
+      g.claim = {
+        seq: g.playSeq, by: p.id, cardId: card.id, prevColor, declined: [],
+        truthful: shown.color === card.color && shown.value === card.value,
+        until: Date.now() + CLAIM_MS,
+      };
+      g.banner = p.name + " plays face down: " + claimName(shown) + (p.hand.length ? "" : " (last card!)");
+      scheduleClaimEnd(g);
+      return true;
+    }
+
+    function scheduleClaimEnd(g) {
+      clearTimeout(state.claimTimer);
+      const seq = g.claim.seq;
+      state.claimTimer = setTimeout(() => {
+        const gg = state.game;
+        if (!gg || gg.phase !== "playing" || !gg.claim || gg.claim.seq !== seq) return;
+        resolveClaim(gg, null);
+        hostBroadcast();
+      }, CLAIM_MS);
+    }
+
+    function claimEveryoneAnswered(g) {
+      const cl = g.claim;
+      return g.players.every((x) => x.id === cl.by || x.kicked || x.connected === false || cl.declined.includes(x.id));
+    }
+
+    function hostClaimAnswer(playerId, challenge) {
       const g = state.game;
-      if (!g || g.phase !== "playing" || g.choosingColor || g.prompt) return;
+      if (!g || g.phase !== "playing" || !g.claim) return;
+      const cl = g.claim;
+      const x = g.players.find((q) => q.id === playerId && !q.kicked);
+      if (!x || cl.by === playerId || cl.declined.includes(playerId)) return;
+      if (challenge) resolveClaim(g, playerId);
+      else {
+        cl.declined.push(playerId);
+        if (claimEveryoneAnswered(g)) resolveClaim(g, null);
+      }
+      hostBroadcast();
+    }
+
+    function applyClaimPenalty(g) {
+      if (!g.claimPenalty) return;
+      const x = g.players.find((q) => q.id === g.claimPenalty);
+      g.claimPenalty = null;
+      if (x && !x.kicked) {
+        drawCards(g, x, 1);
+        fixUnoFlags(g, x);
+      }
+    }
+
+    function resolveClaim(g, challengerId) {
+      const cl = g.claim;
+      if (!cl) return;
+      g.claim = null;
+      clearTimeout(state.claimTimer);
+      const p = g.players.find((x) => x.id === cl.by);
+      const idx = g.discard.findIndex((c) => c.id === cl.cardId);
+      const card = idx >= 0 ? g.discard[idx] : null;
+      const challenger = challengerId ? g.players.find((x) => x.id === challengerId) : null;
+      if (!p || !card) {
+        g.turn = nextSeat(g, g.turn);
+        return;
+      }
+      if (challenger && !cl.truthful) {
+        g.discard.splice(idx, 1);
+        delete card.fd;
+        p.hand.push(card);
+        drawCards(g, p, 1);
+        fixUnoFlags(g, p);
+        g.currentColor = cl.prevColor;
+        flashAll(g, challenger.name + " caught " + p.name + " lying! It was " + cardName(card), "caught");
+        g.banner = p.name + " takes the card back and draws 1";
+        sfx("bad");
+        g.turn = nextSeat(g, g.turn);
+        return;
+      }
+      const shown = topCard(g);
+      if (challenger) {
+        flashAll(g, p.name + " told the truth! " + challenger.name + " draws 1", "uno");
+        if (shown.value === 7 || shown.value === 0) g.claimPenalty = challenger.id;
+        else {
+          drawCards(g, challenger, 1);
+          fixUnoFlags(g, challenger);
+        }
+      }
+      if (shown.color === "wild") {
+        g.choosingColor = p.id;
+        g.banner = p.name + " played " + claimName(shown) + (p.hand.length ? ". Pick a color" : " and wins after picking a color");
+      } else {
+        g.banner = p.name + " played " + cardName(shown);
+        afterPlay(g, p, shown);
+      }
+      if (!g.prompt) applyClaimPenalty(g);
+    }
+
+    function botClaimVotes(g) {
+      const cl = g.claim;
+      if (!cl) return;
+      const by = g.players.find((x) => x.id === cl.by);
+      const top = topCard(g);
+      for (const b of g.players) {
+        if (!b.bot || b.kicked || b.id === cl.by || cl.declined.includes(b.id)) continue;
+        let chance = 0.18;
+        if (by && !by.hand.length) chance += 0.45;
+        if (top && top.value === "wild4") chance += 0.15;
+        if (Math.random() < chance) {
+          resolveClaim(g, b.id);
+          return;
+        }
+        cl.declined.push(b.id);
+      }
+      if (claimEveryoneAnswered(g)) resolveClaim(g, null);
+    }
+
+    function botClaim(g) {
+      const top = topCard(g);
+      if (COLORS.includes(g.currentColor)) return { color: g.currentColor, value: Math.floor(Math.random() * 10) };
+      if (top && LIAR_VALUES.includes(top.value)) return { color: COLORS[Math.floor(Math.random() * 4)], value: top.value };
+      return { color: "wild", value: "wild4" };
+    }
+
+    // Wild Liar's Challenge: everyone else puts a card down claiming the chosen color
+    function startLiarRound(g, p, color) {
+      const need = othersOf(g, p).filter((x) => x.hand.length).map((x) => x.id);
+      if (!need.length) {
+        g.turn = nextSeat(g, g.turn);
+        g.banner = "Color is " + color;
+        return;
+      }
+      g.picks = { kind: "liarSubmit", by: p.id, color, need, chosen: {} };
+      g.banner = "Liar's Challenge! Everyone puts down a card they say is " + color;
+    }
+
+    function finishLiarRound(g, keep) {
+      const lr = g.liarRound;
+      g.liarRound = null;
+      g.prompt = null;
+      const top = g.discard.pop();
+      g.discard.push(...keep.map((e) => e.card), top);
+      const out = [];
+      for (const e of keep) {
+        const x = g.players.find((q) => q.id === e.id);
+        if (!x) continue;
+        fixUnoFlags(g, x);
+        if (!x.hand.length) out.push(x);
+      }
+      if (out.length) {
+        g.coWinners = out.map((x) => x.id);
+        finishGame(out[0].id);
+        if (out.length > 1) g.banner = out.map((x) => x.name).join(" and ") + " go out together!";
+        return;
+      }
+      g.banner = keep.length
+        ? keep.map((e) => g.players.find((q) => q.id === e.id).name).join(", ") + " discarded. Color is " + lr.color
+        : "Everyone was lying! Color is " + lr.color;
+      g.turn = nextSeat(g, g.turn);
+    }
+
+    // Simultaneous card picks: Teams start pass, Passing Symbol, Liar's Challenge submissions
+    function hostPick(playerId, cardId) {
+      const g = state.game;
+      if (!g || g.phase !== "playing" || !g.picks) return;
+      if (applyPick(g, playerId, cardId)) hostBroadcast();
+    }
+
+    function applyPick(g, playerId, cardId) {
+      const pk = g.picks;
+      if (!pk.need.includes(playerId) || pk.chosen[playerId] != null) return false;
+      const x = g.players.find((q) => q.id === playerId);
+      if (!x || !x.hand.some((c) => c.id === cardId)) return false;
+      pk.chosen[playerId] = cardId;
+      if (pk.need.every((id) => pk.chosen[id] != null)) resolvePicks(g);
+      return true;
+    }
+
+    function autoPicks(g, onlyBots) {
+      const pk = g.picks;
+      if (!pk) return false;
+      const away = g.awayIds || [];
+      let did = false;
+      for (const id of pk.need) {
+        if (pk.chosen[id] != null) continue;
+        const x = g.players.find((q) => q.id === id);
+        const stuck = !x || x.kicked || !x.hand.length || (!onlyBots && away.includes(id));
+        if (!stuck && !(x && x.bot)) continue;
+        const c = x && !x.kicked && x.hand.length ? botPickCard(g, x) : null;
+        pk.chosen[id] = c ? c.id : -1;
+        did = true;
+      }
+      if (did && pk.need.every((id) => pk.chosen[id] != null)) resolvePicks(g);
+      return did;
+    }
+
+    function botPickCard(g, x) {
+      const pk = g.picks;
+      if (pk.kind === "liarSubmit") {
+        return x.hand.find((c) => c.color === pk.color)
+          || x.hand.slice().sort((a, b) => (typeof b.value === "number" ? b.value : -1) - (typeof a.value === "number" ? a.value : -1))[0];
+      }
+      const nums = x.hand.filter((c) => typeof c.value === "number").sort((a, b) => a.value - b.value);
+      return nums[0] || x.hand.find((c) => c.color !== "wild") || x.hand[0];
+    }
+
+    function resolvePicks(g) {
+      const pk = g.picks;
+      g.picks = null;
+      const take = (id) => {
+        const x = g.players.find((q) => q.id === id);
+        const i = x ? x.hand.findIndex((c) => c.id === pk.chosen[id]) : -1;
+        return i >= 0 ? x.hand.splice(i, 1)[0] : null;
+      };
+      if (pk.kind === "liarSubmit") {
+        const entries = [];
+        for (const id of pk.need) {
+          const c = take(id);
+          if (c) entries.push({ id, card: c });
+        }
+        if (!entries.length) {
+          g.turn = nextSeat(g, g.turn);
+          return;
+        }
+        g.liarRound = { by: pk.by, color: pk.color, entries, challenged: [] };
+        g.prompt = { kind: "liarChallenge", by: pk.by };
+        g.banner = g.players.find((q) => q.id === pk.by).name + " may challenge the face-down cards";
+        return;
+      }
+      const moves = [];
+      for (const id of pk.need) {
+        const x = g.players.find((q) => q.id === id);
+        const c = take(id);
+        const to = partnerOf(g, x);
+        if (c && to && !to.kicked) moves.push([to, c]);
+        else if (c && x) x.hand.push(c);
+      }
+      for (const [to, c] of moves) to.hand.push(c);
+      g.players.forEach((x) => fixUnoFlags(g, x));
+      g.banner = pk.kind === "teamPass"
+        ? "Partners swapped a card. " + g.players[g.turn].name + " starts"
+        : "Partners passed each other a card";
+    }
+
+    // UNO All Wild: every card is wild, no color choice
+    function allWildEffect(g, p, card) {
+      const v = card.value;
+      g.banner = p.name + " played " + cardName(card);
+      if (!p.hand.length) {
+        finishGame(p.id);
+        return;
+      }
+      if (v === "wildReverse") {
+        if (g.players.filter((x) => !x.kicked).length === 2) g.turn = nextSeat(g, g.turn, 2);
+        else {
+          g.direction *= -1;
+          g.turn = nextSeat(g, g.turn);
+        }
+      } else if (v === "wildSkip") {
+        g.turn = nextSeat(g, g.turn, 2);
+      } else if (v === "wildSkip2") {
+        g.turn = nextSeat(g, g.turn, 3);
+      } else if (v === "wildDraw2" || v === "wild4") {
+        const n = v === "wild4" ? 4 : 2;
+        const vi = nextSeat(g, g.turn);
+        const victim = g.players[vi];
+        drawCards(g, victim, n);
+        fixUnoFlags(g, victim);
+        g.turn = nextSeat(g, vi);
+        g.banner += " — " + victim.name + " draws " + n + " and loses their turn";
+      } else if (v === "wildTarget2" && othersOf(g, p).length) {
+        g.prompt = { kind: "targetDraw", by: p.id };
+        g.banner = p.name + " picks who draws 2";
+      } else if (v === "wildSwap" && othersOf(g, p).length) {
+        g.prompt = { kind: "handSwap", by: p.id, why: "swap" };
+        g.banner = p.name + " must swap hands with someone";
+      } else {
+        g.turn = nextSeat(g, g.turn);
+      }
+    }
+
+    function hostPlay(playerId, cardId, claim) {
+      const g = state.game;
+      if (!g || g.phase !== "playing" || g.choosingColor || g.prompt || g.picks || g.claim) return;
       if (isPaused()) return;
       if (g.stackChoice) return;
       const p = g.players.find((x) => x.id === playerId);
       if (!p || g.players[g.turn].id !== playerId) return;
       const card = p.hand.find((c) => c.id === cardId);
       if (!card || !canPlayCard(g, p.hand, card)) return;
+      if (g.mode === "liar" && card.lr) {
+        if (!liarPlay(g, p, card, claim)) return;
+        closeOtherCatchWindows(playerId);
+        hostBroadcast();
+        return;
+      }
       closeOtherCatchWindows(playerId);
+      if (g.teamPlay && g.teamPlay.partner === playerId) g.teamPlay = null;
       const facingPending = (g.pendingDraw || 0) > 0;
       p.hand = p.hand.filter((c) => c.id !== cardId);
       g.discard.push(card);
       g.playSeq = (g.playSeq || 0) + 1;
-      g.lastPlay = { seq: g.playSeq, playerId, card: { id: card.id, color: card.color, value: card.value, sp: card.sp || 0 } };
+      g.lastPlay = { seq: g.playSeq, playerId, card: { id: card.id, color: card.color, value: card.value, sp: card.sp || 0, pass: card.pass || 0 } };
       if (card.color !== "wild") g.currentColor = card.color;
       sfx("play");
       g.drawnCardId = null;
@@ -3152,6 +3816,11 @@
         more = (g.speed || 1) > 1 && g.turnPlays < g.speed && p.hand.length > 0;
       }
       if (p.hand.length === 1 && !p.calledUno) openCatchWindow(g, p);
+      if (g.mode === "allwild") {
+        allWildEffect(g, p, card);
+        hostBroadcast();
+        return;
+      }
       if (card.color === "wild") {
         g.stackChoice = null;
         if (more) {
@@ -3210,11 +3879,22 @@
 
     function hostDraw(playerId) {
       const g = state.game;
-      if (!g || g.phase !== "playing" || g.choosingColor || g.prompt) return;
+      if (!g || g.phase !== "playing" || g.choosingColor || g.prompt || g.picks || g.claim) return;
       if (isPaused()) return;
       const p = g.players.find((x) => x.id === playerId);
       if (!p || g.players[g.turn].id !== playerId) return;
       closeOtherCatchWindows(playerId);
+      if (g.teamPlay && g.teamPlay.partner === playerId && !g.drawnCardId) {
+        // Wild Team Play: the partner can't play, so the player who sent it draws 2
+        const couldPlay = p.hand.some((c) => canPlayCard(g, p.hand, c));
+        const by = g.players.find((x) => x.id === g.teamPlay.by);
+        g.teamPlay = null;
+        if (!couldPlay && by && !by.kicked) {
+          drawCards(g, by, 2);
+          fixUnoFlags(g, by);
+          flashAll(g, p.name + " can't play — " + by.name + " draws 2 (Team Play)", "caught");
+        }
+      }
       if (g.pendingDraw) {
         if (g.stackChoice && g.stackChoice !== playerId) return;
         g.stackChoice = null;
@@ -3261,6 +3941,7 @@
       const g = state.game;
       if (!g || g.phase !== "playing") return;
       if (isPaused()) return;
+      if (g.picks || g.claim) return;
       if (g.players[g.turn].id !== playerId || !g.drawnCardId) return;
       g.drawnCardId = null;
       g.banner = nameOf(g, playerId) + " keeps the card";
@@ -3377,7 +4058,12 @@
       const g = state.game;
       if (!g || g.phase !== "playing") return;
       if (isPaused()) return;
-      const p = g.players.find((x) => x.id === playerId);
+      let p = g.players.find((x) => x.id === playerId);
+      if (p && p.hand.length > 2 && g.mode === "teams") {
+        // Teams: your partner may call UNO for you
+        const mate = partnerOf(g, p);
+        if (mate && mate.hand.length && mate.hand.length <= 2 && !mate.calledUno) p = mate;
+      }
       if (!p || p.hand.length > 2) return;
       const already = p.calledUno;
       p.calledUno = true;
@@ -3467,7 +4153,14 @@
         return;
       }
       const v = card.value;
-      if (!p.hand.length) {
+      if (!p.hand.length && g.mode === "teams") {
+        if (!teamContinues(g, p)) {
+          g.winTeam = p.team;
+          finishGame(p.id);
+          return;
+        }
+      }
+      if (!p.hand.length && !(g.mode === "teams")) {
         const add = v === "wildStackNum" ? (g.stackNumValue || 0) : (DRAW_ADD[v] || 0);
         if (add) {
           const victim = g.players[nextSeat(g, g.turn)];
@@ -3477,7 +4170,28 @@
         if (g.phase !== "end") finishGame(p.id);
         return;
       }
-      if (v === "wild4" || v === "wildStack3" || v === "wildStackNum") {
+      if (v === "wildLiar") {
+        startLiarRound(g, p, color);
+        return;
+      } else if (v === "wildTeamPlay") {
+        const mate = partnerOf(g, p);
+        if (mate && !mate.kicked && mate.hand.length) {
+          g.turn = g.players.indexOf(mate);
+          g.teamPlay = { by: p.id, partner: mate.id };
+          g.banner = "Team Play! Straight to " + mate.name + " (" + color + ")";
+        } else {
+          g.turn = nextSeat(g, g.turn);
+          g.banner = "Color is " + color;
+        }
+      } else if (v === "wildTeam4") {
+        const vi = nextSeat(g, g.turn);
+        const victim = g.players[vi];
+        const vm = partnerOf(g, victim);
+        if (vm && !vm.kicked) drawCards(g, vm, 2);
+        drawCards(g, victim, 2);
+        g.turn = nextSeat(g, vi);
+        g.banner = "Team Draw Four: " + victim.name + (vm ? " and " + vm.name : "") + " draw 2 each. Color is " + color;
+      } else if (v === "wild4" || v === "wildStack3" || v === "wildStackNum") {
         passPlusToNext(g, card);
         if (v === "wildStackNum") g.banner = "Stack Number flipped a " + (g.stackNumValue || 0) + ". " + g.banner;
       } else if (v === "wildPowerReverse") {
@@ -3577,6 +4291,64 @@
         g.turn = nextSeat(g, g.turn);
         return true;
       }
+      if (pr.kind === "handSwap") {
+        const t = g.players.find((x) => x.id === value && x.id !== p.id && !x.kicked);
+        if (!t) return false;
+        const tmp = p.hand;
+        p.hand = t.hand;
+        t.hand = tmp;
+        p.calledUno = false;
+        t.calledUno = false;
+        fixUnoFlags(g, p);
+        fixUnoFlags(g, t);
+        g.prompt = null;
+        g.banner = p.name + " swapped hands with " + t.name;
+        g.turn = nextSeat(g, g.turn);
+        applyClaimPenalty(g);
+        return true;
+      }
+      if (pr.kind === "targetDraw") {
+        const t = g.players.find((x) => x.id === value && x.id !== p.id && !x.kicked);
+        if (!t) return false;
+        drawCards(g, t, 2);
+        fixUnoFlags(g, t);
+        g.prompt = null;
+        g.banner = p.name + " made " + t.name + " draw 2";
+        g.turn = nextSeat(g, g.turn);
+        return true;
+      }
+      if (pr.kind === "liarChallenge") {
+        const lr = g.liarRound;
+        if (!lr) {
+          g.prompt = null;
+          g.turn = nextSeat(g, g.turn);
+          return true;
+        }
+        if (value === "done") {
+          finishLiarRound(g, lr.entries.filter((e) => !lr.challenged.includes(e.id)));
+          return true;
+        }
+        const e = lr.entries.find((x) => x.id === value && !lr.challenged.includes(x.id));
+        if (!e) return false;
+        lr.challenged.push(e.id);
+        const owner = g.players.find((x) => x.id === e.id);
+        if (e.card.color === lr.color) {
+          flashAll(g, (owner ? owner.name : "They") + " really had " + cardName(e.card) + "!", "uno");
+          finishLiarRound(g, [e].concat(lr.entries.filter((x) => !lr.challenged.includes(x.id))));
+          return true;
+        }
+        e.back = true;
+        if (owner && !owner.kicked) {
+          owner.hand.push(e.card);
+          drawCards(g, owner, 1);
+          fixUnoFlags(g, owner);
+        } else {
+          g.discard.splice(0, 0, e.card);
+        }
+        flashAll(g, (owner ? owner.name : "They") + " was lying (" + cardName(e.card) + ") and draws 1", "caught");
+        if (lr.entries.every((x) => lr.challenged.includes(x.id))) finishLiarRound(g, []);
+        return true;
+      }
       if (pr.kind === "giftTarget") {
         const t = g.players.find((x) => x.id === value && x.id !== p.id && !x.kicked);
         if (!t) return false;
@@ -3661,6 +4433,18 @@
         g.choosingColor = p.id;
         return;
       }
+      if (pr.kind === "liarChallenge") {
+        applyChoice(g, "done");
+        return;
+      }
+      if (pr.kind === "handSwap" || pr.kind === "targetDraw") {
+        const t = othersOf(g, p)[0];
+        if (!t || !applyChoice(g, t.id)) {
+          g.prompt = null;
+          g.turn = nextSeat(g, g.turn);
+        }
+        return;
+      }
       if (pr.kind === "giftTarget" || pr.kind === "betrayTarget") {
         const t = othersOf(g, p)[0];
         if (!t || !applyChoice(g, t.id)) {
@@ -3716,8 +4500,39 @@
       }
       if (g.drawnCardId) {
         const card = p.hand.find((c) => c.id === g.drawnCardId);
-        if (card && canPlayCard(g, p.hand, card)) hostPlay(id, card.id);
-        else hostPass(id);
+        if (card && canPlayCard(g, p.hand, card)) {
+          const lie = g.mode === "liar" && card.lr && card.color !== "wild"
+            && !(card.color === g.currentColor || symbolMatch(card, topCard(g)));
+          hostPlay(id, card.id, lie ? botClaim(g) : null);
+        } else hostPass(id);
+        return;
+      }
+      if (g.mode === "allwild") {
+        const order = p.hand.length <= 2 || g.players[nextSeat(g, g.turn)].hand.length <= 2
+          ? ["wild4", "wildDraw2", "wildSkip2", "wildSkip", "wildTarget2", "wildReverse", "wild", "wildSwap"]
+          : ["wild", "wildReverse", "wildSkip", "wildTarget2", "wildDraw2", "wildSkip2", "wild4", "wildSwap"];
+        const others = othersOf(g, p);
+        const swapGood = others.some((x) => x.hand.length < p.hand.length - 1);
+        const pick = order.map((v) => p.hand.find((c) => c.value === v && (v !== "wildSwap" || swapGood || p.hand.length === 1))).find(Boolean)
+          || p.hand[0];
+        if (p.hand.length === 2) hostUno(id);
+        hostPlay(id, pick.id);
+        return;
+      }
+      if (g.mode === "liar") {
+        const playableL = p.hand.filter((c) => canPlayCard(g, p.hand, c));
+        const top = topCard(g);
+        const honest = (c) => c.color === "wild" || c.color === g.currentColor || symbolMatch(c, top);
+        const truthful = playableL.filter(honest);
+        const lies = playableL.filter((c) => c.lr && !honest(c));
+        let pick = truthful.find((c) => c.color !== "wild") || truthful[0];
+        if (!pick && lies.length && Math.random() < 0.8) pick = lies[Math.floor(Math.random() * lies.length)];
+        if (!pick) {
+          hostDraw(id);
+          return;
+        }
+        if (p.hand.length === 2) hostUno(id);
+        hostPlay(id, pick.id, pick.lr && !honest(pick) ? botClaim(g) : null);
         return;
       }
       const playable = p.hand.filter((c) => canPlayCard(g, p.hand, c));
@@ -3757,9 +4572,20 @@
         const pick = nums[0] || p.hand.find((c) => c.color !== "wild") || p.hand[0];
         return pick && pick.id;
       }
-      if (pr.kind === "betrayTarget") {
+      if (pr.kind === "betrayTarget" || pr.kind === "targetDraw") {
+        const all = othersOf(g, p).filter((x) => g.mode !== "teams" || x.team !== p.team)
+          .sort((a, b) => a.hand.length - b.hand.length);
+        return (all[0] || othersOf(g, p)[0] || {}).id;
+      }
+      if (pr.kind === "handSwap") {
         const all = othersOf(g, p).sort((a, b) => a.hand.length - b.hand.length);
         return all[0] && all[0].id;
+      }
+      if (pr.kind === "liarChallenge") {
+        const lr = g.liarRound;
+        const open = lr ? lr.entries.filter((e) => !lr.challenged.includes(e.id)) : [];
+        if (open.length && Math.random() < 0.6) return open[Math.floor(Math.random() * open.length)].id;
+        return "done";
       }
       if (pr.kind === "giftTarget") {
         const all = othersOf(g, p).sort((a, b) => b.hand.length - a.hand.length);
@@ -3785,6 +4611,29 @@
       if (!g || g.phase !== "playing") return;
       if (isPaused()) return;
       clearTimeout(state.botTimer);
+      if (g.claim) {
+        const seq = g.claim.seq;
+        if (g.players.some((x) => x.bot && x.id !== g.claim.by && !g.claim.declined.includes(x.id))) {
+          state.botTimer = setTimeout(() => {
+            const gg = state.game;
+            if (!gg || !gg.claim || gg.claim.seq !== seq) return;
+            botClaimVotes(gg);
+            hostBroadcast();
+          }, 1100 + Math.random() * 600);
+        }
+        return;
+      }
+      if (g.picks) {
+        if (g.picks.need.some((pid) => g.picks.chosen[pid] == null && (g.players.find((x) => x.id === pid) || {}).bot)) {
+          state.botTimer = setTimeout(() => {
+            const gg = state.game;
+            if (!gg || !gg.picks) return;
+            autoPicks(gg, true);
+            hostBroadcast();
+          }, 650);
+        }
+        return;
+      }
       if (g.prompt) {
         const p = g.players.find((x) => x.id === g.prompt.by);
         if (p && p.bot) state.botTimer = setTimeout(() => botAct(p.id), 750);
@@ -3816,6 +4665,7 @@
       }
       const others = (view.players || []).filter((x) => x.id !== view.you.id);
       const key = pr.kind + "|" + (pr.targetId || "") + "|" + view.you.hand.map((c) => c.id).join(",")
+        + "|" + JSON.stringify(view.liar ? view.liar.entries : [])
         + "|" + (view.players || []).map((x) => x.id + ":" + x.count).join(",");
       if (box.dataset.key === key) return;
       box.dataset.key = key;
@@ -3830,7 +4680,25 @@
         actions.append(b);
         return b;
       };
-      if (pr.kind === "swapTarget") {
+      if (pr.kind === "handSwap" || pr.kind === "targetDraw") {
+        const swap = pr.kind === "handSwap";
+        $("choice-title").textContent = swap ? "Swap hands with…" : "Who draws 2?";
+        $("choice-sub").textContent = swap ? "You must swap your whole hand with another player." : "They draw 2 cards but keep their turn.";
+        others.forEach((x) => {
+          button(x.name + " (" + x.count + " cards)", () => sendAction({ type: "choice", value: x.id }));
+        });
+      } else if (pr.kind === "liarChallenge") {
+        const lr = view.liar;
+        $("choice-title").textContent = "Liar's Challenge: " + (lr ? lr.color : "");
+        $("choice-sub").textContent = "Everyone says their card is " + (lr ? lr.color : "that color") + ". Challenge someone, or let the rest discard.";
+        (lr ? lr.entries : []).forEach(([pid, done]) => {
+          if (done) return;
+          const x = (view.players || []).find((q) => q.id === pid);
+          button("Challenge " + (x ? x.name : "player"), () => sendAction({ type: "choice", value: pid }));
+        });
+        const ok = button("Believe the rest", () => sendAction({ type: "choice", value: "done" }));
+        ok.classList.add("ghost");
+      } else if (pr.kind === "swapTarget") {
         $("choice-title").textContent = "Swap 1: take a card from…";
         $("choice-sub").textContent = "You take one of their cards at random, then give them one of yours.";
         others.filter((x) => x.count > 0).forEach((x) => {
@@ -3988,12 +4856,15 @@
         $("color-chip").style.background = {
           red: "#c41e3a", yellow: "#ffd100", green: "#2e8b3a", blue: "#1b5eaa",
         }[view.currentColor] || "#1a1a1a";
+        document.body.classList.toggle("mode-allwild", view.mode === "allwild");
         renderOpponents(view);
         renderHand(view);
         $("btn-uno").disabled = view.you.hand.length > 2 || view.you.calledUno;
         $("btn-uno").classList.toggle("pulse", view.you.hand.length === 2 && !view.you.calledUno);
         $("btn-pass").style.display = view.drawnCardId ? "inline-flex" : "none";
         renderChoice(view);
+        renderClaim(view);
+        renderPicks(view);
         {
           const meSeat = (view.players || []).find((x) => x.id === view.you.id);
           $("shield-chip").classList.toggle("show", !!(meSeat && meSeat.shield));
@@ -4009,12 +4880,13 @@
           const drawBtn = $("draw-pile");
           if (drawBtn && showSpeed && view.you.isTurn && !view.pendingDraw) drawBtn.title = "Can't keep up? Crash: draw " + sp + " and reset speed";
           const help = $("help-packs");
-          const key = packsOn.join(",");
+          const helpKeys = (view.mode && view.mode !== "classic" ? [view.mode] : []).concat(packsOn);
+          const key = helpKeys.join(",");
           if (help && help.dataset.key !== key) {
             help.dataset.key = key;
             help.replaceChildren();
-            for (const k of packsOn) {
-              const info = PACK_INFO[k];
+            for (const k of helpKeys) {
+              const info = PACK_INFO[k] || MODE_INFO[k];
               if (!info) continue;
               const h = document.createElement("h4");
               h.textContent = info.name;
@@ -4208,6 +5080,8 @@
       const wrap = document.createElement("div");
       wrap.className = "opp" + (p.isTurn ? " turn" : "") + (p.calledUno && p.count === 1 ? " uno" : "") + (p.mic ? " mic" : "") + (p.shield ? " shielded" : "");
       wrap.dataset.pid = p.id;
+      const view = state.view;
+      const me = view && (view.players || []).find((x) => x.id === view.you.id);
       const hold = document.createElement("div");
       hold.className = "opp-fan-wrap";
       const fan = document.createElement("div");
@@ -4222,6 +5096,18 @@
       const s = document.createElement("span");
       s.textContent = String(p.count);
       meta.append(b, s);
+      if (me && p.team >= 0 && me.team >= 0) {
+        const t = document.createElement("i");
+        t.className = "opp-tag" + (p.team === me.team ? "" : " foe");
+        t.textContent = p.count === 0 ? "OUT" : (p.team === me.team ? "Partner" : "Team " + (p.team + 1));
+        meta.append(t);
+      }
+      if (view && view.liar && view.liar.entries.some(([pid, done]) => pid === p.id && !done)) {
+        const t = document.createElement("i");
+        t.className = "opp-tag down";
+        t.textContent = "card down";
+        meta.append(t);
+      }
       if (p.shield) {
         const sh = document.createElement("i");
         sh.className = "opp-shield";
@@ -4372,17 +5258,23 @@
       $("host-start-wrap").style.display = state.isHost ? "" : "none";
       paintDealLevel({ level: view.difficulty || state.dealLevel, locked: !state.isHost });
       paintPacks({ list: state.isHost ? state.packs : (view.packs || []), locked: !state.isHost });
+      paintMode({ mode: state.isHost ? state.mode : view.mode, locked: !state.isHost });
+      const lobbyMode = normalizeMode(state.isHost ? state.mode : view.mode);
       $("lobby-hint").textContent = state.isHost
-        ? "Need 2–" + MAX_PLAYERS + " players."
+        ? (lobbyMode === "teams" ? "UNO Teams: up to 4 players. Empty seats get bots." : "Need 2–" + MAX_PLAYERS + " players.")
         : "Waiting for the host to start.";
       MiniGames.setQr(inviteUrl());
     }
 
     function renderEnd(view) {
       const winner = view.players.find((p) => p.id === view.winnerId);
-      const youWin = view.winnerId === view.you.id;
+      const meP = view.players.find((p) => p.id === view.you.id);
+      const teamWin = view.winTeam != null && view.winTeam >= 0;
+      const youWin = teamWin ? !!(meP && meP.team === view.winTeam) : view.winnerId === view.you.id;
       MiniGames.setIcon($("end-emoji"), youWin ? "trophy" : "star");
-      $("end-title").textContent = winner ? winner.name + " wins!" : "Game over";
+      $("end-title").textContent = teamWin
+        ? view.players.filter((p) => p.team === view.winTeam).map((p) => p.name).join(" & ") + " win!"
+        : (winner ? winner.name + " wins!" : "Game over");
       const elapsed = Math.max(0, Date.now() - (view.startedAt || Date.now()));
       $("end-sub").textContent = formatTime(elapsed);
       const box = $("end-scores");
@@ -4390,7 +5282,7 @@
       const ranked = view.players.slice().sort((a, b) => a.count - b.count);
       for (const p of ranked) {
         const row = document.createElement("div");
-        row.className = "seat" + (p.id === view.winnerId ? " win" : "");
+        row.className = "seat" + (p.id === view.winnerId || (teamWin && p.team === view.winTeam) ? " win" : "");
         row.style.margin = "6px 0";
         const dot = document.createElement("div");
         dot.className = "dot";
@@ -4426,7 +5318,7 @@
 
     function sendAction(msg) {
       if (state.solo || state.isHost) {
-        if (msg.type === "play") hostPlay(state.myId, msg.cardId);
+        if (msg.type === "play") hostPlay(state.myId, msg.cardId, msg.claim);
         else if (msg.type === "draw") hostDraw(state.myId);
         else if (msg.type === "pass") hostPass(state.myId);
         else if (msg.type === "uno") hostUno(state.myId);
@@ -4434,6 +5326,8 @@
         else if (msg.type === "color") hostChooseColor(state.myId, msg.color);
         else if (msg.type === "stack") hostStack(state.myId, msg.action);
         else if (msg.type === "choice") hostChoice(state.myId, msg.value);
+        else if (msg.type === "pick") hostPick(state.myId, msg.cardId);
+        else if (msg.type === "claim") hostClaimAnswer(state.myId, !!msg.challenge);
         else if (msg.type === "kick") hostKick(msg.playerId);
         else if (msg.type === "leave") hostPlayerLeave(state.myId);
         else if (msg.type === "voice") {
@@ -4446,7 +5340,100 @@
       if (hostConn && hostConn.open) hostConn.send(msg);
     }
 
-    function onPlay(cardId) {
+    function viewMatches(view, card) {
+      return card.color === "wild" || card.color === view.currentColor || symbolMatch(card, view.top);
+    }
+
+    // Liar's UNO: list the cards you could plausibly claim (top card's color or number/symbol, or Wild Draw 4)
+    function openClaimMaker(card) {
+      const view = state.view;
+      const grid = $("claim-grid");
+      grid.replaceChildren();
+      const opts = [];
+      const seen = new Set();
+      const add = (c) => {
+        const k = c.color + ":" + c.value;
+        if (seen.has(k)) return;
+        seen.add(k);
+        opts.push(c);
+      };
+      if (COLORS.includes(view.currentColor)) for (const v of LIAR_VALUES) add({ color: view.currentColor, value: v });
+      if (view.top && LIAR_VALUES.includes(view.top.value)) for (const col of COLORS) add({ color: col, value: view.top.value });
+      add({ color: "wild", value: "wild4" });
+      opts.forEach((c, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.title = claimName(c);
+        b.append(makeCardEl({ ...c, id: -1 - i }, "sm"));
+        b.onclick = () => {
+          $("claim-make").classList.remove("show");
+          onPlay(card.id, { color: c.color, value: c.value });
+        };
+        grid.append(b);
+      });
+      $("claim-make-sub").textContent = "Your " + cardName(card) + " doesn't match. Play it face down and say it is…";
+      $("claim-make").classList.add("show");
+    }
+
+    function renderClaim(view) {
+      const cl = view.claim;
+      const ask = !!(cl && !cl.answered && !view.paused);
+      const box = $("claim-ask");
+      box.classList.toggle("show", ask);
+      if (!ask) {
+        box.dataset.seq = "";
+        return;
+      }
+      const by = (view.players || []).find((x) => x.id === cl.by);
+      const key = cl.by + ":" + cl.until;
+      if (box.dataset.seq === key) return;
+      box.dataset.seq = key;
+      $("claim-ask-title").textContent = (by ? by.name : "Someone") + " played a card face down";
+      $("claim-ask-card").replaceChildren(makeCardEl(view.top, "sm"));
+      $("claim-ask-sub").textContent = "They say it's " + claimName(view.top) + ". Truth: you draw 1. Lie: they take it back and draw 1.";
+      const bar = $("claim-bar");
+      bar.classList.remove("run");
+      void bar.offsetWidth;
+      bar.style.animationDuration = Math.max(500, cl.until - Date.now()) + "ms";
+      bar.classList.add("run");
+    }
+
+    function renderPicks(view) {
+      const pk = view.picks;
+      const show = !!(pk && pk.mine && !view.paused);
+      const box = $("pick-card");
+      box.classList.toggle("show", show);
+      if (!show) {
+        box.dataset.key = "";
+        return;
+      }
+      const key = pk.kind + "|" + view.you.hand.map((c) => c.id).join(",");
+      if (box.dataset.key === key) return;
+      box.dataset.key = key;
+      const me = (view.players || []).find((x) => x.id === view.you.id);
+      const mate = me && me.team >= 0 ? (view.players || []).find((x) => x.team === me.team && x.id !== me.id) : null;
+      if (pk.kind === "liarSubmit") {
+        $("pick-title").textContent = "Liar's Challenge: put a card down";
+        $("pick-sub").textContent = "You'll say it is " + pk.color + ". No " + pk.color + " card? Put anything down and bluff (Wilds don't count).";
+      } else {
+        $("pick-title").textContent = "Pass a card to " + (mate ? mate.name : "your partner");
+        $("pick-sub").textContent = pk.kind === "teamPass"
+          ? "Everyone passes one card to their partner before play starts. Pick one they can use."
+          : "Passing Symbol: you and your partner each pass the other a card.";
+      }
+      const wrap = $("pick-cards");
+      wrap.replaceChildren();
+      view.you.hand.forEach((c) => {
+        const el = makeCardEl(c, "sm", "button");
+        el.onclick = () => {
+          box.classList.remove("show");
+          sendAction({ type: "pick", cardId: c.id });
+        };
+        wrap.append(el);
+      });
+    }
+
+    function onPlay(cardId, claim) {
       const view = state.view;
       if (!view || view.phase !== "playing") return;
       if (!view.you.isTurn) {
@@ -4461,6 +5448,10 @@
       }
       const btn = $("hand").querySelector('[data-card-id="' + cardId + '"]');
       const card = view.you.hand.find((c) => c.id === cardId);
+      if (view.mode === "liar" && card && card.lr && !claim && !viewMatches(view, card)) {
+        openClaimMaker(card);
+        return;
+      }
       if (btn && card) {
         const r = btn.getBoundingClientRect();
         state.pendingFly = { card, from: { left: r.left, top: r.top, width: r.width, height: r.height } };
@@ -4473,7 +5464,7 @@
       view.legal = [];
       view.you.isTurn = false;
       renderHand(view);
-      sendAction({ type: "play", cardId });
+      sendAction(claim ? { type: "play", cardId, claim } : { type: "play", cardId });
     }
 
     function lobbySnapshot() {
@@ -4484,7 +5475,7 @@
       for (const [id, meta] of guests) {
         players.push({ id, name: meta.name, color: SEAT[i++ % SEAT.length], connected: true, mic: micOf(meta.playerId || id) });
       }
-      return { phase: "lobby", room: state.room, players, you: { id: "host" }, voice, difficulty: state.dealLevel, packs: state.packs || [] };
+      return { phase: "lobby", room: state.room, players, you: { id: "host" }, voice, difficulty: state.dealLevel, packs: state.packs || [], mode: state.mode };
     }
 
     function sendLobby() {
@@ -4536,6 +5527,7 @@
 
     function skipAwayTurn(g) {
       if (!g || g.phase !== "playing") return false;
+      if (g.picks && autoPicks(g, false)) return true;
       const p = g.players[g.turn];
       if (!p || p.id === "host" || p.bot) return false;
       const away = (g.awayIds || []).filter((id) => id && id !== "host");
@@ -4657,7 +5649,9 @@
           try { conn.send({ type: "pong", t: msg.t || Date.now() }); } catch (e) {}
           return;
         }
-        if (msg.type === "play") hostPlay(pid, msg.cardId);
+        if (msg.type === "play") hostPlay(pid, msg.cardId, msg.claim);
+        if (msg.type === "pick") hostPick(pid, msg.cardId);
+        if (msg.type === "claim") hostClaimAnswer(pid, !!msg.challenge);
         if (msg.type === "draw") hostDraw(pid);
         if (msg.type === "pass") hostPass(pid);
         if (msg.type === "uno") hostUno(pid);
@@ -4996,7 +5990,14 @@
       if (!state.isHost) return;
       const players = [{ id: "host", name: state.myName, token: myToken() }];
       for (const [id, meta] of guests) players.push({ id, name: meta.name, token: meta.token || id });
-      if (players.length < 2) {
+      if (state.mode === "teams") {
+        if (players.length > TEAM_SIZE) {
+          toast("UNO Teams is for exactly " + TEAM_SIZE + " players");
+          return;
+        }
+        // Empty seats are filled with bots. Seats 1+3 and 2+4 are partners, so humans alternate teams
+        for (let i = 0; players.length < TEAM_SIZE; i++) players.push({ id: "bot-" + i, name: BOT_NAMES[i], bot: true });
+      } else if (players.length < 2) {
         toast("Need at least 2 players");
         return;
       }
@@ -5027,7 +6028,7 @@
       rememberName(state.myName);
       state.room = "SOLO";
       setJoinStatus("", "");
-      const n = Math.max(1, Math.min(3, Number($("bot-count").value) || 2));
+      const n = state.mode === "teams" ? TEAM_SIZE - 1 : Math.max(1, Math.min(3, Number($("bot-count").value) || 2));
       const players = [{ id: "host", name: state.myName }];
       for (let i = 0; i < n; i++) players.push({ id: "bot-" + i, name: BOT_NAMES[i], bot: true });
       state.game = applyStartCard(createGame(players));
@@ -5083,6 +6084,16 @@
     document.querySelectorAll("[data-packs-slot]").forEach((slot) => { slot.innerHTML = packsBlockHtml(); });
     state.packs = loadPacks();
     paintPacks();
+    state.mode = loadMode();
+    paintMode();
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest && e.target.closest("[data-game-mode]");
+      if (!btn || btn.disabled) return;
+      state.mode = normalizeMode(btn.getAttribute("data-game-mode"));
+      try { localStorage.setItem(MODE_KEY, state.mode); } catch (err) {}
+      paintMode();
+      if (state.isHost && !state.solo && state.view && state.view.phase === "lobby") sendLobby();
+    });
     document.addEventListener("change", (e) => {
       const inp = e.target.closest && e.target.closest("input[data-pack]");
       if (!inp || inp.disabled) return;
@@ -5097,6 +6108,15 @@
       if (btn) openPackInfo(btn.getAttribute("data-pack-info"));
     });
     $("btn-pack-info-close").onclick = () => $("pack-info").classList.remove("show");
+    $("btn-claim-cancel").onclick = () => $("claim-make").classList.remove("show");
+    $("btn-claim-challenge").onclick = () => {
+      $("claim-ask").classList.remove("show");
+      sendAction({ type: "claim", challenge: true });
+    };
+    $("btn-claim-believe").onclick = () => {
+      $("claim-ask").classList.remove("show");
+      sendAction({ type: "claim", challenge: false });
+    };
 
     $("btn-debug").onclick = openDebug;
     $("btn-debug-close").onclick = () => $("debug-pick").classList.remove("show");

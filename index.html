@@ -357,6 +357,15 @@
         radial-gradient(ellipse at 50% 40%, #5a1018 0%, transparent 55%),
         linear-gradient(160deg, #2a060c 0%, #0a0204 70%);
     }
+    .art.liar {
+      background: radial-gradient(ellipse at 50% 45%, #6b2fb3 0%, #3a1470 60%, #210a44 100%);
+    }
+    .art.allwild {
+      background: conic-gradient(from 45deg, #e10600 0 25%, #0077c8 0 50%, #ffd200 0 75%, #00a651 0);
+    }
+    .art.teams {
+      background: linear-gradient(90deg, #0b4f8a 0 50%, #a3122a 50%);
+    }
     .art.unoflip {
       background: linear-gradient(120deg, #3caf58 0 50%, #3b0764 50%);
     }
@@ -420,6 +429,16 @@
     .mc .f.wild::before { background: conic-gradient(#e10600 0 25%, #0077c8 0 50%, #ffd200 0 75%, #00a651 0); width: 70%; height: 54%; }
     .mc .f.dark { --o: #1b1030; }
     .mc .f.back { background: #111; }
+    .mc .f.fd { background: repeating-linear-gradient(135deg, var(--c) 0 6px, rgba(0,0,0,.18) 6px 12px), var(--c); }
+    .mc .say {
+      position: absolute; z-index: 2; bottom: 5px; left: 50%; transform: translateX(-50%);
+      background: #111; color: #fff; font: 900 9px/1 "Arial Black", sans-serif; padding: 2px 4px; border-radius: 4px;
+    }
+    .mc .bub {
+      position: absolute; z-index: 2; top: 4px; right: 4px; width: 16px; height: 16px; border-radius: 50%;
+      background: #fff; color: #111; display: grid; place-items: center; box-shadow: 0 0 0 1px #111;
+    }
+    .mc .bub svg { width: 11px; height: 11px; color: #111; }
     .mc .f.back::before { background: #e10600; width: 80%; height: 52%; }
     .mc b {
       position: relative; z-index: 1;
@@ -430,6 +449,7 @@
     }
     .mc .f.back b { color: #ffd200; font-size: 18px; }
     .mc .f.wild b { color: #fff; font-size: 20px; }
+    .mc .f.wild svg { color: #fff; filter: drop-shadow(0 0 1.5px #111) drop-shadow(0 0 1px #111); }
     .mc svg { position: relative; z-index: 1; width: 30px; height: 30px; color: var(--t, var(--c)); }
     .mc .tl, .mc .br {
       position: absolute; z-index: 1; font: 900 11px/1 "Arial Black", sans-serif; color: #fff;
@@ -626,6 +646,9 @@
       <a href="unoflip.html">Flip</a>
       <a href="Uno.html">Uno</a>
       <a href="UnoNoMercy.html">No Mercy</a>
+      <a href="Uno.html?mode=liar">Liar's</a>
+      <a href="Uno.html?mode=allwild">All Wild</a>
+      <a href="Uno.html?mode=teams">Teams</a>
     </nav>
 
     <div class="toolbar">
@@ -645,7 +668,7 @@
     <section class="catalog-section" aria-labelledby="main-games-title">
       <div class="section-head">
         <h2 id="main-games-title">Main games</h2>
-        <p>Uno · No Mercy · Flip · UNO Flex</p>
+        <p>Uno · No Mercy · Flip · UNO Flex · Liar's UNO · All Wild · Teams</p>
       </div>
       <main class="grid" id="game-catalog">
         <a class="tile" href="UnoFlex.html">
@@ -688,10 +711,11 @@
           </div>
           <div class="body">
             <h2>Uno</h2>
-            <p>Match color or number. Stack +2 and +4 and call UNO. Add-on packs: Reverse, Stack, Swap, Speed and more.</p>
+            <p>Match color or number. Stack +2 and +4 and call UNO. Modes: Liar's UNO, All Wild, Teams. Add-on packs: Reverse, Stack, Swap, Speed and more.</p>
             <div class="tags">
               <span class="tag">Multiplayer</span>
               <span class="tag">Solo vs bots</span>
+              <span class="tag">4 modes</span>
               <span class="tag">Add-on packs</span>
               <span class="tag">Max 10 players</span>
             </div>
@@ -714,6 +738,57 @@
               <span class="tag">Max 6 players</span>
             </div>
             <span class="play">Play No Mercy</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=liar">
+          <div class="art liar" aria-hidden="true">
+            <div class="fan" data-fan="liar"></div>
+          </div>
+          <div class="body">
+            <h2>Liar's UNO</h2>
+            <p>Play cards face down and say what they are. Call out a bluff: a liar takes the card back and draws, but a wrong call costs you a card.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Bluffing</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play Liar's UNO</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=allwild">
+          <div class="art allwild" aria-hidden="true">
+            <div class="fan" data-fan="allwild"></div>
+          </div>
+          <div class="body">
+            <h2>UNO All Wild</h2>
+            <p>Every card is wild, so you can always play. Skip Two, Targeted Draw Two, Forced Swap and Wild Draw Four.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">All wild</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play All Wild</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=teams">
+          <div class="art teams" aria-hidden="true">
+            <div class="fan" data-fan="teams"></div>
+          </div>
+          <div class="body">
+            <h2>UNO Teams</h2>
+            <p>2 against 2. Pass cards to your partner, help them with Team Play, and win when both of you are out.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">2 vs 2</span>
+              <span class="tag">4 players</span>
+            </div>
+            <span class="play">Play Teams</span>
           </div>
         </a>
       </main>
@@ -772,6 +847,10 @@
         reverse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H5"/><path d="m8 21-4-4 4-4"/><path d="M4 17h15"/></svg>',
         flip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="9" height="14" rx="2"/><path d="M15 7h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3"/><path d="m14 3 2 2-2 2"/></svg>',
         skipAll: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>',
+        chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>',
+        users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2A5.5 5.5 0 0 1 21.5 20"/></svg>',
+        target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg>',
+        swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13"/><path d="m3 13 4 4 4-4"/><path d="M17 20V7"/><path d="m21 11-4-4-4 4"/></svg>',
         power: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg>'
       };
       var R = "#e10600", Y = "#ffd200", G = "#00a651", B = "#0077c8";
@@ -796,6 +875,24 @@
           { dark: true, c: OR, t: "+5", k: "+5" },
           { dark: true, c: PU, t: "7", k: "7" }
         ],
+        liar: [
+          { c: G, t: "4", k: "4", bub: true },
+          { c: R, t: "7", k: "7", fd: true, say: "SAID" },
+          { c: B, ico: "reverse", bub: true },
+          { c: Y, t: "0", k: "0", bub: true }
+        ],
+        allwild: [
+          { wild: true, ico: "skip" },
+          { wild: true, t: "+2" },
+          { wild: true, ico: "target" },
+          { wild: true, ico: "swap" }
+        ],
+        teams: [
+          { c: B, t: "5", k: "5" },
+          { wild: true, ico: "users" },
+          { wild: true, t: "+4" },
+          { c: R, t: "8", k: "8" }
+        ],
         flex: [
           { split: true, c: R, c2: B, t: "5", k: "5" },
           { split: true, c: Y, c2: G, ico: "power" },
@@ -804,11 +901,12 @@
         ]
       };
       function cardHtml(d) {
-        var cls = "f" + (d.split ? " split" : "") + (d.wild ? " wild" : "") + (d.dark ? " dark" : "") + (d.back ? " back" : "");
+        var cls = "f" + (d.split ? " split" : "") + (d.wild ? " wild" : "") + (d.dark ? " dark" : "") + (d.back ? " back" : "") + (d.fd ? " fd" : "");
         var style = "--c:" + (d.c || "#111") + (d.c2 ? ";--c2:" + d.c2 : "") + (d.dark ? ";--t:" + d.c : "");
         var mid = d.ico ? ICO[d.ico] : "<b>" + d.t + "</b>";
         var corners = d.k ? '<span class="tl">' + d.k + '</span><span class="br">' + d.k + "</span>" : "";
-        return '<div class="' + cls + '" style="' + style + '">' + mid + corners + "</div>";
+        var extra = (d.bub ? '<span class="bub">' + ICO.chat + "</span>" : "") + (d.say ? '<span class="say">' + d.say + "</span>" : "");
+        return '<div class="' + cls + '" style="' + style + '">' + mid + corners + extra + "</div>";
       }
       document.querySelectorAll("[data-fan]").forEach(function (fan) {
         var list = FANS[fan.getAttribute("data-fan")] || [];

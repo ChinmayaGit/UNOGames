@@ -598,6 +598,8 @@ body.cg-muted #btn-mute { opacity: .55; }
   background: #ffd54a; color: #1d1f2b; font: 700 14px system-ui, sans-serif;
 }
 .mg-coach-dots { flex-basis: 100%; display: flex; gap: 5px; }
+/* never sit on top of a choice the player has to make (colour, Play/Keep, challenge...) */
+body:has(.overlay.show) :is(.mg-coach, .mg-coach-ring) { display: none; }
 .mg-coach-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .3); }
 .mg-coach-dots i.on { background: #ffd54a; }
 @media (prefers-reduced-motion: reduce) { .mg-coach-ring { animation: none; } }

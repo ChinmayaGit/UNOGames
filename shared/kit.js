@@ -836,6 +836,10 @@
     scale: '<path d="M12 3v18"/><path d="M7 21h10"/><path d="M4 7h16"/><path d="m4 7-3 7a3.5 3.5 0 0 0 6 0z"/><path d="m20 7-3 7a3.5 3.5 0 0 0 6 0z"/>',
     flame: '<path d="M12 2c1 3.5 5 5.5 5 11a5 5 0 0 1-10 0c0-2.6 1.3-4.2 2.5-5.5.3 1.8 1 2.8 2 3.3C11 8.6 11 5 12 2z"/>',
     hourglass: '<path d="M6 2h12M6 22h12"/><path d="M7 2c0 5 5 6.5 5 10S7 17 7 22"/><path d="M17 2c0 5-5 6.5-5 10s5 5 5 10"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01" stroke-width="3"/>',
+    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/>',
+    x: '<path d="M6 6l12 12M18 6 6 18"/>',
+    crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/>',
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/>',
   };
 
