@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#141018" />
-  <meta name="description" content="Uno Games — card games in the browser: Uno, No Mercy, Flip and Switchback. Solo vs bots or with friends by room code." />
+  <meta name="description" content="Uno Games — card games in the browser: Uno, No Mercy, Flip and UNO Flex. Solo vs bots or with friends by room code." />
   <title>Uno Games</title>
   <link rel="stylesheet" href="shared/boot.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23141018'/><rect x='12' y='12' width='34' height='34' rx='8' fill='%23ffcc33'/><rect x='54' y='12' width='34' height='34' rx='8' fill='%23c41e3a'/><rect x='12' y='54' width='34' height='34' rx='8' fill='%232e8b3a'/><rect x='54' y='54' width='34' height='34' rx='8' fill='%231b5eaa'/></svg>" />
@@ -396,6 +396,50 @@
       background: repeating-linear-gradient(-32deg, #1a1612 0 12px, #241e18 12px 24px);
     }
 
+    /* Card-fan artwork: a small hand of each game's own cards */
+    .fan { position: relative; width: 230px; height: 132px; }
+    .mc {
+      position: absolute; left: 50%; bottom: 4px;
+      width: 66px; height: 98px; margin-left: -33px;
+      padding: 4px; border-radius: 10px; background: #fff;
+      box-shadow: 0 5px 0 rgba(0,0,0,.28), 0 0 0 1.5px #111;
+      transform-origin: 50% 135%;
+      transform: translateX(var(--x, 0px)) rotate(var(--r, 0deg));
+    }
+    .mc.nm { background: #111; box-shadow: 0 5px 0 rgba(0,0,0,.35), 0 0 0 1.5px #000; }
+    .mc .f {
+      position: relative; height: 100%; border-radius: 7px; overflow: hidden;
+      display: grid; place-items: center; background: var(--c);
+    }
+    .mc .f::before {
+      content: ""; position: absolute; width: 84%; height: 60%;
+      background: var(--o, #fff); border-radius: 50%; transform: rotate(-30deg);
+    }
+    .mc .f.split { background: linear-gradient(150deg, var(--c) 0 50%, var(--c2) 50%); }
+    .mc .f.wild { background: #111; }
+    .mc .f.wild::before { background: conic-gradient(#e10600 0 25%, #0077c8 0 50%, #ffd200 0 75%, #00a651 0); width: 70%; height: 54%; }
+    .mc .f.dark { --o: #1b1030; }
+    .mc .f.back { background: #111; }
+    .mc .f.back::before { background: #e10600; width: 80%; height: 52%; }
+    .mc b {
+      position: relative; z-index: 1;
+      font: italic 900 25px/1 Impact, "Arial Black", sans-serif;
+      color: var(--t, var(--c));
+      -webkit-text-stroke: 1px #111;
+      paint-order: stroke fill;
+    }
+    .mc .f.back b { color: #ffd200; font-size: 18px; }
+    .mc .f.wild b { color: #fff; font-size: 20px; }
+    .mc svg { position: relative; z-index: 1; width: 30px; height: 30px; color: var(--t, var(--c)); }
+    .mc .tl, .mc .br {
+      position: absolute; z-index: 1; font: 900 11px/1 "Arial Black", sans-serif; color: #fff;
+      -webkit-text-stroke: .6px #111;
+    }
+    .mc .tl { top: 4px; left: 5px; }
+    .mc .br { bottom: 4px; right: 5px; transform: rotate(180deg); }
+    .grid.list-view .fan { transform: scale(.5); margin: -33px -52px; }
+    @media (max-width: 560px) { .fan { transform: scale(.88); } }
+
     .disc {
       width: 108px;
       height: 108px;
@@ -578,7 +622,7 @@
     </header>
 
     <nav class="jump" aria-label="Quick links">
-      <a href="Switchback.html">Switchback</a>
+      <a href="UnoFlex.html">UNO Flex</a>
       <a href="unoflip.html">Flip</a>
       <a href="Uno.html">Uno</a>
       <a href="UnoNoMercy.html">No Mercy</a>
@@ -601,15 +645,15 @@
     <section class="catalog-section" aria-labelledby="main-games-title">
       <div class="section-head">
         <h2 id="main-games-title">Main games</h2>
-        <p>Uno · No Mercy · Flip · Switchback</p>
+        <p>Uno · No Mercy · Flip · UNO Flex</p>
       </div>
       <main class="grid" id="game-catalog">
-        <a class="tile" href="Switchback.html">
+        <a class="tile" href="UnoFlex.html">
           <div class="art switchback" aria-hidden="true">
-            <div class="sb-mark"><span>SB</span></div>
+            <div class="fan" data-fan="flex"></div>
           </div>
           <div class="body">
-            <h2>Switchback</h2>
+            <h2>UNO Flex</h2>
             <p>Two-sided cards. While your power is on, play a card's other side: a new colour, Skip All, Target +4. Flip icons recharge you.</p>
             <div class="tags">
               <span class="tag">Multiplayer</span>
@@ -617,13 +661,13 @@
               <span class="tag">Power cards</span>
               <span class="tag">Max 8 players</span>
             </div>
-            <span class="play">Play Switchback</span>
+            <span class="play">Play UNO Flex</span>
           </div>
         </a>
 
         <a class="tile" href="unoflip.html">
           <div class="art unoflip" aria-hidden="true">
-            <div class="uno-oval"><span>FLIP</span></div>
+            <div class="fan" data-fan="flip"></div>
           </div>
           <div class="body">
             <h2>Flip</h2>
@@ -640,15 +684,15 @@
 
         <a class="tile" href="Uno.html">
           <div class="art uno" aria-hidden="true">
-            <div class="uno-oval"><span>UNO</span></div>
+            <div class="fan" data-fan="uno"></div>
           </div>
           <div class="body">
             <h2>Uno</h2>
-            <p>Match color or number. Stack +2 and +4, call UNO, play with voice at the table.</p>
+            <p>Match color or number. Stack +2 and +4 and call UNO. Add-on packs: Reverse, Stack, Swap, Speed and more.</p>
             <div class="tags">
               <span class="tag">Multiplayer</span>
               <span class="tag">Solo vs bots</span>
-              <span class="tag">Voice</span>
+              <span class="tag">Add-on packs</span>
               <span class="tag">Max 10 players</span>
             </div>
             <span class="play">Play Uno</span>
@@ -657,15 +701,16 @@
 
         <a class="tile" href="UnoNoMercy.html">
           <div class="art unonomercy" aria-hidden="true">
-            <div class="uno-oval"><span>NM</span></div>
+            <div class="fan" data-fan="nomercy"></div>
           </div>
           <div class="body">
             <h2>UNO No Mercy</h2>
-            <p>Stack +2/+4/+6/+10, swap on 7s, Discard All, Color Roulette. Hit 25 cards and you’re out.</p>
+            <p>Stack +2/+4/+6/+10, swap on 7s, Discard All, Color Roulette. Hit 25 cards and you’re out. Optional expansion with Sudden Death and Mercy coins.</p>
             <div class="tags">
               <span class="tag">Multiplayer</span>
               <span class="tag">Solo vs bots</span>
               <span class="tag">Mercy rule</span>
+              <span class="tag">Expansion</span>
               <span class="tag">Max 6 players</span>
             </div>
             <span class="play">Play No Mercy</span>
@@ -699,7 +744,7 @@
     <footer>
       <span>Host anywhere static. Rooms stay in the browser.</span>
       <span>
-        <a href="docs/Switchback.md">Switchback notes</a>
+        <a href="docs/UnoFlex.md">UNO Flex notes</a>
         ·
         <a href="docs/UnoFlip.md">Flip notes</a>
         ·
@@ -720,6 +765,59 @@
         var wrap = document.querySelector(".wrap");
         wrap.insertBefore(bar, wrap.firstChild);
       }
+
+      // Card-fan artwork for each game tile (pure HTML/CSS/SVG, no image files)
+      var ICO = {
+        skip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 18 18 6"/></svg>',
+        reverse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H5"/><path d="m8 21-4-4 4-4"/><path d="M4 17h15"/></svg>',
+        flip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="9" height="14" rx="2"/><path d="M15 7h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3"/><path d="m14 3 2 2-2 2"/></svg>',
+        skipAll: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>',
+        power: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg>'
+      };
+      var R = "#e10600", Y = "#ffd200", G = "#00a651", B = "#0077c8";
+      // Flip's dark side colours
+      var TE = "#11b3b3", PK = "#e5297a", OR = "#ff7a1a", PU = "#7a3ce0";
+      var FANS = {
+        uno: [
+          { c: R, t: "7", k: "7" },
+          { c: Y, ico: "skip" },
+          { c: G, t: "+2", k: "+2" },
+          { wild: true, t: "+4" }
+        ],
+        nomercy: [
+          { nm: true, c: B, ico: "skipAll" },
+          { nm: true, c: R, t: "+4", k: "+4" },
+          { nm: true, wild: true, t: "+6" },
+          { nm: true, wild: true, t: "+10" }
+        ],
+        flip: [
+          { c: Y, t: "1", k: "1" },
+          { c: B, ico: "flip" },
+          { dark: true, c: OR, t: "+5", k: "+5" },
+          { dark: true, c: PU, t: "7", k: "7" }
+        ],
+        flex: [
+          { split: true, c: R, c2: B, t: "5", k: "5" },
+          { split: true, c: Y, c2: G, ico: "power" },
+          { split: true, c: G, c2: R, ico: "reverse" },
+          { back: true, t: "FLEX" }
+        ]
+      };
+      function cardHtml(d) {
+        var cls = "f" + (d.split ? " split" : "") + (d.wild ? " wild" : "") + (d.dark ? " dark" : "") + (d.back ? " back" : "");
+        var style = "--c:" + (d.c || "#111") + (d.c2 ? ";--c2:" + d.c2 : "") + (d.dark ? ";--t:" + d.c : "");
+        var mid = d.ico ? ICO[d.ico] : "<b>" + d.t + "</b>";
+        var corners = d.k ? '<span class="tl">' + d.k + '</span><span class="br">' + d.k + "</span>" : "";
+        return '<div class="' + cls + '" style="' + style + '">' + mid + corners + "</div>";
+      }
+      document.querySelectorAll("[data-fan]").forEach(function (fan) {
+        var list = FANS[fan.getAttribute("data-fan")] || [];
+        var n = list.length;
+        fan.innerHTML = list.map(function (d, i) {
+          var off = i - (n - 1) / 2;
+          return '<div class="mc' + (d.nm ? " nm" : "") + '" style="--r:' + off * 11 + "deg;--x:" + off * 34 + 'px">' + cardHtml(d) + "</div>";
+        }).join("");
+      });
 
       var VIEW_KEY = "minigames-hub-view";
       var catalog = document.getElementById("game-catalog");
@@ -756,7 +854,7 @@
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === "_blank") return;
           e.preventDefault();
           var href = a.getAttribute("href") || "";
-          var name =  /Switchback/i.test(href) ? "Switchback" : /unoflip/i.test(href) ? "Flip" : /UnoNoMercy/i.test(href) ? "No Mercy" : /Uno/i.test(href) ? "Uno" : "the game";
+          var name =  /UnoFlex/i.test(href) ? "UNO Flex" : /unoflip/i.test(href) ? "Flip" : /UnoNoMercy/i.test(href) ? "No Mercy" : /Uno/i.test(href) ? "Uno" : "the game";
           openGame(href, name);
         });
       });

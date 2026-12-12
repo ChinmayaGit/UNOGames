@@ -457,7 +457,7 @@
     .opp-meta b { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
     .opp-meta span { font-size: 11px; font-weight: 800; color: var(--muted); }
     .opp.turn .opp-meta { background: var(--uno-yellow); }
-    .opp.mic .opp-meta b::before { content: "🎙 "; }
+    .opp.mic .opp-meta b::before { content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .3em; vertical-align: -.1em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%226%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22black%22/%3E%3Cpath%20d%3D%22M19%2010v1a7%207%200%200%201-14%200v-1%22/%3E%3Cpath%20d%3D%22M12%2018v4%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%226%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22black%22/%3E%3Cpath%20d%3D%22M19%2010v1a7%207%200%200%201-14%200v-1%22/%3E%3Cpath%20d%3D%22M12%2018v4%22/%3E%3C/svg%3E") center / contain no-repeat; }
     .seat-slot.left .opp { flex-direction: row-reverse; }
     .seat-slot.right .opp { flex-direction: row; }
     .seat-slot.left .opp-meta,
@@ -743,6 +743,27 @@
       margin-top: 4px;
       z-index: 4;
     }
+    .exp-block { margin-top: 12px; text-align: left; }
+    .exp-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(127,127,127,.14); }
+    .exp-row label { flex: 1; display: flex; align-items: center; gap: 10px; margin: 0; cursor: pointer; text-transform: none; letter-spacing: 0; }
+    .exp-row input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: #e10600; }
+    .exp-row b { display: block; font-size: 14px; }
+    .exp-row small { display: block; font-size: 12px; font-weight: 500; opacity: .72; line-height: 1.25; }
+    .coin-pick { display: none; margin-top: 8px; }
+    .coin-pick.show { display: block; }
+    .coin-pick .level-chips { margin-top: 4px; }
+    #exp-info .panel { width: min(400px, 100%); text-align: left; max-height: 88vh; overflow: auto; }
+    #exp-info h3 { margin: 0 0 6px; text-align: center; }
+    .exp-rule { margin-top: 10px; }
+    .exp-rule small { opacity: .7; }
+    .exp-rule p { margin: 2px 0 0; font-size: 13px; line-height: 1.4; }
+    .coin-btn { background: #b8860b; color: #fff; }
+    .coin-btn.armed { background: #e10600; box-shadow: 0 0 0 3px #ffd200; }
+    .opp-coin { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 999px; font-size: 10px; font-weight: 800; background: #ffd200; color: #111; }
+    .opp-coin.used { opacity: .35; text-decoration: line-through; }
+    .reveal-strip { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); z-index: 60; display: none; max-width: min(560px, 94vw);
+      padding: 8px 12px; border-radius: 12px; background: rgba(10,0,2,.92); color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.35; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+    .reveal-strip.show { display: block; }
     .actions {
       display: flex;
       justify-content: center;
@@ -903,6 +924,40 @@
       overflow: auto;
     }
     #stack-pick .panel { width: min(320px, 100%); }
+    /* Voice chat is disabled for now */
+    #btn-mic-lobby, #btn-mic-game { display: none !important; }
+    .uno-pop {
+      position: fixed; left: 50%; top: 40%; z-index: 12500;
+      transform: translate(-50%, -50%) scale(.85); opacity: 0; pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+      max-width: 86vw; padding: 14px 26px; border-radius: 18px; text-align: center;
+      font: 900 clamp(22px, 6vw, 34px)/1.1 Impact, "Arial Black", sans-serif; letter-spacing: .02em;
+      color: #111; background: #ffd200; box-shadow: 0 0 0 4px #111, 0 14px 40px rgba(0,0,0,.5);
+    }
+    .uno-pop.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .uno-pop.caught { background: #7c3aed; color: #fff; }
+    #color-pick .pick-hint { margin: 4px 0 0; font-size: 12px; }
+    .swatches button { position: relative; }
+    .swatches button[data-count]::after {
+      content: attr(data-count);
+      position: absolute; right: 6px; bottom: 6px;
+      min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px;
+      background: rgba(0, 0, 0, .62); color: #fff;
+      font: 800 14px/24px system-ui, -apple-system, sans-serif; text-align: center;
+      pointer-events: none;
+    }
+    .ucard .face .ico { width: 1.2em; height: 1.2em; stroke-width: 2.6; vertical-align: middle; }
+    .ucard .corner .ico { width: 1.15em; height: 1.15em; stroke-width: 2.8; vertical-align: middle; }
+    .ucard.wild .face .ico { filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000); }
+    .ucard .face:has(.mark-plus) { display: inline-flex; flex-direction: column; align-items: center; line-height: .9; }
+    .ucard .face:has(.mark-plus) .ico { width: .95em; height: .95em; }
+    .ucard .mark-plus { display: block; font-size: .5em; }
+    .ucard .corner .mark-plus { display: none; }
+    #dir .ico, #end-emoji .ico { vertical-align: middle; }
+    #drawn-pick .panel { width: min(320px, 100%); text-align: center; }
+    #drawn-pick .drawn-card { display: flex; justify-content: center; margin: 10px 0 4px; }
+    #drawn-pick .hint { margin-top: 6px; }
+    #drawn-pick .hint.warn { color: #ffb4a8; font-weight: 700; }
     #stack-pick .hint { margin-top: 8px; }
     #away-pick, #reconnect-pick { z-index: 12010; }
     #help-pick { z-index: 12020; }
@@ -913,6 +968,16 @@
     #help-pick .panel li { margin: 4px 0; }
     @media (max-width: 767px) {
       .overlay { align-items: flex-end; padding: 0; }
+      /* Color picker sits at the TOP on phones so your hand stays visible underneath */
+      #color-pick.overlay {
+        align-items: flex-start;
+        background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.18) 60%, rgba(0,0,0,0));
+      }
+      #color-pick.overlay .panel {
+        border-radius: 0 0 18px 18px !important;
+        padding-top: max(12px, env(safe-area-inset-top, 0px)) !important;
+        padding-bottom: 14px !important;
+      }
       .overlay .panel {
         width: 100%;
         max-width: none;
@@ -1048,6 +1113,7 @@
         </div>
         <p class="level-help" data-level-help>Harder levels deal more action cards (+2/+4, Skip Everyone, Wilds). Easy favors numbers. Medium is a normal mix.</p>
       </div>
+      <div class="exp-block" data-mode="solo" data-exp-slot></div>
       <button class="btn yellow" id="btn-solo" data-mode="solo">Practice solo</button>
       <div class="error" id="home-error"></div>
       <div class="net-warn" id="net-warn" data-mode="multi">
@@ -1084,11 +1150,12 @@
             </div>
             <p class="level-help" data-level-help>Harder levels deal more action cards (+2/+4, Skip Everyone, Wilds). Easy favors numbers. Medium is a normal mix.</p>
           </div>
+          <div class="exp-block" data-exp-slot></div>
           <div id="host-start-wrap">
             <button class="btn teal" id="btn-start">Start game</button>
           </div>
         </div>
-        <button class="btn mic" id="btn-mic-lobby" type="button" title="Turn on microphone" aria-pressed="false">🎤 Mic</button>
+        <button class="btn mic" id="btn-mic-lobby" type="button" title="Turn on microphone" aria-pressed="false" data-ico="mic" data-ico-label="Mic">Mic</button>
         <p class="hint" id="lobby-hint">Waiting for the host to start…</p>
         <div class="net-warn">
           <b>If friends cannot join</b>
@@ -1108,9 +1175,9 @@
       <div id="timer" style="font-variant-numeric:tabular-nums;font-weight:700;color:#fff">0:00</div>
       <div class="topbar-actions">
         <button class="btn row ghost" id="btn-game-leave" type="button">Leave</button>
-        <button class="icon-btn" id="btn-mute" title="Mute sounds">🔊</button>
+        <button class="icon-btn" id="btn-mute" title="Mute sounds" aria-label="Mute sounds" data-ico="volume"></button>
         <button class="icon-btn" id="btn-help" title="How to play" type="button">?</button>
-        <button class="icon-btn theme-toggle" id="btn-theme" title="Toggle dark mode" type="button">🌙</button>
+        <button class="icon-btn theme-toggle" id="btn-theme" title="Toggle dark mode" aria-label="Toggle dark mode" type="button" data-ico="moon"></button>
       </div>
     </div>
     <div class="arena">
@@ -1142,15 +1209,16 @@
       </div>
       <div class="banner-color">
         <div class="color-chip" id="color-chip"></div>
-        <div class="dir" id="dir">↻</div>
+        <div class="dir" id="dir" data-ico="cw"></div>
       </div>
     </div>
     <div class="hand-dock">
       <div class="actions">
         <button class="btn row yellow" id="btn-uno" type="button">UNO!</button>
-        <button class="btn row mic" id="btn-mic-game" type="button" title="Turn on microphone" aria-pressed="false">🎤 Mic</button>
+        <button class="btn row mic" id="btn-mic-game" type="button" title="Turn on microphone" aria-pressed="false" data-ico="mic" data-ico-label="Mic">Mic</button>
         <button class="btn row ghost" id="btn-pass" type="button">Keep</button>
         <button class="btn row" id="btn-caught" type="button" style="background:#7c3aed">Caught!</button>
+        <button class="btn row coin-btn" id="btn-coin" type="button" style="display:none">Coin</button>
       </div>
       <div class="hand-wrap" id="hand-wrap">
         <div class="hand" id="hand"></div>
@@ -1161,7 +1229,7 @@
 
   <div id="screen-end" class="screen">
     <div class="end-card">
-      <div style="font-size:64px" id="end-emoji">🏆</div>
+      <div style="font-size:64px;color:#ffc400;line-height:1" id="end-emoji" data-ico="trophy"></div>
       <h2 id="end-title">Winner</h2>
       <p id="end-sub" style="color:#fff;opacity:.9"></p>
       <div class="podium panel" id="end-scores" style="width:auto;margin-top:16px"></div>
@@ -1173,6 +1241,7 @@
   <div class="overlay" id="color-pick">
     <div class="panel">
       <b id="color-pick-title">Pick a color</b>
+      <p class="hint pick-hint">Number = how many of that color you hold</p>
       <div class="swatches">
         <button class="red" data-color="red" aria-label="Red"></button>
         <button class="yellow" data-color="yellow" aria-label="Yellow"></button>
@@ -1188,6 +1257,16 @@
       <p class="hint" id="stack-sub">Stack with equal or higher (+2/+4/+6/+10).</p>
       <button class="btn yellow" id="btn-stack-play" type="button">Use + card</button>
       <button class="btn" id="btn-stack-take" type="button">Pick from pile</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="drawn-pick">
+    <div class="panel">
+      <b id="drawn-title">You drew a playable card</b>
+      <div class="drawn-card" id="drawn-card"></div>
+      <p class="hint" id="drawn-sub">Play it now, or keep it and end your turn.</p>
+      <button class="btn yellow" id="btn-drawn-play" type="button">Play it</button>
+      <button class="btn" id="btn-drawn-keep" type="button">Keep it</button>
     </div>
   </div>
 
@@ -1223,15 +1302,34 @@
       <h3>How to play</h3>
       <ul>
         <li>Match <b>color</b>, <b>number</b>, or <b>symbol</b>. Wilds always play.</li>
-        <li>No play? Draw until you get a playable card — you <b>must</b> play it.</li>
+        <li>No play? Draw until you get a playable card — then <b>play it</b> or <b>keep it</b>.</li>
         <li>Stack <b>+2 / +4 / +6 / +10</b> with equal or higher. Full stack hits the one who can’t.</li>
         <li><b>7</b> = swap hands · <b>0</b> = everyone passes hands · <b>25+ cards = OUT</b>.</li>
         <li>Skip Everyone, Discard All, Wild +6/+10, Reverse +4, Color Roulette.</li>
         <li>At 2 cards tap <b>UNO!</b> — win by emptying your hand or last player standing.</li>
+        <li id="help-exp" style="display:none"><b>Expansion:</b> 10 = play again · Wild Discard All · Reverse +8 · Final Attack · Sudden Death (everyone to 24) · one Mercy / No Mercy coin each.</li>
       </ul>
       <button class="btn teal" id="btn-help-close" type="button" style="margin-top:12px">Got it</button>
     </div>
   </div>
+
+  <div class="overlay" id="exp-info" role="dialog" aria-modal="true">
+    <div class="panel">
+      <h3>No Mercy Expansion</h3>
+      <p class="hint">Mattel's Show 'Em No Mercy Expansion pack: 24 more cards, plus one coin per player.</p>
+      <div class="exp-rule"><b>10 · Play Again</b> <small>2 per color</small><p>Play it like a number card, then take another turn right away.</p></div>
+      <div class="exp-rule"><b>Wild Discard All</b> <small>8 cards</small><p>Pick a color: every card of that color in your hand goes under this card. Then pick the color that continues play.</p></div>
+      <div class="exp-rule"><b>Wild Reverse +8</b> <small>4 cards</small><p>Reverse play. The next player in the new direction draws 8 and loses their turn (they may stack +8 or higher).</p></div>
+      <div class="exp-rule"><b>Wild Final Attack</b> <small>2 cards</small><p>Reveal your hand. The next player loses their turn and draws 1 card per Action or Wild card you hold (numbers don't count). 7 or more? They draw 25 instead and everyone else draws 5.</p></div>
+      <div class="exp-rule"><b>Wild Sudden Death</b> <small>2 cards</small><p>Everyone, you included, draws until they hold 24 cards.</p></div>
+      <div class="exp-rule"><b>Coins</b> <small>1 per player, once per game</small><p>Pick a side before the game. <b>Mercy:</b> on your turn, put your whole hand under the discard pile and draw 7 fresh cards. It also saves you automatically when you would reach 25 cards. <b>No Mercy:</b> turn it on, and your next Draw card's penalty is doubled, including when stacking (Reverse +8 becomes +16).</p></div>
+      <button class="btn teal" id="btn-exp-close" type="button" style="margin-top:12px">Got it</button>
+    </div>
+  </div>
+
+  <div class="reveal-strip" id="reveal-strip" role="status"></div>
+
+  <div class="uno-pop" id="uno-pop" role="status" aria-live="polite"></div>
 
   <div class="turn-pop" id="turn-pop">
     <b id="turn-pop-name">Wait for your turn</b>
@@ -1248,7 +1346,7 @@
       <button class="btn teal" id="btn-turn-save" type="button">Save TURN</button>
       <pre id="debug-log"></pre>
       <div class="row">
-        <button class="btn row yellow" id="btn-debug-cards" type="button" title="Show all cards" aria-label="Show all cards">🃏</button>
+        <button class="btn row yellow" id="btn-debug-cards" type="button" title="Show all cards" aria-label="Show all cards" data-ico="cards"></button>
         <button class="btn row teal" id="btn-debug-copy" type="button">Copy log</button>
         <button class="btn row blue" id="btn-debug-probe" type="button">Test ICE</button>
         <button class="btn row ghost" id="btn-debug-close" type="button">Close</button>
@@ -1265,7 +1363,7 @@
     </div>
   </div>
 
-  <button id="btn-debug" type="button" title="Debug" aria-label="Debug">🐞</button>
+  <button id="btn-debug" type="button" title="Debug" aria-label="Debug" data-ico="bug"></button>
 
   <div class="toast" id="toast"></div>
 
@@ -1284,20 +1382,31 @@
     const CATCH_WINDOW_MAX_MS = 2000;
     const UNO_HINT_CHANCE = 0.28;
     const FACE = {
-      skip: "⊘",
-      reverse: "⇄",
+      skip: "Skip",
+      reverse: "Reverse",
       draw2: "+2",
       draw4: "+4",
-      skipAll: "⏭",
-      discardAll: "✕",
-      wild6: "+6",
-      wild10: "+10",
-      wildRev4: "⇄+4",
-      wildRoulette: "🎡",
+      skipAll: "Skip Everyone",
+      discardAll: "Discard All",
+      wild6: "Wild +6",
+      wild10: "Wild +10",
+      wildRev4: "Wild Reverse +4",
+      wildRoulette: "Color Roulette",
+      wildDiscardAll: "Wild Discard All",
+      wildRev8: "Wild Reverse +8",
+      wildFinal: "Wild Final Attack",
+      wildSudden: "Wild Sudden Death",
     };
     const MERCY_LIMIT = 25;
+    // Show 'Em No Mercy Expansion (Mattel JJB29): 24 cards + 1 Mercy / No Mercy coin per player
+    const EXP_KEY = "uno-nm-expansion";
+    const COIN_KEY = "uno-nm-coin";
+    const COIN_SIDES = ["mercy", "nomercy"];
+    const REV_DRAW = ["wildRev4", "wildRev8"];
+    const SUDDEN_DEATH_HAND = 24;
+    const FINAL_ATTACK_BIG = 7;
     const DRAW_VALUES = {
-      draw2: 2, draw4: 4, wildRev4: 4, wild6: 6, wild10: 10,
+      draw2: 2, draw4: 4, wildRev4: 4, wild6: 6, wild10: 10, wildRev8: 8,
     };
 
     const $ = MiniGames.$;
@@ -1577,25 +1686,33 @@
       }
     }
 
-    function buildDeck() {
+    function buildDeck(expansion) {
       const cards = [];
       let id = 1;
+      // 168 cards: per color 0–9 ×2 (80), Skip/Reverse/+2/Discard All ×3, +4/Skip Everyone ×2;
+      // wilds: Reverse +4 ×8, +6 ×4, +10 ×4, Color Roulette ×8
+      const perColor = { skip: 3, reverse: 3, draw2: 3, discardAll: 3, draw4: 2, skipAll: 2 };
       for (const color of COLORS) {
-        cards.push({ id: id++, color, value: 0 });
-        for (let n = 1; n <= 9; n++) {
+        for (let n = 0; n <= 9; n++) {
           cards.push({ id: id++, color, value: n });
           cards.push({ id: id++, color, value: n });
         }
-        for (const v of ["skip", "reverse", "draw2", "draw4", "skipAll", "discardAll"]) {
-          cards.push({ id: id++, color, value: v });
-          cards.push({ id: id++, color, value: v });
+        for (const v of Object.keys(perColor)) {
+          for (let k = 0; k < perColor[v]; k++) cards.push({ id: id++, color, value: v });
         }
       }
-      for (let i = 0; i < 4; i++) {
-        cards.push({ id: id++, color: "wild", value: "wild6" });
-        cards.push({ id: id++, color: "wild", value: "wild10" });
-        cards.push({ id: id++, color: "wild", value: "wildRev4" });
-        cards.push({ id: id++, color: "wild", value: "wildRoulette" });
+      const wilds = { wildRev4: 8, wild6: 4, wild10: 4, wildRoulette: 8 };
+      for (const v of Object.keys(wilds)) {
+        for (let k = 0; k < wilds[v]; k++) cards.push({ id: id++, color: "wild", value: v });
+      }
+      if (expansion) {
+        // 24 cards: 10 Play Again ×2 per color, Wild Discard All ×8, Wild Reverse +8 ×4,
+        // Wild Final Attack ×2, Wild Sudden Death ×2
+        for (const color of COLORS) for (let k = 0; k < 2; k++) cards.push({ id: id++, color, value: 10 });
+        const extra = { wildDiscardAll: 8, wildRev8: 4, wildFinal: 2, wildSudden: 2 };
+        for (const v of Object.keys(extra)) {
+          for (let k = 0; k < extra[v]; k++) cards.push({ id: id++, color: "wild", value: v });
+        }
       }
       return cards;
     }
@@ -1604,12 +1721,55 @@
       return DRAW_VALUES[card && card.value] || 0;
     }
 
+    // No Mercy coin: the boosted card's penalty is doubled (also when stacking)
+    function amountFor(g, card) {
+      const a = drawAmount(card);
+      return a && g.boostId && g.boostId === card.id ? a * 2 : a;
+    }
+    function coinArmed(p) {
+      return !!(p && p.coin === "nomercy" && !p.coinUsed && p.coinArmed);
+    }
+
+    function normalizeCoin(v) {
+      return COIN_SIDES.includes(v) ? v : "mercy";
+    }
+    function loadExpansion() {
+      try { return localStorage.getItem(EXP_KEY) === "1"; } catch (e) { return false; }
+    }
+    function loadCoin() {
+      try { return normalizeCoin(localStorage.getItem(COIN_KEY)); } catch (e) { return "mercy"; }
+    }
+    function coinLabel(side) {
+      return side === "nomercy" ? "No Mercy coin" : "Mercy coin";
+    }
+
     function isWildAction(card) {
       return !!card && card.color === "wild";
     }
 
     function alivePlayers(g) {
       return (g.players || []).filter((p) => !p.kicked && !p.eliminated);
+    }
+
+    // Card artwork: flat SVG icons for action symbols, short text for numbers / draw amounts
+    const MARK_ICON = {
+      skip: "skip", reverse: "reverse", skipAll: "skipAll", discardAll: "discardAll", wildRoulette: "roulette", wildRev4: "reverse",
+      wildRev8: "reverse", wildDiscardAll: "discardAll", wildFinal: "flame", wildSudden: "hourglass",
+    };
+    const MARK_TEXT = { wild6: "+6", wild10: "+10" };
+    function paintMark(el, card) {
+      const ic = MARK_ICON[card.value];
+      if (!ic) {
+        el.textContent = MARK_TEXT[card.value] || labelOf(card);
+        return;
+      }
+      const extra = { wildRev4: "+4", wildRev8: "+8", wildSudden: "24" }[card.value] || "";
+      el.innerHTML = MiniGames.icon(ic) + (extra ? '<span class="mark-plus">' + extra + "</span>" : "");
+    }
+
+    function cardName(card) {
+      const c = card.color === "wild" ? "" : card.color[0].toUpperCase() + card.color.slice(1) + " ";
+      return c + labelOf(card);
     }
 
     function labelOf(card) {
@@ -1636,10 +1796,10 @@
       faceBox.className = "card-face";
       const tl = document.createElement("span");
       tl.className = "corner tl";
-      tl.textContent = labelOf(card);
+      paintMark(tl, card);
       const br = document.createElement("span");
       br.className = "corner br";
-      br.textContent = labelOf(card);
+      paintMark(br, card);
       const oval = document.createElement("div");
       oval.className = "oval";
       if (isWildAction(card)) {
@@ -1649,12 +1809,12 @@
         oval.append(pie);
         const face = document.createElement("span");
         face.className = "face";
-        face.textContent = labelOf(card);
+        paintMark(face, card);
         oval.append(face);
       } else {
         const face = document.createElement("span");
         face.className = "face";
-        face.textContent = labelOf(card);
+        paintMark(face, card);
         oval.append(face);
       }
       faceBox.append(tl, oval, br);
@@ -1674,6 +1834,8 @@
       cards.push({ id: id++, color: "wild", value: "wild10" });
       cards.push({ id: id++, color: "wild", value: "wildRev4" });
       cards.push({ id: id++, color: "wild", value: "wildRoulette" });
+      for (const color of COLORS) cards.push({ id: id++, color, value: 10 });
+      for (const v of ["wildDiscardAll", "wildRev8", "wildFinal", "wildSudden"]) cards.push({ id: id++, color: "wild", value: v });
       return cards;
     }
 
@@ -1817,7 +1979,7 @@
         el.hidden = !show;
         el.classList.toggle("live", on);
         el.classList.toggle("mic-off", !on);
-        el.textContent = on ? "🎤 On" : "🎤 Mic";
+        MiniGames.setIcon(el, "mic", on ? "On" : "Mic");
         el.title = on ? "Mute microphone" : "Turn on microphone";
         el.setAttribute("aria-pressed", on ? "true" : "false");
       });
@@ -2117,6 +2279,7 @@
       if (g.choosingColor === p.id) {
         g.currentColor = "red";
         g.choosingColor = null;
+        g.colorStep = null;
       }
       if (g.stackChoice === p.id) g.stackChoice = null;
       if (g.players[g.turn] && g.players[g.turn].id === p.id) {
@@ -2250,8 +2413,9 @@
 
     function canStackCard(g, card) {
       if (!g.pendingDraw) return false;
-      const amt = drawAmount(card);
+      let amt = drawAmount(card);
       if (!amt) return false;
+      if (coinArmed(g.players[g.turn])) amt *= 2;
       return amt >= (g.pendingStep || 0);
     }
 
@@ -2273,7 +2437,8 @@
       const val = (v) => (typeof v === "number" ? v : {
         skip: 10, reverse: 11, draw2: 12, draw4: 13, skipAll: 14, discardAll: 15,
         wild6: 16, wild10: 17, wildRev4: 18, wildRoulette: 19,
-      }[v] || 20);
+        wildRev8: 20, wildDiscardAll: 21, wildFinal: 22, wildSudden: 23,
+      }[v] || 30);
       return hand.slice().sort((a, b) => order[a.color] - order[b.color] || val(a.value) - val(b.value));
     }
 
@@ -2310,8 +2475,29 @@
 
     function checkMercy(g, player) {
       if (!player || player.eliminated || player.kicked) return false;
-      if (player.hand.length >= MERCY_LIMIT) return eliminatePlayer(g, player);
+      if (player.hand.length >= MERCY_LIMIT) {
+        if (player.coin === "mercy" && !player.coinUsed) {
+          useMercyCoin(g, player, true);
+          return false;
+        }
+        return eliminatePlayer(g, player);
+      }
       return false;
+    }
+
+    // Mercy coin: whole hand to the bottom of the discard pile, then 7 fresh cards
+    function useMercyCoin(g, p, saved) {
+      p.coinUsed = true;
+      p.coinArmed = false;
+      const old = p.hand;
+      p.hand = [];
+      g.discard.splice(0, 0, ...old);
+      p.calledUno = false;
+      closeCatchWindow(p.id);
+      drawCards(g, p, 7);
+      g.mercySaved = p.id;
+      flashAll(g, p.name + (saved ? " was saved by the Mercy coin!" : " used the Mercy coin!"), "uno");
+      g.banner = p.name + " threw away " + old.length + " cards and drew 7 (Mercy coin)";
     }
 
     function drawCards(g, player, n) {
@@ -2369,16 +2555,22 @@
         stackChoice: game.stackChoice || null,
         choosingSwap: game.choosingSwap || null,
         rouletteChooser: game.rouletteChooser || null,
+        expansion: !!game.expansion,
+        colorStep: game.choosingColor === id ? game.colorStep || null : null,
+        reveal: game.reveal || null,
         you: {
           id,
           hand: sortHand(hand),
           calledUno: p ? p.calledUno : false,
           isTurn: game.players[game.turn].id === id,
+          coin: coinCode(p),
         },
         legal,
         lastPlay: game.lastPlay || null,
         playSeq: game.playSeq || 0,
         unoHintSeq: catchHintSeqFor(game, id),
+        flash: game.flash || null,
+        notice: (game.notices && game.notices[id]) || null,
         paused,
         away: (game.awayIds || []).filter((aid) => aid && aid !== "host").map((aid) => {
           const x = game.players.find((p) => p.id === aid);
@@ -2396,18 +2588,27 @@
           bot: !!x.bot,
           mic: micOf(x.id),
           eliminated: !!x.eliminated,
+          coin: coinCode(x, true),
         })),
       };
+    }
+
+    // "m"/"n" = side, then "u" if used, "a" if armed (armed is private)
+    function coinCode(p, isPublic) {
+      if (!p || !p.coin) return "";
+      return (p.coin === "nomercy" ? "n" : "m") + (p.coinUsed ? "u" : "") + (!isPublic && p.coinArmed ? "a" : "");
     }
 
     const C1 = { r: "red", y: "yellow", g: "green", b: "blue", w: "wild" };
     const V1 = {
       s: "skip", r: "reverse", d: "draw2", D: "draw4", a: "skipAll", x: "discardAll",
       6: "wild6", T: "wild10", R: "wildRev4", o: "wildRoulette",
+      X: "wildDiscardAll", E: "wildRev8", F: "wildFinal", Z: "wildSudden",
     };
     const VPACK = {
       skip: "s", reverse: "r", draw2: "d", draw4: "D", skipAll: "a", discardAll: "x",
       wild6: "6", wild10: "T", wildRev4: "R", wildRoulette: "o",
+      wildDiscardAll: "X", wildRev8: "E", wildFinal: "F", wildSudden: "Z",
     };
 
     function packCard(c) {
@@ -2429,9 +2630,10 @@
           p: "l",
           r: view.room,
           y: view.you && view.you.id,
-          pl: (view.players || []).map((x) => [x.id, x.name, x.color, x.connected === false ? 0 : 1, x.mic ? 1 : 0]),
+          pl: (view.players || []).map((x) => [x.id, x.name, x.color, x.connected === false ? 0 : 1, x.mic ? 1 : 0, x.coin || ""]),
           vc: (view.voice || []).map((v) => [v.vid, v.pid, v.on ? 1 : 0]),
           lv: LEVEL_PACK[view.difficulty] || "m",
+          xe: view.expansion ? 1 : 0,
         };
       }
       return {
@@ -2453,15 +2655,20 @@
         sw: view.choosingSwap || 0,
         rq: view.rouletteChooser || 0,
         sc: view.stackChoice || 0,
-        y: [view.you.id, (view.you.hand || []).map(packCard), view.you.calledUno ? 1 : 0, view.you.isTurn ? 1 : 0],
+        xe: view.expansion ? 1 : 0,
+        cs: view.colorStep || 0,
+        rv: view.reveal ? [view.reveal.seq, view.reveal.by, view.reveal.cards, view.reveal.numbers] : 0,
+        y: [view.you.id, (view.you.hand || []).map(packCard), view.you.calledUno ? 1 : 0, view.you.isTurn ? 1 : 0, view.you.coin || ""],
         g: view.legal || [],
         lp: view.lastPlay ? [view.lastPlay.seq, view.lastPlay.playerId, packCard(view.lastPlay.card)] : 0,
         q: view.playSeq || 0,
         h: 0,
         uh: view.unoHintSeq || 0,
+        fl: view.flash ? [view.flash.seq, view.flash.text, view.flash.kind || ""] : 0,
+        nt: view.notice ? [view.notice.seq, view.notice.text] : 0,
         ps: view.paused ? 1 : 0,
         aw: (view.away || []).map((x) => [x.id, x.name]),
-        pl: (view.players || []).map((x) => [x.id, x.name, x.color, x.count, x.connected === false ? 0 : 1, x.calledUno ? 1 : 0, x.isTurn ? 1 : 0, x.bot ? 1 : 0, x.mic ? 1 : 0, x.eliminated ? 1 : 0]),
+        pl: (view.players || []).map((x) => [x.id, x.name, x.color, x.count, x.connected === false ? 0 : 1, x.calledUno ? 1 : 0, x.isTurn ? 1 : 0, x.bot ? 1 : 0, x.mic ? 1 : 0, x.eliminated ? 1 : 0, x.coin || ""]),
         vc: (view.voice || []).map((v) => [v.vid, v.pid, v.on ? 1 : 0]),
       };
     }
@@ -2474,9 +2681,10 @@
           phase: "lobby",
           room: raw.r,
           you: { id: raw.y },
-          players: (raw.pl || []).map((x) => ({ id: x[0], name: x[1], color: x[2], connected: !!x[3], mic: !!x[4] })),
+          players: (raw.pl || []).map((x) => ({ id: x[0], name: x[1], color: x[2], connected: !!x[3], mic: !!x[4], coin: x[5] || "" })),
           voice: (raw.vc || []).map((v) => ({ vid: v[0], pid: v[1], on: !!v[2] })),
           difficulty: LEVEL_UNPACK[raw.lv] || "medium",
+          expansion: !!raw.xe,
         };
       }
       const you = raw.y || [];
@@ -2499,16 +2707,22 @@
         choosingSwap: raw.sw || null,
         rouletteChooser: raw.rq || null,
         stackChoice: raw.sc || null,
+        expansion: !!raw.xe,
+        colorStep: raw.cs || null,
+        reveal: raw.rv ? { seq: raw.rv[0], by: raw.rv[1], cards: raw.rv[2] || [], numbers: raw.rv[3] || 0 } : null,
         you: {
           id: you[0],
           hand: (you[1] || []).map(unpackCard),
           calledUno: !!you[2],
           isTurn: !!you[3],
+          coin: you[4] || "",
         },
         legal: raw.g || [],
         lastPlay: raw.lp ? { seq: raw.lp[0], playerId: raw.lp[1], card: unpackCard(raw.lp[2]) } : null,
         playSeq: raw.q || 0,
         unoHintSeq: raw.uh || 0,
+        flash: raw.fl ? { seq: raw.fl[0], text: raw.fl[1], kind: raw.fl[2] } : null,
+        notice: raw.nt ? { seq: raw.nt[0], text: raw.nt[1] } : null,
         paused: !!raw.ps,
         away: (raw.aw || []).filter((x) => x[0] && x[0] !== "host").map((x) => ({ id: x[0], name: x[1] })),
         players: (raw.pl || []).map((x) => ({
@@ -2522,6 +2736,7 @@
           bot: !!x[7],
           mic: !!x[8],
           eliminated: !!x[9],
+          coin: x[10] || "",
         })),
         voice: (raw.vc || []).map((v) => ({ vid: v[0], pid: v[1], on: !!v[2] })),
       };
@@ -2548,7 +2763,8 @@
 
     function createGame(people) {
       clearAllCatchWindows();
-      const deck = shuffle(buildDeck());
+      const expansion = !!state.expansion;
+      const deck = shuffle(buildDeck(expansion));
       const players = people.map((p, i) => ({
         id: p.id,
         name: p.name,
@@ -2559,6 +2775,9 @@
         calledUno: false,
         kicked: false,
         bot: !!p.bot,
+        coin: expansion ? (p.bot ? COIN_SIDES[Math.floor(Math.random() * 2)] : normalizeCoin(p.coin)) : null,
+        coinUsed: false,
+        coinArmed: false,
       }));
       dealOpeningHands(deck, players, isUnoPower);
       let top = deck.pop();
@@ -2593,6 +2812,9 @@
         lastPlay: null,
         catchWindows: {},
         unoHintSeq: 0,
+        expansion,
+        colorStep: null,
+        boostId: 0,
       };
     }
 
@@ -2647,28 +2869,21 @@
     function resolvePendingDraw(g) {
       const p = g.players[g.turn];
       const n = g.pendingDraw || 0;
-      if (p && n && !p.eliminated) {
-        const got = drawCards(g, p, n);
-        sfx("draw");
-        if (p.eliminated) {
-          g.pendingDraw = 0;
-          g.pendingStep = 0;
-          g.pendingKind = null;
-          g.stackChoice = null;
-          g.drawnCardId = null;
-          if (g.phase === "end") return;
-          g.turn = nextSeat(g, g.turn);
-          return;
-        }
-        g.banner = got.length < n
-          ? (p.name + " draws " + got.length + " of " + n + " (deck empty)")
-          : (p.name + " draws " + got.length);
-      }
+      // Clear the stack first: if Mercy knocks the drawer out, eliminatePlayer
+      // advances the turn itself, so we must not advance it a second time.
       g.pendingDraw = 0;
       g.pendingStep = 0;
       g.pendingKind = null;
       g.stackChoice = null;
       g.drawnCardId = null;
+      if (p && n && !p.eliminated) {
+        const got = drawCards(g, p, n);
+        sfx("draw");
+        if (p.eliminated) return;
+        g.banner = got.length < n
+          ? (p.name + " draws " + got.length + " of " + n + " (deck empty)")
+          : (p.name + " draws " + got.length);
+      }
       g.turn = nextSeat(g, g.turn);
     }
 
@@ -2687,7 +2902,7 @@
     }
 
     function passPlusToNext(g, card) {
-      const add = drawAmount(card);
+      const add = amountFor(g, card);
       g.pendingDraw = (g.pendingDraw || 0) + add;
       g.pendingStep = add;
       g.pendingKind = String(add);
@@ -2700,7 +2915,7 @@
     }
 
     function passPlusToSelf(g, card) {
-      const add = drawAmount(card);
+      const add = amountFor(g, card);
       g.pendingDraw = (g.pendingDraw || 0) + add;
       g.pendingStep = add;
       g.pendingKind = String(add);
@@ -2719,7 +2934,8 @@
         else keep.push(c);
       }
       player.hand = keep;
-      if (dumped.length) g.discard.push(...dumped);
+      // Rules: "Place the extra cards under the Discard All Card" — it stays on top.
+      if (dumped.length) g.discard.splice(Math.max(0, g.discard.length - 1), 0, ...dumped);
       if (player.hand.length > 1) player.calledUno = false;
       if (player.hand.length === 1 && !player.calledUno) openCatchWindow(g, player);
       return dumped.length;
@@ -2750,13 +2966,13 @@
         if (isWildAction(card)) return;
         if (drawAmount(card)) {
           const victim = g.players[nextSeat(g, g.turn)];
-          drawCards(g, victim, (g.pendingDraw || 0) + drawAmount(card));
+          drawCards(g, victim, (g.pendingDraw || 0) + amountFor(g, card));
         }
         g.pendingDraw = 0;
         g.pendingStep = 0;
         g.pendingKind = null;
         g.stackChoice = null;
-        finishGame(player.id);
+        if (g.phase !== "end") finishGame(player.id);
         return;
       }
       applyActionThenAdvance(g, card);
@@ -2789,6 +3005,9 @@
         rotateHands(g);
         g.banner = "0 — all hands pass";
         g.turn = nextSeat(g, g.turn);
+      } else if (card.value === 10) {
+        g.banner = g.players[g.turn].name + " played a 10 — play again";
+        return;
       } else if (card.value === 7) {
         g.choosingSwap = g.players[g.turn].id;
         g.banner = g.players[g.turn].name + " must swap hands";
@@ -2812,17 +3031,25 @@
       if (!p || p.eliminated || g.players[g.turn].id !== playerId) return;
       const card = p.hand.find((c) => c.id === cardId);
       if (!card || !canPlayCard(g, p.hand, card)) return;
+      closeOtherCatchWindows(playerId);
       p.hand = p.hand.filter((c) => c.id !== cardId);
       g.discard.push(card);
       g.playSeq = (g.playSeq || 0) + 1;
       g.lastPlay = { seq: g.playSeq, playerId, card: { id: card.id, color: card.color, value: card.value } };
       if (card.color !== "wild") g.currentColor = card.color;
       sfx("play");
-      if (card.value === "wild6" || card.value === "wild10" || card.value === "wildRev4") {
+      if (drawAmount(card) && coinArmed(p)) {
+        p.coinUsed = true;
+        p.coinArmed = false;
+        g.boostId = card.id;
+        flashAll(g, p.name + " used the No Mercy coin: +" + drawAmount(card) + " becomes +" + drawAmount(card) * 2 + "!", "caught");
+      }
+      if (isWildAction(card) && card.value !== "wildRoulette") {
         g.choosingColor = playerId;
         g.drawnCardId = null;
         g.stackChoice = null;
-        g.banner = p.name + " played " + labelOf(card) + ". Pick a color";
+        g.colorStep = card.value === "wildDiscardAll" && p.hand.length ? "discard" : null;
+        g.banner = p.name + " played " + cardName(card) + (g.colorStep ? ". Pick the color to discard" : ". Pick a color");
         if (!p.hand.length) g.banner = p.name + " wins after picking a color";
         if (p.hand.length === 1 && !p.calledUno) openCatchWindow(g, p);
         hostBroadcast();
@@ -2843,7 +3070,7 @@
         hostBroadcast();
         return;
       }
-      g.banner = p.name + " played " + labelOf(card);
+      g.banner = p.name + " played " + cardName(card);
       afterPlay(g, p, card);
       hostBroadcast();
     }
@@ -2854,6 +3081,7 @@
       if (isPaused()) return;
       const p = g.players.find((x) => x.id === playerId);
       if (!p || p.eliminated || g.players[g.turn].id !== playerId) return;
+      closeOtherCatchWindows(playerId);
       if (g.pendingDraw) {
         if (g.stackChoice && g.stackChoice !== playerId) return;
         g.stackChoice = null;
@@ -2863,9 +3091,10 @@
       }
       if (g.stackChoice) return;
       if (g.drawnCardId) return;
-      // No Mercy: keep drawing until a playable card, then must play it
+      // No Mercy: keep drawing until a playable card, then stop and let the player decide
       let playable = null;
       let drawn = 0;
+      let saved = false;
       for (let guard = 0; guard < 80; guard++) {
         ensureDeck(g);
         if (!g.deck.length) break;
@@ -2875,6 +3104,7 @@
         if (p.hand.length > 1) p.calledUno = false;
         if (p.hand.length >= MERCY_LIMIT) {
           checkMercy(g, p);
+          saved = !p.eliminated;
           playable = null;
           break;
         }
@@ -2888,6 +3118,12 @@
         hostBroadcast();
         return;
       }
+      if (saved) {
+        g.banner = p.name + " hit " + MERCY_LIMIT + " cards — the Mercy coin saved them. Turn passes";
+        g.turn = nextSeat(g, g.turn);
+        hostBroadcast();
+        return;
+      }
       if (!playable) {
         g.banner = drawn
           ? (p.name + " drew " + drawn + " — deck empty")
@@ -2896,14 +3132,23 @@
         hostBroadcast();
         return;
       }
-      g.banner = p.name + " drew " + drawn + " → plays " + labelOf(playable);
+      g.drawnCardId = playable.id;
+      g.banner = p.name + " drew " + drawn + (drawn === 1 ? " card" : " cards") + " — play or keep?";
       hostBroadcast();
-      hostPlay(playerId, playable.id);
     }
 
     function hostPass(playerId) {
-      // No Mercy: drawn card must be played — Keep is disabled
-      return;
+      // Keep the card that was just drawn and end the turn
+      const g = state.game;
+      if (!g || g.phase !== "playing" || isPaused()) return;
+      if (!g.drawnCardId || g.choosingColor || g.rouletteChooser || g.choosingSwap || g.stackChoice || g.pendingDraw) return;
+      const p = g.players[g.turn];
+      if (!p || p.id !== playerId || p.eliminated) return;
+      if (!p.hand.some((c) => c.id === g.drawnCardId)) return;
+      g.drawnCardId = null;
+      g.turn = nextSeat(g, g.turn);
+      g.banner = p.name + " kept the card";
+      hostBroadcast();
     }
 
     function hostSwap(playerId, targetId) {
@@ -2991,7 +3236,7 @@
       if (!g || g.phase !== "playing" || !player || player.kicked) return;
       if (player.hand.length !== 1 || player.calledUno) return;
       closeCatchWindow(player.id);
-      const ms = catchWindowMs();
+      const ms = 60000; // closed earlier by closeOtherCatchWindows when the next player acts
       const hint = Math.random() < UNO_HINT_CHANCE;
       g.catchWindows = g.catchWindows || {};
       g.catchWindows[player.id] = { until: Date.now() + ms, hint };
@@ -3024,16 +3269,49 @@
       }
     }
 
+    // Popup shown on every screen (UNO calls, catches)
+    function flashAll(g, text, kind) {
+      g.flashSeq = (g.flashSeq || 0) + 1;
+      g.flash = { seq: g.flashSeq, text, kind: kind || "" };
+    }
+
+    // Private message for one player (e.g. why Caught! did nothing)
+    function noticeTo(g, playerId, text) {
+      g.noticeSeq = (g.noticeSeq || 0) + 1;
+      g.notices = g.notices || {};
+      g.notices[playerId] = { seq: g.noticeSeq, text };
+    }
+
+    // Official: you can be caught until the next player begins their turn
+    function closeOtherCatchWindows(actorId) {
+      const g = state.game;
+      for (const id of Object.keys((g && g.catchWindows) || {})) {
+        if (id !== actorId) closeCatchWindow(id);
+      }
+    }
+
+    function caughtMissReason(g, callerId) {
+      const ones = g.players.filter((x) => x.id !== callerId && !x.kicked && !x.eliminated && x.hand.length === 1);
+      if (!ones.length) return "Nobody has just one card right now.";
+      const safe = ones.filter((x) => x.calledUno);
+      if (safe.length === ones.length) {
+        return safe.map((x) => x.name).join(", ") + " already said UNO, so they can't be caught.";
+      }
+      return "Too late, the next player has already started their turn.";
+    }
+
     function hostUno(playerId) {
       const g = state.game;
       if (!g || g.phase !== "playing") return;
       if (isPaused()) return;
       const p = g.players.find((x) => x.id === playerId);
       if (!p || p.hand.length > 2) return;
+      const already = p.calledUno;
       p.calledUno = true;
       closeCatchWindow(playerId);
       sfx("uno");
       g.banner = p.name + " says UNO!";
+      if (!already) flashAll(g, p.name + " said UNO!", "uno");
       hostBroadcast();
     }
 
@@ -3044,11 +3322,16 @@
       const caller = g.players.find((p) => p.id === callerId);
       if (!caller || caller.kicked) return;
       const victim = activeCatchVictim(g, callerId);
-      if (!victim) return;
+      if (!victim) {
+        noticeTo(g, callerId, caughtMissReason(g, callerId));
+        hostBroadcast();
+        return;
+      }
       g.catchLock = true;
       closeCatchWindow(victim.id);
       drawCards(g, victim, 2);
       g.banner = caller.name + " caught " + victim.name + "! Draw 2";
+      flashAll(g, caller.name + " caught " + victim.name + "! +2 cards", "caught");
       sfx("bad");
       g.catchLock = false;
       hostBroadcast();
@@ -3059,6 +3342,7 @@
       if (!g || g.phase !== "playing") return;
       if (isPaused()) return;
       if (g.stackChoice !== playerId || g.players[g.turn].id !== playerId) return;
+      closeOtherCatchWindows(playerId);
       if (action === "take") {
         g.stackChoice = null;
         resolvePendingDraw(g);
@@ -3097,23 +3381,43 @@
       }
 
       if (g.choosingColor !== playerId) return;
+      if (g.colorStep === "discard") {
+        // Wild Discard All: first pick = the color you throw away; the card stays on top
+        g.colorStep = null;
+        const dp = g.players.find((x) => x.id === playerId);
+        const n = discardAllMatching(g, dp, color);
+        if (!dp.hand.length) {
+          g.choosingColor = null;
+          g.banner = dp.name + " discarded every " + color + " card and is out of cards!";
+          finishGame(dp.id);
+          return;
+        }
+        g.banner = dp.name + " discarded " + n + " " + color + " card" + (n === 1 ? "" : "s") + ". Now pick the color to play";
+        hostBroadcast();
+        return;
+      }
       g.currentColor = color;
       g.choosingColor = null;
       const p = g.players.find((x) => x.id === playerId);
       const card = topCard(g);
       if (!p.hand.length) {
+        if (REV_DRAW.includes(card.value)) g.direction *= -1;
         if (drawAmount(card)) {
           const victim = g.players[nextSeat(g, g.turn)];
-          drawCards(g, victim, (g.pendingDraw || 0) + drawAmount(card));
+          drawCards(g, victim, (g.pendingDraw || 0) + amountFor(g, card));
         }
         g.pendingDraw = 0;
         g.pendingStep = 0;
         g.pendingKind = null;
         g.stackChoice = null;
-        finishGame(p.id);
+        if (g.phase !== "end") finishGame(p.id);
         return;
       }
-      if (card.value === "wildRev4") {
+      if (card.value === "wildFinal") {
+        finalAttack(g, p);
+      } else if (card.value === "wildSudden") {
+        suddenDeath(g, p);
+      } else if (REV_DRAW.includes(card.value)) {
         if (alivePlayers(g).length === 2) {
           g.direction *= -1;
           passPlusToSelf(g, card);
@@ -3127,6 +3431,57 @@
         g.banner = "Color is " + color;
         g.turn = nextSeat(g, g.turn);
       }
+      hostBroadcast();
+    }
+
+    // Wild Final Attack: reveal your hand; the next player draws 1 per action/wild card and loses their turn.
+    // 7+ action/wild cards: they draw 25 instead and everyone else draws 5.
+    function finalAttack(g, p) {
+      const shown = p.hand.filter((c) => typeof c.value !== "number");
+      const n = shown.length;
+      const vi = nextSeat(g, g.turn);
+      const victim = g.players[vi];
+      const names = shown.map(cardName);
+      flashAll(g, "Final Attack! " + p.name + " reveals " + n + " action card" + (n === 1 ? "" : "s"), "caught");
+      g.reveal = { seq: (g.reveal ? g.reveal.seq : 0) + 1, by: p.name, cards: names.slice(0, 30), numbers: p.hand.length - n };
+      if (n >= FINAL_ATTACK_BIG) {
+        drawCards(g, victim, 25);
+        for (const x of alivePlayers(g)) if (x.id !== p.id && x.id !== victim.id) drawCards(g, x, 5);
+      } else if (n) {
+        drawCards(g, victim, n);
+      }
+      if (g.phase !== "playing") return;
+      g.turn = nextSeat(g, vi);
+      const hit = n >= FINAL_ATTACK_BIG ? victim.name + " draws 25, everyone else draws 5" : victim.name + " draws " + n;
+      g.banner = "Final Attack (" + n + " action cards): " + hit + (victim.eliminated ? " — and is OUT" : "");
+    }
+
+    // Wild Sudden Death: everyone, including you, draws up to 24 cards
+    function suddenDeath(g, p) {
+      for (const x of alivePlayers(g)) {
+        const need = SUDDEN_DEATH_HAND - x.hand.length;
+        if (need > 0) drawCards(g, x, need);
+      }
+      flashAll(g, "Sudden Death! Everyone draws up to " + SUDDEN_DEATH_HAND, "caught");
+      if (g.phase !== "playing") return;
+      g.turn = nextSeat(g, g.turn);
+      g.banner = "Sudden Death — everyone has " + SUDDEN_DEATH_HAND + " cards";
+    }
+
+    function hostCoin(playerId) {
+      const g = state.game;
+      if (!g || g.phase !== "playing" || isPaused()) return;
+      const p = g.players.find((x) => x.id === playerId);
+      if (!p || p.eliminated || !p.coin || p.coinUsed) return;
+      if (p.coin === "nomercy") {
+        p.coinArmed = !p.coinArmed;
+        noticeTo(g, p.id, p.coinArmed ? "No Mercy coin ready: your next Draw card counts double" : "No Mercy coin put away");
+        hostBroadcast();
+        return;
+      }
+      if (g.players[g.turn].id !== playerId || g.choosingColor || g.choosingSwap || g.rouletteChooser || g.drawnCardId) return;
+      useMercyCoin(g, p, false);
+      if (g.stackChoice === p.id && !stackableInHand(g, p.hand).length) g.banner += " — still faces +" + g.pendingDraw;
       hostBroadcast();
     }
 
@@ -3165,6 +3520,7 @@
         g.stackChoice = null;
         if (p.hand.length === 2) hostUno(id);
         plus.sort((a, b) => drawAmount(b) - drawAmount(a));
+        if (p.coin === "nomercy" && !p.coinUsed && g.pendingDraw >= 6) p.coinArmed = true;
         hostPlay(id, plus[0].id);
         return;
       }
@@ -3172,7 +3528,25 @@
         hostDraw(id);
         return;
       }
-      const playable = p.hand.filter((c) => canPlayCard(g, p.hand, c));
+      if (g.drawnCardId) {
+        const drawnCard = p.hand.find((c) => c.id === g.drawnCardId);
+        const selfHit = drawnCard && REV_DRAW.includes(drawnCard.value) && alivePlayers(g).length === 2
+          && !p.hand.some((c) => c.id !== drawnCard.id && drawAmount(c) >= 4);
+        if (!drawnCard || selfHit) {
+          hostPass(id);
+          return;
+        }
+        if (p.hand.length === 2) hostUno(id);
+        hostPlay(id, drawnCard.id);
+        return;
+      }
+      if (p.coin === "mercy" && !p.coinUsed && p.hand.length >= 18) {
+        hostCoin(id);
+        return;
+      }
+      const mostCards = alivePlayers(g).every((x) => x.hand.length <= p.hand.length);
+      // Sudden Death only helps a bot that is already holding the most cards
+      const playable = p.hand.filter((c) => canPlayCard(g, p.hand, c) && (c.value !== "wildSudden" || mostCards));
       if (!playable.length) {
         hostDraw(id);
         return;
@@ -3185,6 +3559,9 @@
       }
       choice = choice
         || playable.find((c) => c.value === "discardAll" && p.hand.filter((x) => x.color === c.color).length >= 3)
+        || (mostCards && playable.find((c) => c.value === "wildSudden"))
+        || playable.find((c) => c.value === "wildFinal" && p.hand.filter((x) => typeof x.value !== "number").length >= 4)
+        || playable.find((c) => c.value === 10)
         || playable.find((c) => c.color === g.currentColor && typeof c.value === "number")
         || playable.find((c) => c.color === g.currentColor)
         || playable.find((c) => c.value === top.value && c.color !== "wild")
@@ -3192,7 +3569,13 @@
         || playable.find((c) => isWildAction(c))
         || playable[0];
       if (p.hand.length === 2) hostUno(id);
+      if (p.coin === "nomercy" && !p.coinUsed && drawAmount(choice) >= 4 && next && next.hand.length <= 4) p.coinArmed = true;
       hostPlay(id, choice.id);
+    }
+
+    // While someone is catchable, bots wait a little so humans can press Caught!
+    function catchGrace(g, botId) {
+      return Object.keys(g.catchWindows || {}).some((id) => id !== botId) ? 2500 : 0;
     }
 
     function maybeBot() {
@@ -3217,11 +3600,20 @@
       }
       if (g.stackChoice) {
         const p = g.players.find((x) => x.id === g.stackChoice);
-        if (p && p.bot) state.botTimer = setTimeout(() => botAct(p.id), 700 + Math.random() * 250);
+        if (p && p.bot) state.botTimer = setTimeout(() => botAct(p.id), 700 + Math.random() * 250 + catchGrace(g, p.id));
         return;
       }
       const p = g.players[g.turn];
-      if (p && p.bot && !p.eliminated) state.botTimer = setTimeout(() => botAct(p.id), 900 + Math.random() * 350);
+      if (p && p.bot && !p.eliminated) state.botTimer = setTimeout(() => botAct(p.id), 900 + Math.random() * 350 + catchGrace(g, p.id));
+    }
+
+    function showUnoPop(text, kind) {
+      const el = $("uno-pop");
+      if (!el) return;
+      el.textContent = text;
+      el.className = "uno-pop show" + (kind ? " " + kind : "");
+      clearTimeout(state.unoPopTimer);
+      state.unoPopTimer = setTimeout(() => el.classList.remove("show"), 1900);
     }
 
     function applyView(view) {
@@ -3232,6 +3624,7 @@
         showScreen("lobby");
         $("turn-pop").classList.remove("show");
         $("stack-pick").classList.remove("show");
+        $("drawn-pick").classList.remove("show");
         $("away-pick").classList.remove("show");
         updateMicUi();
         connectVoiceToAll();
@@ -3242,6 +3635,7 @@
         showScreen("end");
         $("color-pick").classList.remove("show");
         $("stack-pick").classList.remove("show");
+        $("drawn-pick").classList.remove("show");
         $("away-pick").classList.remove("show");
         $("turn-pop").classList.remove("show");
         updateMicUi();
@@ -3254,10 +3648,22 @@
         if (view.startedAt && view.startedAt !== state.hintGameAt) {
           state.hintGameAt = view.startedAt;
           state.seenUnoHintSeq = 0;
+          // don't replay an old popup after a reload / rejoin
+          state.seenFlashSeq = view.flash ? view.flash.seq : 0;
+          state.seenNoticeSeq = view.notice ? view.notice.seq : 0;
         }
         if (view.unoHintSeq && view.unoHintSeq !== state.seenUnoHintSeq) {
           state.seenUnoHintSeq = view.unoHintSeq;
-          toast("👀 Someone might have forgotten UNO...");
+          toast("Someone might have forgotten UNO...");
+        }
+        if (view.flash && view.flash.seq !== state.seenFlashSeq) {
+          state.seenFlashSeq = view.flash.seq;
+          showUnoPop(view.flash.text, view.flash.kind);
+          if (!state.isHost) sfx(view.flash.kind === "caught" ? "bad" : "uno");
+        }
+        if (view.notice && view.notice.seq !== state.seenNoticeSeq) {
+          state.seenNoticeSeq = view.notice.seq;
+          toast(view.notice.text);
         }
         if (state.pendingLocalPlay && view.you && (view.you.hand || []).some((c) => c.id === state.pendingLocalPlay)) {
           state.pendingLocalPlay = 0;
@@ -3265,7 +3671,7 @@
         // Two-row banner: who is playing (top), action text (bottom)
         const turnPlayer = view.players.find((p) => p.isTurn);
         $("banner-turn").textContent = turnPlayer
-          ? (turnPlayer.id === view.you.id ? "🟡 Your turn" : "▶ " + turnPlayer.name + "'s turn")
+          ? (turnPlayer.id === view.you.id ? "Your turn" : turnPlayer.name + "'s turn")
           : "";
         $("banner").textContent = view.banner || "";
         $("draw-count").textContent = view.drawCount + " left";
@@ -3289,7 +3695,7 @@
             }
           }
         }
-        $("dir").textContent = view.direction === 1 ? "↻" : "↺";
+        MiniGames.setIcon($("dir"), view.direction === 1 ? "cw" : "ccw");
         $("color-chip").style.background = {
           red: "#e10600", yellow: "#ffd200", green: "#00a651", blue: "#0077c8",
         }[view.currentColor] || "#0a0a0a";
@@ -3297,16 +3703,55 @@
         renderHand(view);
         $("btn-uno").disabled = view.you.hand.length > 2 || view.you.calledUno;
         $("btn-uno").classList.toggle("pulse", view.you.hand.length === 2 && !view.you.calledUno);
-        $("btn-pass").style.display = "none";
+        const drawnCard = view.you.isTurn && view.drawnCardId && !view.paused
+          ? view.you.hand.find((c) => c.id === view.drawnCardId)
+          : null;
+        $("btn-pass").style.display = drawnCard ? "inline-flex" : "none";
+        $("drawn-pick").classList.toggle("show", !!drawnCard);
+        if (drawnCard) {
+          const box = $("drawn-card");
+          if (box.dataset.cardId !== String(drawnCard.id)) {
+            box.replaceChildren(makeCardEl(drawnCard, "sm"));
+            box.dataset.cardId = String(drawnCard.id);
+          }
+          const colorName = drawnCard.color === "wild" ? "" : drawnCard.color[0].toUpperCase() + drawnCard.color.slice(1) + " ";
+          const NICE = {
+            skip: "Skip", reverse: "Reverse", draw2: "+2", draw4: "+4", skipAll: "Skip Everyone",
+            discardAll: "Discard All", wild6: "Wild +6", wild10: "Wild +10", wildRev4: "Wild Reverse +4",
+            wildRoulette: "Wild Color Roulette",
+          };
+          $("drawn-title").textContent = "You drew " + colorName + (NICE[drawnCard.value] || FACE[drawnCard.value] || String(drawnCard.value));
+          const alive = (view.players || []).filter((x) => !x.eliminated).length;
+          const sub = $("drawn-sub");
+          if (REV_DRAW.includes(drawnCard.value) && alive === 2) {
+            const amt = drawAmount(drawnCard);
+            sub.textContent = "2 players: Reverse +" + amt + " skips your opponent and makes YOU draw " + amt + " (you may stack to send it back).";
+            sub.classList.add("warn");
+          } else {
+            sub.textContent = "It matches — play it now, or keep it and end your turn.";
+            sub.classList.remove("warn");
+          }
+        }
         $("btn-caught").style.display = "inline-flex";
+        renderCoin(view);
+        renderReveal(view);
+        $("help-exp").style.display = view.expansion ? "" : "none";
         $("draw-pile").disabled = !view.you.isTurn || !!view.choosingColor || !!view.rouletteChooser
           || !!view.choosingSwap || !!view.drawnCardId || view.stackChoice === view.you.id || !!view.paused;
         const colorAsk = (view.choosingColor === view.you.id || view.rouletteChooser === view.you.id) && !view.paused;
         $("color-pick").classList.toggle("show", colorAsk);
+        document.querySelectorAll("#color-pick .swatches button").forEach((btn) => {
+          const col = btn.getAttribute("data-color");
+          const n = (view.you.hand || []).filter((c) => c.color === col).length;
+          btn.setAttribute("data-count", String(n));
+          btn.setAttribute("aria-label", col + ", you hold " + n);
+        });
         if (colorAsk) {
           $("color-pick-title").textContent = view.rouletteChooser === view.you.id
             ? "Color Roulette — pick a color"
-            : "Pick a color";
+            : view.colorStep === "discard"
+              ? "Wild Discard All — pick the color to throw away"
+              : "Pick a color";
         }
         const stackAsk = view.stackChoice === view.you.id && !view.paused;
         $("stack-pick").classList.toggle("show", stackAsk);
@@ -3456,6 +3901,40 @@
       });
     }
 
+    function renderCoin(view) {
+      const btn = $("btn-coin");
+      const code = view.you.coin || "";
+      const alive = (view.players || []).some((x) => x.id === view.you.id && !x.eliminated);
+      if (!code || code.includes("u") || !alive) {
+        btn.style.display = "none";
+        return;
+      }
+      btn.style.display = "inline-flex";
+      const armed = code.includes("a");
+      btn.classList.toggle("armed", armed);
+      if (code[0] === "n") {
+        btn.textContent = armed ? "No Mercy: ON" : "No Mercy coin";
+        btn.title = armed ? "Your next Draw card counts double. Tap to put the coin away." : "Tap to double the penalty of your next Draw card";
+        btn.disabled = !!view.paused;
+      } else {
+        btn.textContent = "Mercy coin";
+        btn.title = "On your turn: throw away your whole hand and draw 7 fresh cards (also saves you at 25)";
+        btn.disabled = !view.you.isTurn || !!view.choosingColor || !!view.rouletteChooser || !!view.choosingSwap || !!view.drawnCardId || !!view.paused;
+      }
+    }
+
+    function renderReveal(view) {
+      const r = view.reveal;
+      const el = $("reveal-strip");
+      if (!r || r.seq === state.seenRevealSeq) return;
+      state.seenRevealSeq = r.seq;
+      el.textContent = r.by + " reveals: " + (r.cards.length ? r.cards.join(", ") : "no action cards")
+        + (r.numbers ? " + " + r.numbers + " number card" + (r.numbers === 1 ? "" : "s") : "");
+      el.classList.add("show");
+      clearTimeout(state.revealTimer);
+      state.revealTimer = setTimeout(() => el.classList.remove("show"), 5200);
+    }
+
     function makeOppEl(p) {
       const wrap = document.createElement("div");
       wrap.className = "opp" + (p.isTurn ? " turn" : "") + (p.calledUno && p.count === 1 ? " uno" : "")
@@ -3475,6 +3954,13 @@
       const s = document.createElement("span");
       s.textContent = p.eliminated ? "OUT" : String(p.count);
       meta.append(b, s);
+      if (p.coin) {
+        const c = document.createElement("i");
+        c.className = "opp-coin" + (p.coin.includes("u") ? " used" : "");
+        c.textContent = p.coin[0] === "n" ? "NM" : "M";
+        c.title = coinLabel(p.coin[0] === "n" ? "nomercy" : "mercy") + (p.coin.includes("u") ? " (used)" : "");
+        meta.append(c);
+      }
       wrap.append(hold, meta);
       if (!p.eliminated) requestAnimationFrame(() => layoutFan(fan, { overlap: 0.52, maxRot: 20, arc: 7 }));
       return wrap;
@@ -3612,21 +4098,23 @@
     function renderLobby(view) {
       $("lobby-code").textContent = view.room || state.room;
       MiniGames.renderPlayerList(view.players, state.myId, (p) =>
-        p.connected ? (p.mic ? "mic on" : "connected") : "offline"
+        (p.connected ? (p.mic ? "mic on" : "connected") : "offline")
+        + (view.expansion && p.coin ? " · " + coinLabel(p.coin[0] === "n" ? "nomercy" : "mercy") : "")
       );
+      paintExpansion({ on: !!view.expansion, locked: !state.isHost });
       $("host-settings").style.display = "grid";
       $("host-start-wrap").style.display = state.isHost ? "" : "none";
       paintDealLevel({ level: view.difficulty || state.dealLevel, locked: !state.isHost });
       $("lobby-hint").textContent = state.isHost
-        ? "Need 2–" + MAX_PLAYERS + " players. Tap 🎤 to talk."
-        : "Waiting for the host to start. Tap 🎤 to talk.";
+        ? "Need 2–" + MAX_PLAYERS + " players."
+        : "Waiting for the host to start.";
       MiniGames.setQr(inviteUrl());
     }
 
     function renderEnd(view) {
       const winner = view.players.find((p) => p.id === view.winnerId);
       const youWin = view.winnerId === view.you.id;
-      $("end-emoji").textContent = youWin ? "🏆" : "⭐";
+      MiniGames.setIcon($("end-emoji"), youWin ? "trophy" : "star");
       $("end-title").textContent = winner ? winner.name + " wins!" : "Game over";
       const elapsed = Math.max(0, Date.now() - (view.startedAt || Date.now()));
       $("end-sub").textContent = formatTime(elapsed);
@@ -3681,6 +4169,10 @@
         else if (msg.type === "stack") hostStack(state.myId, msg.action);
         else if (msg.type === "kick") hostKick(msg.playerId);
         else if (msg.type === "leave") hostPlayerLeave(state.myId);
+        else if (msg.type === "useCoin") hostCoin(state.myId);
+        else if (msg.type === "coin") {
+          if (!state.game && !state.solo) sendLobby();
+        }
         else if (msg.type === "voice") {
           state.micOn = !!msg.on;
           publishVoice();
@@ -3724,12 +4216,13 @@
     function lobbySnapshot() {
       const voice = voiceRoster();
       const micOf = (pid) => voice.some((v) => v.pid === pid && v.on);
-      const players = [{ id: "host", name: state.myName, color: SEAT[0], connected: true, mic: micOf("host") }];
+      const exp = !!state.expansion;
+      const players = [{ id: "host", name: state.myName, color: SEAT[0], connected: true, mic: micOf("host"), coin: exp ? coinCode({ coin: state.coin }) : "" }];
       let i = 1;
       for (const [id, meta] of guests) {
-        players.push({ id, name: meta.name, color: SEAT[i++ % SEAT.length], connected: true, mic: micOf(meta.playerId || id) });
+        players.push({ id, name: meta.name, color: SEAT[i++ % SEAT.length], connected: true, mic: micOf(meta.playerId || id), coin: exp ? coinCode({ coin: normalizeCoin(meta.coin) }) : "" });
       }
-      return { phase: "lobby", room: state.room, players, you: { id: "host" }, voice, difficulty: state.dealLevel };
+      return { phase: "lobby", room: state.room, players, you: { id: "host" }, voice, difficulty: state.dealLevel, expansion: exp };
     }
 
     function sendLobby() {
@@ -3792,6 +4285,7 @@
       if (g.choosingColor && away.includes(g.choosingColor)) {
         if (!COLORS.includes(g.currentColor)) g.currentColor = "red";
         g.choosingColor = null;
+        g.colorStep = null;
         const card = topCard(g);
         if (card && drawAmount(card)) passPlusToNext(g, card);
         else {
@@ -3884,7 +4378,7 @@
         try { conn.send({ type: "error", message: "Room is full (max " + MAX_PLAYERS + ")" }); } catch (e) {}
         return;
       }
-      guests.set(conn.peer, { name, token, playerId: conn.peer });
+      guests.set(conn.peer, { name, token, playerId: conn.peer, coin: normalizeCoin(msg.coin) });
       noteSeen(conn.peer);
       sendLobby();
     }
@@ -3913,6 +4407,12 @@
         if (msg.type === "stack") hostStack(pid, msg.action);
         if (msg.type === "kick") hostKick(msg.playerId);
         if (msg.type === "leave") hostPlayerLeave(pid);
+        if (msg.type === "useCoin") hostCoin(pid);
+        if (msg.type === "coin" && !state.game) {
+          const meta = guests.get(conn.peer);
+          if (meta) meta.coin = normalizeCoin(msg.side);
+          sendLobby();
+        }
         if (msg.type === "voice") {
           const meta = guests.get(conn.peer);
           if (meta) meta.voiceOn = !!msg.on;
@@ -4148,7 +4648,7 @@
           netlog("guest datachannel open");
           if (reconnect) setReconnectUi(true, "Rejoining your seat…");
           else setJoinStatus("joining", "Joining the lobby…");
-          conn.send({ type: "join", name: state.myName, token: myToken() });
+          conn.send({ type: "join", name: state.myName, token: myToken(), coin: state.coin });
         });
         conn.on("data", (msg) => {
           if (!msg || typeof msg !== "object") return;
@@ -4240,8 +4740,8 @@
 
     function startHostGame() {
       if (!state.isHost) return;
-      const players = [{ id: "host", name: state.myName, token: myToken() }];
-      for (const [id, meta] of guests) players.push({ id, name: meta.name, token: meta.token || id });
+      const players = [{ id: "host", name: state.myName, token: myToken(), coin: state.coin }];
+      for (const [id, meta] of guests) players.push({ id, name: meta.name, token: meta.token || id, coin: meta.coin });
       if (players.length < 2) {
         toast("Need at least 2 players");
         return;
@@ -4274,7 +4774,7 @@
       state.room = "SOLO";
       setJoinStatus("", "");
       const n = Math.max(1, Math.min(3, Number($("bot-count").value) || 2));
-      const players = [{ id: "host", name: state.myName }];
+      const players = [{ id: "host", name: state.myName, coin: state.coin }];
       for (let i = 0; i < n; i++) players.push({ id: "bot-" + i, name: BOT_NAMES[i], bot: true });
       state.game = createGame(players);
       hostBroadcast();
@@ -4294,6 +4794,7 @@
       state.room = "";
       $("color-pick").classList.remove("show");
       $("stack-pick").classList.remove("show");
+      $("drawn-pick").classList.remove("show");
       if ($("swap-pick")) $("swap-pick").classList.remove("show");
       $("away-pick").classList.remove("show");
       $("reconnect-pick").classList.remove("show");
@@ -4324,6 +4825,53 @@
     });
     state.dealLevel = loadDealLevel();
     paintDealLevel();
+
+    // Expansion toggle + coin side (host decides the expansion; every player picks their own coin)
+    function expansionBlockHtml() {
+      return '<label class="level-label">Expansion</label>'
+        + '<div class="exp-row"><label><input type="checkbox" data-exp-toggle />'
+        + "<span><b>No Mercy Expansion</b><small>10 Play Again, Wild Discard All, Reverse +8, Final Attack, Sudden Death + coins</small></span></label>"
+        + '<button type="button" class="info-btn" data-exp-info aria-label="Expansion rules">i</button></div>'
+        + '<div class="coin-pick" data-coin-pick><label class="level-label">Your coin</label><div class="level-chips">'
+        + '<button type="button" class="level-chip" data-coin="mercy">Mercy</button>'
+        + '<button type="button" class="level-chip" data-coin="nomercy">No Mercy</button></div></div>';
+    }
+    function paintExpansion(opts) {
+      const on = opts && opts.on != null ? opts.on : !!state.expansion;
+      const locked = !!(opts && opts.locked);
+      document.querySelectorAll("[data-exp-toggle]").forEach((inp) => {
+        inp.checked = on;
+        inp.disabled = locked;
+      });
+      document.querySelectorAll("[data-coin-pick]").forEach((el) => el.classList.toggle("show", on));
+      document.querySelectorAll("[data-coin]").forEach((btn) => btn.classList.toggle("on", btn.getAttribute("data-coin") === state.coin));
+    }
+    document.querySelectorAll("[data-exp-slot]").forEach((slot) => { slot.innerHTML = expansionBlockHtml(); });
+    state.expansion = loadExpansion();
+    state.coin = loadCoin();
+    paintExpansion();
+    document.addEventListener("change", (e) => {
+      const inp = e.target.closest && e.target.closest("[data-exp-toggle]");
+      if (!inp || inp.disabled) return;
+      state.expansion = !!inp.checked;
+      try { localStorage.setItem(EXP_KEY, state.expansion ? "1" : "0"); } catch (err) {}
+      paintExpansion();
+      if (state.isHost && state.view && state.view.phase === "lobby") sendLobby();
+    });
+    document.addEventListener("click", (e) => {
+      if (e.target.closest && e.target.closest("[data-exp-info]")) {
+        $("exp-info").classList.add("show");
+        return;
+      }
+      const btn = e.target.closest && e.target.closest("[data-coin]");
+      if (!btn) return;
+      state.coin = normalizeCoin(btn.getAttribute("data-coin"));
+      try { localStorage.setItem(COIN_KEY, state.coin); } catch (err) {}
+      paintExpansion({ on: state.view && state.view.phase === "lobby" ? !!state.view.expansion : state.expansion, locked: !state.isHost && !!state.view });
+      if (state.view && state.view.phase === "lobby") sendAction({ type: "coin", side: state.coin });
+    });
+    $("btn-exp-close").onclick = () => $("exp-info").classList.remove("show");
+    $("btn-coin").onclick = () => sendAction({ type: "useCoin" });
 
     $("btn-debug").onclick = openDebug;
     $("btn-debug-close").onclick = () => $("debug-pick").classList.remove("show");
@@ -4362,7 +4910,7 @@
     $("btn-mic-game").onclick = toggleMic;
     $("btn-mute").onclick = () => {
       muted = !muted;
-      $("btn-mute").textContent = muted ? "🔇" : "🔊";
+      MiniGames.setIcon($("btn-mute"), muted ? "mute" : "volume");
       if (!muted) ctx().resume();
     };
     $("btn-uno").onclick = () => sendAction({ type: "uno" });
@@ -4370,6 +4918,16 @@
     $("btn-pass").onclick = () => sendAction({ type: "pass" });
     $("draw-pile").onclick = () => sendAction({ type: "draw" });
     $("btn-stack-play").onclick = () => sendAction({ type: "stack", action: "play" });
+    $("btn-drawn-play").onclick = () => {
+      const v = state.view;
+      if (!v || !v.drawnCardId) return;
+      $("drawn-pick").classList.remove("show");
+      onPlay(v.drawnCardId);
+    };
+    $("btn-drawn-keep").onclick = () => {
+      $("drawn-pick").classList.remove("show");
+      sendAction({ type: "pass" });
+    };
     $("btn-stack-take").onclick = () => sendAction({ type: "stack", action: "take" });
     $("btn-away-wait").onclick = () => {
       toast("Waiting for them to rejoin…");
@@ -4438,6 +4996,7 @@
           return;
         }
         if ($("stack-pick") && $("stack-pick").classList.contains("show")) return;
+        if ($("drawn-pick") && $("drawn-pick").classList.contains("show")) return;
         if ($("color-pick") && $("color-pick").classList.contains("show")) return;
         if ($("swap-pick") && $("swap-pick").classList.contains("show")) return;
         if ($("away-pick") && $("away-pick").classList.contains("show")) {
@@ -4464,7 +5023,7 @@
     function applyTheme(theme) {
       const dark = theme === "dark";
       document.body.classList.toggle("dark", dark);
-      $("btn-theme").textContent = dark ? "☀️" : "🌙";
+      MiniGames.setIcon($("btn-theme"), dark ? "sun" : "moon");
       $("btn-theme").title = dark ? "Switch to light mode" : "Switch to dark mode";
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute("content", dark ? "#0a0204" : "#1a0508");

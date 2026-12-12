@@ -8,6 +8,11 @@
 /unoflip   /unoflip.html 200
 /UnoFlip.html /unoflip.html 200
 /flip      /unoflip.html 200
-/switchback /Switchback.html 200
-/switchback.html /Switchback.html 200
+/flex      /UnoFlex.html 200
+/unoflex   /UnoFlex.html 200
+/unoflex.html /UnoFlex.html 200
+# Old name (Switchback): keep old links working
+/Switchback.html /UnoFlex.html 301
+/switchback /UnoFlex.html 301
+/switchback.html /UnoFlex.html 301
 /docs      /docs/README.md 200

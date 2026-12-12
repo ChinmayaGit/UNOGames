@@ -14,7 +14,7 @@ Split out of the MiniGames project. The games, the shared kit and the deploy set
 | **Uno**          | [Uno.html](Uno.html)               | Draw-stack FSM, UNO catch window, NAT/reconnect      | [Uno.md](docs/Uno.md)               |
 | **UNO No Mercy** | [UnoNoMercy.html](UnoNoMercy.html) | Equal-or-higher draw stack, 7/0 hands, Mercy @ 25    | [UnoNoMercy.md](docs/UnoNoMercy.md) |
 | **Uno Flip**     | [unoflip.html](unoflip.html)       | Dual-face cards + O(1) global flip                   | [UnoFlip.md](docs/UnoFlip.md)       |
-| **Switchback**   | [Switchback.html](Switchback.html) | Per-player power token gates each card's switch side | [Switchback.md](docs/Switchback.md) |
+| **UNO Flex**     | [UnoFlex.html](UnoFlex.html)       | Per-player power token gates each card's switch side | [UnoFlex.md](docs/UnoFlex.md)       |
 
 Each game uses its own Peer prefix (`unohost-`, `unofliphost-`, `switchbackhost-`, …), so tables never mix.
 
@@ -28,15 +28,15 @@ Match **color** or **number**. Stack +2/+4 (house rules). Call **UNO!** at 2 car
 
 ### UNO No Mercy
 
-Brutal Uno — stack **+2/+4/+6/+10** (equal or higher), **7** swaps, **0** passes hands, **25+ cards = out**. Details: [UnoNoMercy.md](docs/UnoNoMercy.md). · [Play](UnoNoMercy.html)
+Brutal Uno — stack **+2/+4/+6/+10** (equal or higher), **7** swaps, **0** passes hands, **25+ cards = out**. Optional **No Mercy Expansion** (10 Play Again, Wild Discard All, Reverse +8, Final Attack, Sudden Death, Mercy / No Mercy coins). Details: [UnoNoMercy.md](docs/UnoNoMercy.md). · [Play](UnoNoMercy.html)
 
 ### Uno Flip
 
 Double-sided deck; **Flip** turns the whole table Light↔Dark. Details: [UnoFlip.md](docs/UnoFlip.md). · [Play](unoflip.html)
 
-### Switchback
+### UNO Flex
 
-Two-sided cards and a **power token** per player. While power is ON, play a card's switch side (another colour, Skip All, Target +4…), which turns it OFF. **⟲** flip-icon numbers and **Wild All Flip** recharge you. Details: [Switchback.md](docs/Switchback.md). · [Play](Switchback.html)
+Two-sided cards and a **power token** per player. While power is ON, play a card's switch side (another colour, Skip All, Target +4…), which turns it OFF. **⟲** flip-icon numbers and **Wild All Flip** recharge you. Details: [UnoFlex.md](docs/UnoFlex.md). · [Play](UnoFlex.html)
 
 ---
 

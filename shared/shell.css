@@ -601,3 +601,9 @@ body.cg-muted #btn-mute { opacity: .55; }
 .mg-coach-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .3); }
 .mg-coach-dots i.on { background: #ffd54a; }
 @media (prefers-reduced-motion: reduce) { .mg-coach-ring { animation: none; } }
+
+/* Flat SVG icons from MiniGames.icon() */
+.ico { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; flex: none; overflow: visible; }
+button .ico + span, [data-ico] .ico + span { margin-left: .4em; }
+.icon-btn .ico { width: 1.15em; height: 1.15em; }
+.mode-ico .ico { width: 30px; height: 30px; }

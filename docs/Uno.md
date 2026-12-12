@@ -183,6 +183,25 @@ A: Host sees all. Same honesty model as Cubestacc; serverize for ranked play.
 
 Match color or number. Skip / Reverse / +2 / Wild / Wild +4 as above. Call **UNO!** at 2 cards. First empty hand wins.
 
+- **Start card (official):** +2: first player draws 2 and is skipped · Skip: first player skipped · Reverse: dealer (last seat) goes first, play runs the other way · Wild: first player picks the color, then plays · Wild +4: returned to the deck.
+- **Drawing:** draw 1; if it is playable a prompt asks **Play it / Keep it**. You may also draw instead of playing a playable card (then only the drawn card may be played).
+- **2 players:** Reverse acts as Skip; +2 / +4 victim draws and play comes back to you.
+- **House rules (not in the Mattel sheet):** +2/+4 stacking; UNO penalty is 2 cards (the 2001 sheet says 4).
+
+### Add-on packs (toggle at setup; `PACKS`, `PACK_INFO`)
+
+Each pack adds 16 cards (108 + 16 per pack). The host's choice travels in the lobby snapshot (`xp`) and is stored as `g.packs`.
+
+- **Reverse:** Reverse +2 (counts as Reverse and +2), Reverse Skip (counts as Reverse and Skip), Wild Power Reverse (reverse, then take another turn), Wild No U (reverses and sends a pending draw back to whoever played it, or acts as a Reverse).
+- **Stack:** Stack +1 and +2 (same colour, or on any Stack card), Wild Stack +3, Wild Stack Number (flip cards until a number; the next player draws that many). No U and the wild stacks can answer any penalty.
+- **Swap:** Swap 1 (take a random card from a chosen player, give one back), Refresh Hand (put your hand under the discard pile, draw the same count), Wild Force Trade (two players swap hands), Wild Pass Hands (every hand moves one seat).
+- **Speed:** numbered cards with a speed icon raise the speed by 1; Wild Double Speed raises it by 2. At speed N you play N matching cards in a row, and only the last card's action counts. Drawing instead is a crash: draw N and reset to speed 1.
+- Prompts (`g.prompt`: swapTarget, swapGive, forceTrade) are answered with the `choice` action; away players and bots auto-resolve them.
+- **Frenemies, Defense, Comeback: house rules** (Mattel hasn't published official rules; the setup list and the "i" popup say so):
+  - Frenemies: Gift ×2 per colour (prompt `giftTarget` → `giftGive`; giving your last card wins), Wild Betray (prompt `betrayTarget`, they draw 2, can't be stacked), Wild Share the Load (everyone else draws 1).
+  - Defense: Shield ×2 per colour (cancels a same-colour penalty; played normally it sets `player.shield`, which blocks the next forced draw of any kind, via `forceDraw` and `offerStackOrForce`), Wild Block (cancels any penalty), Wild Mirror (passes the penalty on unchanged).
+  - Comeback: Catch Up ×2 per colour (fewest-card players other than you draw 2), Wild Fresh Start (if you held the most cards, every card of the chosen colour goes under the discard pile; `g.freshOk`), Wild Even Out (everyone with fewer cards than you draws 1).
+
 ## Summary
 
 > “Uno here is a pure rules engine behind a host-authoritative WebRTC shell — stacked draws as an FSM, private views, and reconnect/NAT hardening so the multiplayer story survives the real world.”

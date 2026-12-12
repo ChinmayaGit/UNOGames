@@ -1,9 +1,9 @@
-# Switchback — Architecture & Rules
+# UNO Flex — Architecture & Rules
 
-Two-sided card game in one HTML file (`Switchback.html`).
-**Play:** [Switchback.html](../Switchback.html) · Same PeerJS lobby / voice / last-card catch / reconnect as [Uno](Uno.md) · shared kit in [`shared/`](../shared/README.md)
+Two-sided card game in one HTML file (`UnoFlex.html`). It was called Switchback before.
+**Play:** [UnoFlex.html](../UnoFlex.html) · Same PeerJS lobby / voice / last-card catch / reconnect as [Uno](Uno.md) · shared kit in [`shared/`](../shared/README.md)
 
-Peer prefix `switchbackhost-`, storage prefix `swb-`. Its tables never mix with Uno, Flip or No Mercy.
+Peer prefix `switchbackhost-`, storage prefix `swb-` (kept from the old name so saved settings and rooms keep working). Its tables never mix with Uno, Flip or No Mercy.
 
 ---
 

@@ -69,9 +69,9 @@
     box.className = "home-mode";
     box.innerHTML =
       '<p class="home-mode-title">How do you want to play?</p>' +
-      '<button type="button" class="btn mode-pick" id="btn-mode-solo"><span class="mode-ico" aria-hidden="true">🤖</span>' +
+      '<button type="button" class="btn mode-pick" id="btn-mode-solo"><span class="mode-ico" aria-hidden="true">' + icon("bot") + '</span>' +
       '<span class="mode-txt"><b></b><small></small></span></button>' +
-      '<button type="button" class="btn teal mode-pick" id="btn-mode-multi"><span class="mode-ico" aria-hidden="true">👥</span>' +
+      '<button type="button" class="btn teal mode-pick" id="btn-mode-multi"><span class="mode-ico" aria-hidden="true">' + icon("users") + '</span>' +
       '<span class="mode-txt"><b></b><small></small></span></button>';
     box.querySelector("#btn-mode-solo b").textContent = m.soloTitle || "Solo play";
     box.querySelector("#btn-mode-solo small").textContent = m.soloSub || "Practice against bots";
@@ -578,7 +578,7 @@
     const b = e.target.closest && e.target.closest("#btn-mute");
     if (!b) return;
     e.stopImmediatePropagation(); e.preventDefault();
-    toast("🔇 Sound is muted in the CrazyGames settings");
+    toast("Sound is muted in the CrazyGames settings");
   }, true);
   function applyChat(off) {
     const was = CG.chatOff;
@@ -802,6 +802,65 @@
     draw(); place();
   }
 
+
+  // ---- Flat SVG icon set (stroke = currentColor, sized 1em) ----
+  const ICONS = {
+    skip: '<circle cx="12" cy="12" r="9"/><path d="M5.6 18.4 18.4 5.6"/>',
+    reverse: '<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>',
+    skipAll: '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>',
+    discardAll: '<rect x="4" y="6" width="9" height="13" rx="1.6" transform="rotate(-14 8.5 12.5)"/><rect x="11" y="6" width="9" height="13" rx="1.6" transform="rotate(14 15.5 12.5)"/><path d="M12 2v6"/><path d="m9.5 5.5 2.5 2.5 2.5-2.5"/>',
+    roulette: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v6.6M12 14.4V21M3 12h6.6M14.4 12H21"/>',
+    palette: '<path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7h2A4.6 4.6 0 0 0 21 10.6C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7.2" r="1.3" fill="currentColor"/>',
+    mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/>',
+    volume: '<path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
+    mute: '<path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>',
+    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" fill="currentColor"/>',
+    sun: '<circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    trophy: '<path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/><path d="M12 14v4M8 21h8M9.5 18h5"/>',
+    star: '<path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/>',
+    cards: '<rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3.5 9 3a2 2 0 0 1 2.5 1L20 16a2 2 0 0 1-.8 2.6l-2.2 1"/>',
+    bug: '<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 11v9M9 4l1.5 2M15 4l-1.5 2M3 13h4M17 13h4M4 19l3-2M20 19l-3-2M4 8l3 2M20 8l-3 2"/>',
+    cw: '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
+    ccw: '<path d="M3 12a9 9 0 1 0 2.64-6.36"/><path d="M3 3v6h6"/>',
+    bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="12" cy="3" r="1" fill="currentColor"/><circle cx="9" cy="14" r="1.4" fill="currentColor"/><circle cx="15" cy="14" r="1.4" fill="currentColor"/><path d="M2 13v3M22 13v3"/>',
+    stack: '<path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
+    swap: '<rect x="7" y="4" width="10" height="16" rx="2"/><path d="m3 9 3-3 3 3"/><path d="M6 6v8"/><path d="m21 15-3 3-3-3"/><path d="M18 18v-8"/>',
+    refresh: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>',
+    trade: '<rect x="2.5" y="6" width="8" height="12" rx="1.6"/><rect x="13.5" y="6" width="8" height="12" rx="1.6"/><path d="M8 3h8l-2-2M16 21H8l2 2"/>',
+    speed: '<path d="M3 5v14l8-7z" fill="currentColor"/><path d="M12 5v14l8-7z" fill="currentColor"/>',
+    gift: '<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8"/><path d="M12 8v13"/><path d="M12 8C10 4 6 4 7 7c.5 1.2 5 1 5 1s4.5.2 5-1c1-3-3-3-5 1"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+    shield: '<path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    mirror: '<path d="M12 3v18" stroke-dasharray="2 2.2"/><path d="M9 7 4 12l5 5z" fill="currentColor"/><path d="m15 7 5 5-5 5"/>',
+    catchUp: '<path d="M4 20h16"/><path d="M7 16V11"/><path d="M12 16V7"/><path d="M17 16V4"/><path d="m14 7 3-3 3 3"/>',
+    scale: '<path d="M12 3v18"/><path d="M7 21h10"/><path d="M4 7h16"/><path d="m4 7-3 7a3.5 3.5 0 0 0 6 0z"/><path d="m20 7-3 7a3.5 3.5 0 0 0 6 0z"/>',
+    flame: '<path d="M12 2c1 3.5 5 5.5 5 11a5 5 0 0 1-10 0c0-2.6 1.3-4.2 2.5-5.5.3 1.8 1 2.8 2 3.3C11 8.6 11 5 12 2z"/>',
+    hourglass: '<path d="M6 2h12M6 22h12"/><path d="M7 2c0 5 5 6.5 5 10S7 17 7 22"/><path d="M17 2c0 5-5 6.5-5 10s5 5 5 10"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/>',
+  };
+
+  function icon(name, cls) {
+    const body = ICONS[name];
+    if (!body) return "";
+    return '<svg class="ico' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" width="1em" height="1em" fill="none"'
+      + ' stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+      + body + "</svg>";
+  }
+
+  /** Put an icon (and optional text label) into an element. */
+  function setIcon(el, name, label) {
+    if (!el) return;
+    el.innerHTML = icon(name) + (label ? "<span>" + String(label).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]) + "</span>" : "");
+  }
+
+  function hydrateIcons(root) {
+    (root || document).querySelectorAll("[data-ico]").forEach((el) => {
+      setIcon(el, el.getAttribute("data-ico"), el.getAttribute("data-ico-label") || "");
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => hydrateIcons());
+  else hydrateIcons();
+
   global.MiniGames = {
     $,
     init,
@@ -834,5 +893,8 @@
     renderPlayerList,
     bindHome,
     setZoom,
+    icon,
+    setIcon,
+    hydrateIcons,
   };
 })(window);

@@ -453,7 +453,7 @@
     .opp-meta b { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
     .opp-meta span { font-size: 11px; font-weight: 800; color: var(--muted); }
     .opp.turn .opp-meta { background: var(--uno-yellow); }
-    .opp.mic .opp-meta b::before { content: "🎙 "; }
+    .opp.mic .opp-meta b::before { content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .3em; vertical-align: -.1em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%226%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22black%22/%3E%3Cpath%20d%3D%22M19%2010v1a7%207%200%200%201-14%200v-1%22/%3E%3Cpath%20d%3D%22M12%2018v4%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%226%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22black%22/%3E%3Cpath%20d%3D%22M19%2010v1a7%207%200%200%201-14%200v-1%22/%3E%3Cpath%20d%3D%22M12%2018v4%22/%3E%3C/svg%3E") center / contain no-repeat; }
     .seat-slot.left .opp { flex-direction: row-reverse; }
     .seat-slot.right .opp { flex-direction: row; }
     .seat-slot.left .opp-meta,
@@ -903,6 +903,37 @@
       overflow: auto;
     }
     #stack-pick .panel { width: min(320px, 100%); }
+    /* Voice chat is disabled for now */
+    #btn-mic-lobby, #btn-mic-game { display: none !important; }
+    .uno-pop {
+      position: fixed; left: 50%; top: 40%; z-index: 12500;
+      transform: translate(-50%, -50%) scale(.85); opacity: 0; pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+      max-width: 86vw; padding: 14px 26px; border-radius: 18px; text-align: center;
+      font: 900 clamp(22px, 6vw, 34px)/1.1 Impact, "Arial Black", sans-serif; letter-spacing: .02em;
+      color: #111; background: #ffd200; box-shadow: 0 0 0 4px #111, 0 14px 40px rgba(0,0,0,.5);
+    }
+    .uno-pop.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .uno-pop.caught { background: #7c3aed; color: #fff; }
+    #color-pick .pick-hint { margin: 4px 0 0; font-size: 12px; }
+    .swatches button { position: relative; }
+    .swatches button[data-count]::after {
+      content: attr(data-count);
+      position: absolute; right: 6px; bottom: 6px;
+      min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px;
+      background: rgba(0, 0, 0, .62); color: #fff;
+      font: 800 14px/24px system-ui, -apple-system, sans-serif; text-align: center;
+      pointer-events: none;
+    }
+    .ucard .face .ico { width: 1.2em; height: 1.2em; stroke-width: 2.6; vertical-align: middle; }
+    .ucard .corner .ico { width: 1.15em; height: 1.15em; stroke-width: 2.8; vertical-align: middle; }
+    .ucard.wild .face .ico { filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000); }
+    .ucard .mark-plus { font-size: .62em; margin-left: .05em; vertical-align: middle; }
+    .ucard .corner .mark-plus { display: none; }
+    #dir .ico, #end-emoji .ico { vertical-align: middle; }
+    #drawn-pick .panel { width: min(320px, 100%); text-align: center; }
+    #drawn-pick .drawn-card { display: flex; justify-content: center; margin: 10px 0 4px; }
+    #drawn-pick .hint { margin-top: 6px; }
     #stack-pick .hint { margin-top: 8px; }
     #away-pick, #reconnect-pick { z-index: 12010; }
     #help-pick { z-index: 12020; }
@@ -913,6 +944,16 @@
     #help-pick .panel li { margin: 4px 0; }
     @media (max-width: 767px) {
       .overlay { align-items: flex-end; padding: 0; }
+      /* Color picker sits at the TOP on phones so your hand stays visible underneath */
+      #color-pick.overlay {
+        align-items: flex-start;
+        background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.18) 60%, rgba(0,0,0,0));
+      }
+      #color-pick.overlay .panel {
+        border-radius: 0 0 18px 18px !important;
+        padding-top: max(12px, env(safe-area-inset-top, 0px)) !important;
+        padding-bottom: 14px !important;
+      }
       .overlay .panel {
         width: 100%;
         max-width: none;
@@ -1092,7 +1133,7 @@
             <button class="btn teal" id="btn-start">Start game</button>
           </div>
         </div>
-        <button class="btn mic" id="btn-mic-lobby" type="button" title="Turn on microphone" aria-pressed="false">🎤 Mic</button>
+        <button class="btn mic" id="btn-mic-lobby" type="button" title="Turn on microphone" aria-pressed="false" data-ico="mic" data-ico-label="Mic">Mic</button>
         <p class="hint" id="lobby-hint">Waiting for the host to start…</p>
         <div class="net-warn">
           <b>If friends cannot join</b>
@@ -1112,9 +1153,9 @@
       <div id="timer" style="font-variant-numeric:tabular-nums;font-weight:700;color:#fff">0:00</div>
       <div class="topbar-actions">
         <button class="btn row ghost" id="btn-game-leave" type="button">Leave</button>
-        <button class="icon-btn" id="btn-mute" title="Mute sounds">🔊</button>
+        <button class="icon-btn" id="btn-mute" title="Mute sounds" aria-label="Mute sounds" data-ico="volume"></button>
         <button class="icon-btn" id="btn-help" title="How to play" type="button">?</button>
-        <button class="icon-btn theme-toggle" id="btn-theme" title="Toggle dark mode" type="button">🌙</button>
+        <button class="icon-btn theme-toggle" id="btn-theme" title="Toggle dark mode" aria-label="Toggle dark mode" type="button" data-ico="moon"></button>
       </div>
     </div>
     <div class="arena">
@@ -1146,13 +1187,13 @@
       </div>
       <div class="banner-color">
         <div class="color-chip" id="color-chip"></div>
-        <div class="dir" id="dir">↻</div>
+        <div class="dir" id="dir" data-ico="cw"></div>
       </div>
     </div>
     <div class="hand-dock">
       <div class="actions">
         <button class="btn row yellow" id="btn-uno" type="button">UNO!</button>
-        <button class="btn row mic" id="btn-mic-game" type="button" title="Turn on microphone" aria-pressed="false">🎤 Mic</button>
+        <button class="btn row mic" id="btn-mic-game" type="button" title="Turn on microphone" aria-pressed="false" data-ico="mic" data-ico-label="Mic">Mic</button>
         <button class="btn row ghost" id="btn-pass" type="button">Keep</button>
         <button class="btn row" id="btn-caught" type="button" style="background:#7c3aed">Caught!</button>
       </div>
@@ -1165,7 +1206,7 @@
 
   <div id="screen-end" class="screen">
     <div class="end-card">
-      <div style="font-size:64px" id="end-emoji">🏆</div>
+      <div style="font-size:64px;color:#ffc400;line-height:1" id="end-emoji" data-ico="trophy"></div>
       <h2 id="end-title">Winner</h2>
       <p id="end-sub" style="color:#fff;opacity:.9"></p>
       <div class="podium panel" id="end-scores" style="width:auto;margin-top:16px"></div>
@@ -1177,12 +1218,23 @@
   <div class="overlay" id="color-pick">
     <div class="panel">
       <b>Pick a color</b>
+      <p class="hint pick-hint">Number = how many of that color you hold</p>
       <div class="swatches">
         <button class="red" data-color="red" aria-label="Red"></button>
         <button class="yellow" data-color="yellow" aria-label="Yellow"></button>
         <button class="green" data-color="green" aria-label="Green"></button>
         <button class="blue" data-color="blue" aria-label="Blue"></button>
       </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="drawn-pick">
+    <div class="panel">
+      <b id="drawn-title">You drew a playable card</b>
+      <div class="drawn-card" id="drawn-card"></div>
+      <p class="hint">It matches. Play it now, or keep it and end your turn.</p>
+      <button class="btn yellow" id="btn-drawn-play" type="button">Play it</button>
+      <button class="btn" id="btn-drawn-keep" type="button">Keep it</button>
     </div>
   </div>
 
@@ -1228,6 +1280,8 @@
     </div>
   </div>
 
+  <div class="uno-pop" id="uno-pop" role="status" aria-live="polite"></div>
+
   <div class="turn-pop" id="turn-pop">
     <b id="turn-pop-name">Wait for your turn</b>
   </div>
@@ -1243,7 +1297,7 @@
       <button class="btn teal" id="btn-turn-save" type="button">Save TURN</button>
       <pre id="debug-log"></pre>
       <div class="row">
-        <button class="btn row yellow" id="btn-debug-cards" type="button" title="Show all cards" aria-label="Show all cards">🃏</button>
+        <button class="btn row yellow" id="btn-debug-cards" type="button" title="Show all cards" aria-label="Show all cards" data-ico="cards"></button>
         <button class="btn row teal" id="btn-debug-copy" type="button">Copy log</button>
         <button class="btn row blue" id="btn-debug-probe" type="button">Test ICE</button>
         <button class="btn row ghost" id="btn-debug-close" type="button">Close</button>
@@ -1260,7 +1314,7 @@
     </div>
   </div>
 
-  <button id="btn-debug" type="button" title="Debug" aria-label="Debug">🐞</button>
+  <button id="btn-debug" type="button" title="Debug" aria-label="Debug" data-ico="bug"></button>
 
   <div class="toast" id="toast"></div>
 
@@ -1281,15 +1335,15 @@
     const CATCH_WINDOW_MAX_MS = 2000;
     const UNO_HINT_CHANCE = 0.28;
     const FACE = {
-      skip: "⊘",
-      skipAll: "↻",
-      reverse: "⇄",
+      skip: "Skip",
+      skipAll: "Skip Everyone",
+      reverse: "Reverse",
       draw1: "+1",
       draw5: "+5",
       flip: "Flip",
       wild: "W",
       wildDraw2: "+2",
-      wildDrawColor: "🎨",
+      wildDrawColor: "Wild Draw Color",
     };
     const COLOR_HEX = {
       red: "#c41e3a", yellow: "#ffd100", green: "#2e8b3a", blue: "#1b5eaa",
@@ -1666,6 +1720,10 @@
 
     function flipTable(g) {
       g.side = g.side === "light" ? "dark" : "light";
+      // Official: flip the Discard Pile over (the Flip card just played ends up on the bottom),
+      // then the Draw Pile — so the old bottom discard is the new top card.
+      g.discard.reverse();
+      g.deck.reverse();
       const top = faceOf(g, topCard(g));
       if (top && top.color !== "wild") g.currentColor = top.color;
       else g.currentColor = mapColorToSide(g.currentColor, g.side);
@@ -1726,9 +1784,11 @@
         el.textContent = "W";
         return;
       }
-      if (k === "wildDrawColor") {
+      const MARK_ICON = { skip: "skip", skipAll: "skipAll", skipEveryone: "skipAll", reverse: "reverse", wildDrawColor: "palette" };
+      const ic = MARK_ICON[card.value] || MARK_ICON[k];
+      if (ic) {
         el.classList.add("mark");
-        el.textContent = "🎨";
+        el.innerHTML = MiniGames.icon(ic);
         return;
       }
       if (typeof card.value !== "number") el.classList.add("glyph");
@@ -1960,7 +2020,7 @@
         el.hidden = !show;
         el.classList.toggle("live", on);
         el.classList.toggle("mic-off", !on);
-        el.textContent = on ? "🎤 On" : "🎤 Mic";
+        MiniGames.setIcon(el, "mic", on ? "On" : "Mic");
         el.title = on ? "Mute microphone" : "Turn on microphone";
         el.setAttribute("aria-pressed", on ? "true" : "false");
       });
@@ -2500,6 +2560,8 @@
           : null,
         playSeq: game.playSeq || 0,
         unoHintSeq: catchHintSeqFor(game, id),
+        flash: game.flash || null,
+        notice: (game.notices && game.notices[id]) || null,
         paused,
         away: (game.awayIds || []).filter((aid) => aid && aid !== "host").map((aid) => {
           const x = game.players.find((p) => p.id === aid);
@@ -2578,6 +2640,8 @@
         q: view.playSeq || 0,
         h: 0,
         uh: view.unoHintSeq || 0,
+        fl: view.flash ? [view.flash.seq, view.flash.text, view.flash.kind || ""] : 0,
+        nt: view.notice ? [view.notice.seq, view.notice.text] : 0,
         ps: view.paused ? 1 : 0,
         aw: (view.away || []).map((x) => [x.id, x.name]),
         pl: (view.players || []).map((x) => [x.id, x.name, x.color, x.count, x.connected === false ? 0 : 1, x.calledUno ? 1 : 0, x.isTurn ? 1 : 0, x.bot ? 1 : 0, x.mic ? 1 : 0]),
@@ -2626,6 +2690,8 @@
         lastPlay: raw.lp ? { seq: raw.lp[0], playerId: raw.lp[1], card: unpackCard(raw.lp[2]) } : null,
         playSeq: raw.q || 0,
         unoHintSeq: raw.uh || 0,
+        flash: raw.fl ? { seq: raw.fl[0], text: raw.fl[1], kind: raw.fl[2] } : null,
+        notice: raw.nt ? { seq: raw.nt[0], text: raw.nt[1] } : null,
         paused: !!raw.ps,
         away: (raw.aw || []).filter((x) => x[0] && x[0] !== "host").map((x) => ({ id: x[0], name: x[1] })),
         players: (raw.pl || []).map((x) => ({
@@ -2662,6 +2728,31 @@
       }
     }
 
+    // Official start-card rules (Light Side): the first card turned over takes effect
+    function applyStartCard(g) {
+      const top = faceOf(g, topCard(g));
+      const first = g.players[0];
+      const t = top && top.type;
+      if (t === "drawOne") {
+        if (g.deck.length) first.hand.push(g.deck.pop());
+        g.turn = nextSeat(g, 0);
+        g.banner = first.name + " draws 1 from the start card and is skipped";
+      } else if (t === "skip") {
+        g.turn = nextSeat(g, 0);
+        g.banner = first.name + " is skipped by the start card";
+      } else if (t === "reverse") {
+        g.direction = -1;
+        g.turn = g.players.length - 1;
+        g.banner = "Reverse to start — " + g.players[g.turn].name + " (dealer) goes first";
+      } else if (t === "wild") {
+        g.currentColor = "wild";
+        g.choosingColor = first.id;
+        g.startColorPick = true;
+        g.banner = first.name + " picks the starting color";
+      }
+      return g;
+    }
+
     function createGame(people) {
       clearAllCatchWindows();
       const deck = shuffle(buildDeck());
@@ -2680,7 +2771,9 @@
       let top = deck.pop();
       const parked = [];
       const light = { side: "light" };
-      while (top && faceOf(light, top).type !== "number") {
+      // Official: a Wild Draw Two is returned to the deck. The sheet gives no start rule for Flip,
+      // so it is returned too; other start cards take effect (applyStartCard)
+      while (top && (faceOf(light, top).type === "wildDrawTwo" || faceOf(light, top).type === "flip")) {
         parked.push(top);
         top = deck.pop();
       }
@@ -2759,7 +2852,10 @@
     function resolvePendingDraw(g) {
       const p = g.players[g.turn];
       if (g.pendingKind === "wildDrawColor") {
-        const n = drawUntilColor(g, p, g.currentColor);
+        // +5s stacked before the Wild Draw Color are still owed
+        const owed = g.pendingDraw || 0;
+        const extra = owed ? drawCards(g, p, owed).length : 0;
+        const n = drawUntilColor(g, p, g.currentColor) + extra;
         sfx("draw");
         g.banner = p.name + " draws until " + g.currentColor + " (" + n + ")";
         g.pendingDraw = 0;
@@ -2787,7 +2883,7 @@
     function drawUntilColor(g, player, color) {
       const got = [];
       if (!player) return 0;
-      for (let i = 0; i < 40; i++) {
+      for (let i = 0; i < 400; i++) {
         ensureDeck(g);
         if (!g.deck.length) break;
         const c = g.deck.pop();
@@ -2856,7 +2952,7 @@
         flipTable(g);
         g.turn = nextSeat(g, g.turn);
       } else if (f.type === "reverse") {
-        if (g.players.length === 2) {
+        if (g.players.filter((x) => !x.kicked).length === 2) {
           g.turn = nextSeat(g, g.turn, 2);
         } else {
           g.direction *= -1;
@@ -2886,6 +2982,7 @@
       if (!p || g.players[g.turn].id !== playerId) return;
       const card = p.hand.find((c) => c.id === cardId);
       if (!card || !canPlayCard(g, p.hand, card)) return;
+      closeOtherCatchWindows(playerId);
       p.hand = p.hand.filter((c) => c.id !== cardId);
       g.discard.push(card);
       const f = faceOf(g, card);
@@ -2914,6 +3011,7 @@
       if (isPaused()) return;
       const p = g.players.find((x) => x.id === playerId);
       if (!p || g.players[g.turn].id !== playerId) return;
+      closeOtherCatchWindows(playerId);
       if (g.pendingDraw || g.pendingKind === "wildDrawColor") {
         if (g.stackChoice && g.stackChoice !== playerId) return;
         g.stackChoice = null;
@@ -2995,7 +3093,7 @@
       if (!g || g.phase !== "playing" || !player || player.kicked) return;
       if (player.hand.length !== 1 || player.calledUno) return;
       closeCatchWindow(player.id);
-      const ms = catchWindowMs();
+      const ms = 60000; // closed earlier by closeOtherCatchWindows when the next player acts
       const hint = Math.random() < UNO_HINT_CHANCE;
       g.catchWindows = g.catchWindows || {};
       g.catchWindows[player.id] = { until: Date.now() + ms, hint };
@@ -3028,16 +3126,49 @@
       }
     }
 
+    // Popup shown on every screen (UNO calls, catches)
+    function flashAll(g, text, kind) {
+      g.flashSeq = (g.flashSeq || 0) + 1;
+      g.flash = { seq: g.flashSeq, text, kind: kind || "" };
+    }
+
+    // Private message for one player (e.g. why Caught! did nothing)
+    function noticeTo(g, playerId, text) {
+      g.noticeSeq = (g.noticeSeq || 0) + 1;
+      g.notices = g.notices || {};
+      g.notices[playerId] = { seq: g.noticeSeq, text };
+    }
+
+    // Official: you can be caught until the next player begins their turn
+    function closeOtherCatchWindows(actorId) {
+      const g = state.game;
+      for (const id of Object.keys((g && g.catchWindows) || {})) {
+        if (id !== actorId) closeCatchWindow(id);
+      }
+    }
+
+    function caughtMissReason(g, callerId) {
+      const ones = g.players.filter((x) => x.id !== callerId && !x.kicked && !x.eliminated && x.hand.length === 1);
+      if (!ones.length) return "Nobody has just one card right now.";
+      const safe = ones.filter((x) => x.calledUno);
+      if (safe.length === ones.length) {
+        return safe.map((x) => x.name).join(", ") + " already said UNO, so they can't be caught.";
+      }
+      return "Too late, the next player has already started their turn.";
+    }
+
     function hostUno(playerId) {
       const g = state.game;
       if (!g || g.phase !== "playing") return;
       if (isPaused()) return;
       const p = g.players.find((x) => x.id === playerId);
       if (!p || p.hand.length > 2) return;
+      const already = p.calledUno;
       p.calledUno = true;
       closeCatchWindow(playerId);
       sfx("uno");
       g.banner = p.name + " says UNO!";
+      if (!already) flashAll(g, p.name + " said UNO!", "uno");
       hostBroadcast();
     }
 
@@ -3048,11 +3179,16 @@
       const caller = g.players.find((p) => p.id === callerId);
       if (!caller || caller.kicked) return;
       const victim = activeCatchVictim(g, callerId);
-      if (!victim) return;
+      if (!victim) {
+        noticeTo(g, callerId, caughtMissReason(g, callerId));
+        hostBroadcast();
+        return;
+      }
       g.catchLock = true;
       closeCatchWindow(victim.id);
       drawCards(g, victim, 2);
       g.banner = caller.name + " caught " + victim.name + "! Draw 2";
+      flashAll(g, caller.name + " caught " + victim.name + "! +2 cards", "caught");
       sfx("bad");
       g.catchLock = false;
       hostBroadcast();
@@ -3063,6 +3199,7 @@
       if (!g || g.phase !== "playing") return;
       if (isPaused()) return;
       if (g.stackChoice !== playerId || g.players[g.turn].id !== playerId) return;
+      closeOtherCatchWindows(playerId);
       if (action === "take") {
         g.stackChoice = null;
         resolvePendingDraw(g);
@@ -3099,6 +3236,12 @@
       const p = g.players.find((x) => x.id === playerId);
       const card = topCard(g);
       const f = faceOf(g, card);
+      if (g.startColorPick) {
+        g.startColorPick = false;
+        g.banner = "Starting color is " + color + " — " + p.name + " plays first";
+        hostBroadcast();
+        return;
+      }
       if (!p.hand.length) {
         if (f.type === "wildDrawTwo") {
           const victim = g.players[nextSeat(g, g.turn)];
@@ -3192,6 +3335,11 @@
       hostPlay(id, choice.id);
     }
 
+    // While someone is catchable, bots wait a little so humans can press Caught!
+    function catchGrace(g, botId) {
+      return Object.keys(g.catchWindows || {}).some((id) => id !== botId) ? 2500 : 0;
+    }
+
     function maybeBot() {
       const g = state.game;
       if (!g || g.phase !== "playing") return;
@@ -3204,11 +3352,20 @@
       }
       if (g.stackChoice) {
         const p = g.players.find((x) => x.id === g.stackChoice);
-        if (p && p.bot) state.botTimer = setTimeout(() => botAct(p.id), 700 + Math.random() * 250);
+        if (p && p.bot) state.botTimer = setTimeout(() => botAct(p.id), 700 + Math.random() * 250 + catchGrace(g, p.id));
         return;
       }
       const p = g.players[g.turn];
-      if (p && p.bot) state.botTimer = setTimeout(() => botAct(p.id), 900 + Math.random() * 350);
+      if (p && p.bot) state.botTimer = setTimeout(() => botAct(p.id), 900 + Math.random() * 350 + catchGrace(g, p.id));
+    }
+
+    function showUnoPop(text, kind) {
+      const el = $("uno-pop");
+      if (!el) return;
+      el.textContent = text;
+      el.className = "uno-pop show" + (kind ? " " + kind : "");
+      clearTimeout(state.unoPopTimer);
+      state.unoPopTimer = setTimeout(() => el.classList.remove("show"), 1900);
     }
 
     function applyView(view) {
@@ -3219,6 +3376,7 @@
         showScreen("lobby");
         $("turn-pop").classList.remove("show");
         $("stack-pick").classList.remove("show");
+      $("drawn-pick").classList.remove("show");
         $("away-pick").classList.remove("show");
         updateMicUi();
         connectVoiceToAll();
@@ -3229,6 +3387,7 @@
         showScreen("end");
         $("color-pick").classList.remove("show");
         $("stack-pick").classList.remove("show");
+      $("drawn-pick").classList.remove("show");
         $("away-pick").classList.remove("show");
         $("turn-pop").classList.remove("show");
         updateMicUi();
@@ -3241,17 +3400,29 @@
         if (view.startedAt && view.startedAt !== state.hintGameAt) {
           state.hintGameAt = view.startedAt;
           state.seenUnoHintSeq = 0;
+          // don't replay an old popup after a reload / rejoin
+          state.seenFlashSeq = view.flash ? view.flash.seq : 0;
+          state.seenNoticeSeq = view.notice ? view.notice.seq : 0;
         }
         if (view.unoHintSeq && view.unoHintSeq !== state.seenUnoHintSeq) {
           state.seenUnoHintSeq = view.unoHintSeq;
-          toast("👀 Someone might have forgotten UNO...");
+          toast("Someone might have forgotten UNO...");
+        }
+        if (view.flash && view.flash.seq !== state.seenFlashSeq) {
+          state.seenFlashSeq = view.flash.seq;
+          showUnoPop(view.flash.text, view.flash.kind);
+          if (!state.isHost) sfx(view.flash.kind === "caught" ? "bad" : "uno");
+        }
+        if (view.notice && view.notice.seq !== state.seenNoticeSeq) {
+          state.seenNoticeSeq = view.notice.seq;
+          toast(view.notice.text);
         }
         if (state.pendingLocalPlay && view.you && (view.you.hand || []).some((c) => c.id === state.pendingLocalPlay)) {
           state.pendingLocalPlay = 0;
         }
         // Two-row banner: who is playing (top), action text (bottom)
         const turnPlayer = view.players.find((p) => p.isTurn);
-        $("banner-turn").textContent = (view.side === "dark" ? "🌙 Dark · " : "☀️ Light · ") + (turnPlayer
+        $("banner-turn").textContent = (view.side === "dark" ? "Dark side · " : "Light side · ") + (turnPlayer
           ? (turnPlayer.id === view.you.id ? "Your turn" : turnPlayer.name + "'s turn")
           : "");
         $("banner").textContent = view.banner || "";
@@ -3274,7 +3445,7 @@
             if (oval) oval.textContent = emptyPass ? "PASS" : "FLIP";
           }
         }
-        $("dir").textContent = view.direction === 1 ? "↻" : "↺";
+        MiniGames.setIcon($("dir"), view.direction === 1 ? "cw" : "ccw");
         $("color-chip").style.background = COLOR_HEX[view.currentColor] || "#1a1a1a";
         const swatchColors = view.side === "dark" ? DARK_COLORS : LIGHT_COLORS;
         document.querySelectorAll("#color-pick .swatches button").forEach((btn, i) => {
@@ -3289,9 +3460,35 @@
         $("btn-uno").disabled = view.you.hand.length > 2 || view.you.calledUno;
         $("btn-uno").classList.toggle("pulse", view.you.hand.length === 2 && !view.you.calledUno);
         $("btn-pass").style.display = view.drawnCardId ? "inline-flex" : "none";
+        {
+          const drawnCard = view.you.isTurn && view.drawnCardId && !view.paused
+            ? view.you.hand.find((c) => c.id === view.drawnCardId)
+            : null;
+          $("drawn-pick").classList.toggle("show", !!drawnCard);
+          if (drawnCard) {
+            const box = $("drawn-card");
+            const key = drawnCard.id + ":" + drawnCard.color + ":" + drawnCard.value;
+            if (box.dataset.key !== key) {
+              box.replaceChildren(makeCardEl(drawnCard, "sm"));
+              box.dataset.key = key;
+            }
+            const NICE = {
+            skip: "Skip", reverse: "Reverse", draw1: "+1", draw5: "+5", skipAll: "Skip Everyone", flip: "Flip",
+            wild: "Wild", wildDraw2: "Wild +2", wildDrawColor: "Wild Draw Color",
+          };
+            const colorName = drawnCard.color === "wild" ? "" : drawnCard.color[0].toUpperCase() + drawnCard.color.slice(1) + " ";
+            $("drawn-title").textContent = "You drew " + colorName + (NICE[drawnCard.value] || String(drawnCard.value));
+          }
+        }
         $("btn-caught").style.display = "inline-flex";
         $("draw-pile").disabled = !view.you.isTurn || !!view.choosingColor || !!view.drawnCardId || view.stackChoice === view.you.id || !!view.paused;
         $("color-pick").classList.toggle("show", view.choosingColor === view.you.id && !view.paused);
+        document.querySelectorAll("#color-pick .swatches button").forEach((btn) => {
+          const col = btn.getAttribute("data-color");
+          const n = (view.you.hand || []).filter((c) => c.color === col).length;
+          btn.setAttribute("data-count", String(n));
+          btn.setAttribute("aria-label", col + ", you hold " + n);
+        });
         const stackAsk = view.stackChoice === view.you.id && !view.paused;
         $("stack-pick").classList.toggle("show", stackAsk);
         if (stackAsk) {
@@ -3596,15 +3793,15 @@
       $("host-start-wrap").style.display = state.isHost ? "" : "none";
       paintDealLevel({ level: view.difficulty || state.dealLevel, locked: !state.isHost });
       $("lobby-hint").textContent = state.isHost
-        ? "Need 2–" + MAX_PLAYERS + " players. Tap 🎤 to talk."
-        : "Waiting for the host to start. Tap 🎤 to talk.";
+        ? "Need 2–" + MAX_PLAYERS + " players."
+        : "Waiting for the host to start.";
       MiniGames.setQr(inviteUrl());
     }
 
     function renderEnd(view) {
       const winner = view.players.find((p) => p.id === view.winnerId);
       const youWin = view.winnerId === view.you.id;
-      $("end-emoji").textContent = youWin ? "🏆" : "⭐";
+      MiniGames.setIcon($("end-emoji"), youWin ? "trophy" : "star");
       $("end-title").textContent = winner ? winner.name + " wins!" : "Game over";
       const elapsed = Math.max(0, Date.now() - (view.startedAt || Date.now()));
       $("end-sub").textContent = formatTime(elapsed);
@@ -3767,6 +3964,7 @@
       if (!stuckId) return false;
       const who = g.players.find((x) => x.id === stuckId) || p;
       if (g.choosingColor && away.includes(g.choosingColor)) {
+        g.startColorPick = false;
         if (!tableColors(g).includes(g.currentColor)) g.currentColor = tableColors(g)[0];
         g.choosingColor = null;
         const card = topCard(g);
@@ -4222,7 +4420,7 @@
         toast("Need at least 2 players");
         return;
       }
-      state.game = createGame(players);
+      state.game = applyStartCard(createGame(players));
       hostBroadcast();
     }
 
@@ -4252,7 +4450,7 @@
       const n = Math.max(1, Math.min(3, Number($("bot-count").value) || 2));
       const players = [{ id: "host", name: state.myName }];
       for (let i = 0; i < n; i++) players.push({ id: "bot-" + i, name: BOT_NAMES[i], bot: true });
-      state.game = createGame(players);
+      state.game = applyStartCard(createGame(players));
       hostBroadcast();
       updateMicUi();
     }
@@ -4270,6 +4468,7 @@
       state.room = "";
       $("color-pick").classList.remove("show");
       $("stack-pick").classList.remove("show");
+      $("drawn-pick").classList.remove("show");
       $("away-pick").classList.remove("show");
       $("reconnect-pick").classList.remove("show");
       $("turn-pop").classList.remove("show");
@@ -4338,7 +4537,7 @@
     $("btn-mic-game").onclick = toggleMic;
     $("btn-mute").onclick = () => {
       muted = !muted;
-      $("btn-mute").textContent = muted ? "🔇" : "🔊";
+      MiniGames.setIcon($("btn-mute"), muted ? "mute" : "volume");
       if (!muted) ctx().resume();
     };
     $("btn-uno").onclick = () => sendAction({ type: "uno" });
@@ -4346,6 +4545,16 @@
     $("btn-pass").onclick = () => sendAction({ type: "pass" });
     $("draw-pile").onclick = () => sendAction({ type: "draw" });
     $("btn-stack-play").onclick = () => sendAction({ type: "stack", action: "play" });
+    $("btn-drawn-play").onclick = () => {
+      const v = state.view;
+      if (!v || !v.drawnCardId) return;
+      $("drawn-pick").classList.remove("show");
+      onPlay(v.drawnCardId);
+    };
+    $("btn-drawn-keep").onclick = () => {
+      $("drawn-pick").classList.remove("show");
+      sendAction({ type: "pass" });
+    };
     $("btn-stack-take").onclick = () => sendAction({ type: "stack", action: "take" });
     $("btn-away-wait").onclick = () => {
       toast("Waiting for them to rejoin…");
@@ -4414,6 +4623,7 @@
           return;
         }
         if ($("stack-pick") && $("stack-pick").classList.contains("show")) return;
+        if ($("drawn-pick") && $("drawn-pick").classList.contains("show")) return;
         if ($("color-pick") && $("color-pick").classList.contains("show")) return;
         if ($("away-pick") && $("away-pick").classList.contains("show")) {
           $("away-pick").classList.remove("show");
@@ -4439,7 +4649,7 @@
     function applyTheme(theme) {
       const dark = theme === "dark";
       document.body.classList.toggle("dark", dark);
-      $("btn-theme").textContent = dark ? "☀️" : "🌙";
+      MiniGames.setIcon($("btn-theme"), dark ? "sun" : "moon");
       $("btn-theme").title = dark ? "Switch to light mode" : "Switch to dark mode";
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute("content", dark ? "#111827" : "#5b1d8a");

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="booting" style="--boot-bg:#14276b;--boot-accent:#ffd100;--boot-ink:#fff;--boot-title:'Waking up Switchback…'">
+<html lang="en" class="booting" style="--boot-bg:#14276b;--boot-accent:#ffd100;--boot-ink:#fff;--boot-title:'Waking up UNO Flex…'">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#1d3a8a" />
-  <title>Switchback</title>
+  <title>UNO Flex</title>
   <link rel="stylesheet" href="shared/boot.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='84' height='84' rx='18' fill='%231d3a8a'/><rect x='30' y='30' width='40' height='40' transform='rotate(45 50 50)' fill='%23fff'/><path d='M8 92 L8 60 L40 92 Z' fill='%23ffd100'/><text x='50' y='60' text-anchor='middle' font-size='26' font-family='Arial Black,Arial' font-weight='900' fill='%231d3a8a'>SB</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='84' height='84' rx='18' fill='%231d3a8a'/><rect x='30' y='30' width='40' height='40' transform='rotate(45 50 50)' fill='%23fff'/><path d='M8 92 L8 60 L40 92 Z' fill='%23ffd100'/><text x='50' y='60' text-anchor='middle' font-size='26' font-family='Arial Black,Arial' font-weight='900' fill='%231d3a8a'>FX</text></svg>" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <link rel="stylesheet" href="shared/shell.css" />
   <style>
@@ -884,7 +884,7 @@
       .hand-hint { display: none; }
     }
 
-    /* ───────── Switchback look ───────── */
+    /* ───────── UNO Flex look ───────── */
     :root {
       --bg-home-start: #2f56c9;
       --bg-home-mid: #1d3a8a;
@@ -1109,7 +1109,7 @@
   <div id="screen-home" class="screen active">
     <p class="all-games"><a href="index.html">← All games</a></p>
     <div class="brand">
-      <div class="sb-logo" aria-label="Switchback"><span class="sb-gem"></span><b>SWITCH</b><b>BACK</b></div>
+      <div class="sb-logo" aria-label="UNO Flex"><span class="sb-gem"></span><b>UNO</b><b>FLEX</b></div>
       <p>Two-sided cards. Spend your power to play the other side. First to empty their hand wins.</p>
     </div>
     <div class="deco" id="home-deco"></div>
@@ -1379,7 +1379,7 @@
 
   <div class="overlay" id="card-atlas">
     <div class="panel">
-      <b>Switchback set list</b>
+      <b>UNO Flex set list</b>
       <p class="hint atlas-note">One of each unique card. 104 cards in play: per colour, classic 1–8 (2 and 7 flip), switch 1–8, Skip/Reverse/Draw 2 ×2 (one switch). Plus 4 each of Wild All Flip, Target Wild, Crowd Wild and Wild +4.</p>
       <div id="card-atlas-grid" class="atlas-grid"></div>
       <button class="btn ghost" id="btn-atlas-close" type="button">Close</button>
@@ -1396,6 +1396,7 @@
     const SEAT = ["#c41e3a", "#1b5eaa", "#c9a400", "#2e8b3a", "#7c3aed", "#0f766e"];
     const MAX_PLAYERS = 8; // one power card per player
     const BOT_NAMES = ["Rita", "Leo", "Maya", "Omar", "Ivy", "Tess", "Kai"];
+    // Kept from the game's old name (Switchback) so saved rooms and settings keep working
     const PEER_PREFIX = "switchbackhost-";
     const HOST_GONE_MS = 3 * 60 * 1000;
     const HOST_GONE_EXTEND_MS = 2 * 60 * 1000;
@@ -1506,7 +1507,7 @@
 
     function debugDump() {
       return [
-        "Switchback debug " + new Date().toISOString(),
+        "UNO Flex debug " + new Date().toISOString(),
         netInfo(),
         "ice=" + iceSummary(),
         "ua=" + String(navigator.userAgent || "").slice(0, 140),
@@ -1622,7 +1623,7 @@
       const text = debugDump();
       if (navigator.share) {
         try {
-          await navigator.share({ title: "Switchback connection log", text });
+          await navigator.share({ title: "UNO Flex connection log", text });
           return;
         } catch (e) {}
       }
@@ -1757,7 +1758,7 @@
         const gem = document.createElement("div");
         gem.className = "back-oval";
         const s = document.createElement("span");
-        s.textContent = "SB";
+        s.textContent = "FLEX";
         gem.append(s);
         inner.append(gem);
         el.append(inner);
@@ -3421,7 +3422,7 @@
               ? "No plays and pile empty — tap to pass"
               : ((view.drawCount || 0) === 0 ? "Draw pile empty" : "Draw a card");
             const oval = drawBtn.querySelector(".back-oval");
-            if (oval) oval.firstChild.textContent = emptyPass ? "PASS" : "SB";
+            if (oval) oval.firstChild.textContent = emptyPass ? "PASS" : "FLEX";
           }
         }
         $("dir").textContent = view.direction === 1 ? "↻" : "↺";

@@ -150,6 +150,11 @@ A: Sending `side` + card ids is enough if both faces are known from the initial 
 
 Call **UNO!** at 2 cards; **Caught!** window like Uno. First empty hand wins. Light: +1 / Flip / Wild +2. Dark: +5 / Skip Everyone / Wild Draw Color / Flip.
 
+- **Flip (official):** the discard pile is turned over, so the Flip card goes to the bottom and the old bottom card (other side) becomes the top card; the draw pile is turned over too.
+- **Start card (official):** Draw One: first player draws 1 and is skipped · Skip: first player skipped · Reverse: dealer goes first · Wild: first player picks the color · Wild Draw Two: returned to the deck. Flip at start is not covered by the sheet, so it is returned too.
+- **Drawing:** draw 1; if playable a **Play it / Keep it** prompt appears.
+- **House rule:** stacking (+1/Wild +2, +5/Wild Draw Color). A Wild Draw Color stacked on +5s makes the victim draw the owed cards *and* draw until the color.
+
 ## Summary
 
 > “Uno Flip is the Uno networking shell with a dual-face card model and an O(1) global side flip — two rule tables, one authoritative engine.”

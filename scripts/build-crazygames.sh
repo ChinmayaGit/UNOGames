@@ -5,7 +5,7 @@
 # site is untouched (shared/kit.js only turns its CrazyGames code on when the SDK is present).
 #
 #   scripts/build-crazygames.sh            # all games
-#   scripts/build-crazygames.sh Uno Switchback # just these
+#   scripts/build-crazygames.sh Uno UnoFlex # just these
 #
 # Test a zip locally: unzip it, serve the folder, open  /index.html?useLocalSdk=true
 set -euo pipefail
@@ -15,7 +15,7 @@ SDK_TAG='<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 
 GAMES=("$@")
 if [[ ${#GAMES[@]} -eq 0 ]]; then
-  GAMES=(Uno UnoNoMercy unoflip Switchback)
+  GAMES=(Uno UnoNoMercy unoflip UnoFlex)
 fi
 
 mkdir -p "$OUT_DIR"
