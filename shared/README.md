@@ -30,7 +30,7 @@ Files: `boot.css` · `shell.css` · `kit.js`
 ```
 index.html (hub)
     │
-    ├─ Dobble.html / Uno.html / unoflip.html / Cubestacc.html
+    ├─ Dobble.html / Uno.html / flipside.html / Cubestacc.html
     ├─ docs/          (architecture notes)
     ├─ assets/icons/  (SVGs)
     ├─ assets/images/ (reference art)

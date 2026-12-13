@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" class="booting" style="--boot-bg:#5b1d8a;--boot-accent:#ffd100;--boot-ink:#fff;--boot-title:'Waking up Uno Flip…'">
+<html lang="en" class="booting" style="--boot-bg:#5b1d8a;--boot-accent:#ffd100;--boot-ink:#fff;--boot-title:'Waking up Flipside…'">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#5b1d8a" />
-  <title>Uno Flip</title>
-  <link rel="stylesheet" href="shared/boot.css" />
+  <title>Flipside</title>
+  <link rel="stylesheet" href="shared/boot.css?v=20261214b" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><ellipse cx='50' cy='50' rx='46' ry='32' transform='rotate(-22 50 50)' fill='%23111'/><ellipse cx='50' cy='50' rx='38' ry='26' transform='rotate(-22 50 50)' fill='%23c41e3a'/><text y='58' x='50' text-anchor='middle' font-size='22' font-family='Arial Black,Arial' font-weight='700' fill='%23ffd100'>UNO</text></svg>" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <link rel="stylesheet" href="shared/shell.css" />
+  <link rel="stylesheet" href="shared/shell.css?v=20261214b" />
   <style>
     :root {
       --uno-red: #c41e3a;
@@ -157,6 +157,7 @@
       background: var(--uno-red);
       border-radius: 50%;
     }
+    .flipside-logo span { font-size: clamp(18px, 6vw, 30px) !important; }
     .uno-logo span {
       position: relative;
       z-index: 1;
@@ -1037,6 +1038,14 @@
       .lobby-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
       .hand-hint { display: none; }
     }
+    .rules-link { display: flex; justify-content: center; align-items: center; margin-top: 12px; text-decoration: none; }
+  
+    /* ───────── one look for home, lobby and table (matches the library tile) ───────── */
+    .play-bg { background: var(--theme-bg); }
+    #screen-game { background: transparent; }
+    body.dark .play-bg::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .45); }
+    :root { --theme-bg: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.14), transparent 55%), linear-gradient(120deg, #c41e3a 0 50%, #3b0764 50%); }
+    body[data-side="dark"] { --theme-bg: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.1), transparent 55%), linear-gradient(120deg, #6d28d9 0 50%, #1e0533 50%); }
   </style>
 </head>
 <body>
@@ -1049,9 +1058,9 @@
   </div>
   <div class="play-bg" aria-hidden="true"></div>
   <div id="screen-home" class="screen active">
-    <p class="all-games"><a href="index.html">← All games</a></p>
+    <p class="all-games"><a class="back-circle" href="index.html" aria-label="All games" title="All games"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><button type="button" class="rules-fab" aria-label="Full rules" title="Full rules">i</button></p>
     <div class="brand">
-      <div class="uno-logo" aria-label="UNO Flip"><span>FLIP</span></div>
+      <div class="uno-logo flipside-logo" aria-label="Flipside"><span>FLIPSIDE</span></div>
       <p>Light and dark sides. Play Flip to turn the whole table over.</p>
     </div>
     <div class="deco" id="home-deco"></div>
@@ -1093,18 +1102,19 @@
         </div>
         <p class="level-help" data-level-help>Harder levels deal more action cards (Skip, Reverse, Flip, +1 / +5, Wild). Easy favors number cards. Medium is a normal mix.</p>
       </div>
+      <div class="mode-block"><label class="level-label">Flipside <button type="button" class="info-btn" data-rules-i aria-label="Game rules">i</button></label><p class="mode-help">Light and dark sides. Flip turns the whole table over.</p></div>
       <button class="btn yellow" id="btn-solo" data-mode="solo">Practice solo</button>
       <div class="error" id="home-error"></div>
       <div class="net-warn" id="net-warn" data-mode="multi">
         <b>Wi‑Fi tip</b>
         Same Wi‑Fi is easiest. Two <em>different</em> home Wi‑Fi on the <em>same ISP</em> (two routers, even a few km apart) often cannot connect. Put one phone on <strong>mobile data</strong>, or join the <strong>same Wi‑Fi</strong>. Different ISPs, or one person on mobile data, usually work at any distance.
       </div>
-      <p class="hint" id="home-hint" data-mode="multi">Share a 4-letter room code. Friends open this same Uno Flip page and join.</p>
+      <p class="hint" id="home-hint" data-mode="multi">Share a 4-letter room code. Friends open this same Flipside page and join.</p>
     </div>
   </div>
 
   <div id="screen-lobby" class="screen">
-    <p class="all-games"><a href="index.html">← All games</a></p>
+    <p class="all-games"><a class="back-circle" href="index.html" aria-label="All games" title="All games"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><button type="button" class="rules-fab" aria-label="Full rules" title="Full rules">i</button></p>
     <div class="topbar">
       <div>
         <div class="room-label">Room</div>
@@ -1129,6 +1139,7 @@
             </div>
             <p class="level-help" data-level-help>Harder levels deal more action cards (Skip, Reverse, Flip, +1 / +5, Wild). Easy favors number cards. Medium is a normal mix.</p>
           </div>
+          <div class="mode-block"><label class="level-label">Flipside <button type="button" class="info-btn" data-rules-i aria-label="Game rules">i</button></label><p class="mode-help">Light and dark sides. Flip turns the whole table over.</p></div>
           <div id="host-start-wrap">
             <button class="btn teal" id="btn-start">Start game</button>
           </div>
@@ -1154,10 +1165,10 @@
       <div class="topbar-actions">
         <button class="btn row ghost" id="btn-game-leave" type="button">Leave</button>
         <button class="icon-btn" id="btn-mute" title="Mute sounds" aria-label="Mute sounds" data-ico="volume"></button>
-        <button class="icon-btn" id="btn-help" title="How to play" type="button">?</button>
         <button class="icon-btn theme-toggle" id="btn-theme" title="Toggle dark mode" aria-label="Toggle dark mode" type="button" data-ico="moon"></button>
       </div>
     </div>
+    <button type="button" class="rules-fab" id="btn-help" title="Full rules" aria-label="Full rules">i</button>
     <div class="arena">
       <div class="seat-slot topLeft" id="slot-topLeft"></div>
       <div class="seat-slot top" id="slot-top"></div>
@@ -1268,14 +1279,15 @@
 
   <div class="overlay" id="help-pick" role="dialog" aria-modal="true">
     <div class="panel">
-      <h3>How to play Flip</h3>
+      <h3>How to play Flipside</h3>
       <ul>
         <li>Each card has a <b>Light</b> and <b>Dark</b> face. Match color or number on the <b>current</b> side.</li>
         <li><b>Flip</b> turns every hand, draw pile, and discard to the other side.</li>
         <li>Light: +1 / Wild +2. Dark: +5 / Wild Draw Color (draw until that color).</li>
         <li>At 2 cards, tap <b>UNO!</b> before going to 1 — or risk <b>Caught!</b></li>
-        <li>Flip rooms use a different code prefix than classic Uno — open the same Flip page.</li>
+        <li>Flipside rooms use a different code prefix than classic Uno — open the same Flipside page.</li>
       </ul>
+      <a class="btn ghost rules-link" href="rules.html?game=flip" data-rules-link target="_blank" rel="noopener">Full rules</a>
       <button class="btn teal" id="btn-help-close" type="button" style="margin-top:12px">Got it</button>
     </div>
   </div>
@@ -1307,7 +1319,7 @@
 
   <div class="overlay" id="card-atlas">
     <div class="panel">
-      <b>Uno Flip set list</b>
+      <b>Flipside set list</b>
       <p class="hint atlas-note">One of each unique pair. Light on the left, Dark on the right after Flip.</p>
       <div id="card-atlas-grid" class="atlas-grid"></div>
       <button class="btn ghost" id="btn-atlas-close" type="button">Close</button>
@@ -1318,7 +1330,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="shared/kit.js"></script>
+  <script src="shared/kit.js?v=20261214b"></script>
   <script>
     const LIGHT_COLORS = ["red", "yellow", "green", "blue"];
     const DARK_COLORS = ["pink", "teal", "orange", "purple"];
@@ -1382,7 +1394,7 @@
     function setInviteHome(code) {
       MiniGames.setInviteHome(code, {
         defaultJoinLabel: "Join friends",
-        defaultHint: "Share a 4-letter room code. Friends open this same Uno Flip page and join.",
+        defaultHint: "Share a 4-letter room code. Friends open this same Flipside page and join.",
       });
     }
 
@@ -1444,7 +1456,7 @@
 
     function debugDump() {
       return [
-        "UNO FLIP debug " + new Date().toISOString(),
+        "Flipside debug " + new Date().toISOString(),
         netInfo(),
         "ice=" + iceSummary(),
         "ua=" + String(navigator.userAgent || "").slice(0, 140),
@@ -4660,6 +4672,7 @@
       applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
     };
     if ($("btn-help")) $("btn-help").onclick = () => $("help-pick") && $("help-pick").classList.add("show");
+    document.querySelectorAll("[data-rules-i]").forEach((b) => { b.onclick = () => $("help-pick") && $("help-pick").classList.add("show"); });
     if ($("btn-help-close")) $("btn-help-close").onclick = () => $("help-pick") && $("help-pick").classList.remove("show");
     if ($("help-pick")) {
       $("help-pick").addEventListener("click", (e) => {
@@ -4825,6 +4838,16 @@
         joinRoom(snap.room, true);
       }
     })();
+  </script>
+  <script>
+    // floating (i): open the full rules in a new tab (a running game stays put)
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest(".rules-fab");
+      if (!b) return;
+      e.preventDefault();
+      e.stopPropagation();
+      window.open("rules.html?game=flip", "_blank", "noopener");
+    }, true);
   </script>
 </body>
 </html>

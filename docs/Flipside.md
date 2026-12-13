@@ -1,15 +1,15 @@
-# Uno Flip — Architecture & Algorithms
+# Flipside — Architecture & Algorithms
 
-Double-sided Uno variant in one HTML file (`unoflip.html`).  
-**Play:** [unoflip.html](../unoflip.html) · Same PeerJS lobby / voice / UNO / Caught as [Uno](Uno.md) · shared kit in [`shared/`](../shared/README.md)
+Double-sided Uno variant in one HTML file (`flipside.html`).  
+**Play:** [flipside.html](../flipside.html) · Same PeerJS lobby / voice / UNO / Caught as [Uno](Uno.md) · shared kit in [`shared/`](../shared/README.md)
 
-Rooms use a **different Peer prefix** than classic Uno — Flip and Uno tables never mix.
+Rooms use a **different Peer prefix** than classic Uno — Flipside and Uno tables never mix.
 
 ---
 
 ## Overview
 
-> “Uno Flip extends the same host-authoritative engine with a **dual-face card model**: each physical card is one ID with Light and Dark faces. Playing **Flip** is a global transform — every hand, the draw pile, and the discard remap through `faceOf(card, side)` while stacking rules switch to a second matrix (+1/+2 light vs +5/wild-color dark). It’s the same networking story as Uno, plus a **side-indexed state machine**.”
+> “Flipside extends the same host-authoritative engine with a **dual-face card model**: each physical card is one ID with Light and Dark faces. Playing **Flip** is a global transform — every hand, the draw pile, and the discard remap through `faceOf(card, side)` while stacking rules switch to a second matrix (+1/+2 light vs +5/wild-color dark). It’s the same networking story as Uno, plus a **side-indexed state machine**.”
 
 ---
 
@@ -28,7 +28,7 @@ Rooms use a **different Peer prefix** than classic Uno — Flip and Uno tables n
 
 Identical to Uno:
 
-- Peer ID: `unofliphost-CODE` (not `unohost-`) so Flip and classic Uno tables never mix  
+- Peer ID: `unofliphost-CODE` (not `unohost-`) so Flipside and classic Uno tables never mix  
 - Guests send intents; host validates; `playerView` strips hands  
 - Seat token rejoin, Caught window, optional mic, NAT tips  
 
@@ -157,4 +157,4 @@ Call **UNO!** at 2 cards; **Caught!** window like Uno. First empty hand wins. Li
 
 ## Summary
 
-> “Uno Flip is the Uno networking shell with a dual-face card model and an O(1) global side flip — two rule tables, one authoritative engine.”
+> “Flipside is the Uno networking shell with a dual-face card model and an O(1) global side flip — two rule tables, one authoritative engine.”

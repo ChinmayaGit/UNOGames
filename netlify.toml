@@ -1,7 +1,7 @@
 # Netlify: this folder is the site.
 # /                 → index.html (Uno games hub)
-# /Uno.html         → Uno · /UnoNoMercy.html → No Mercy
-# /unoflip.html     → Flip · /UnoFlex.html → UNO Flex (old /Switchback.html redirects here)
+# /Uno.html → Uno · /flipside.html → Flipside · /ruthless.html → Ruthless · /powerplay.html → Power Play
+# /rules.html → how to play every game
 # Do NOT add a catch-all /* rewrite — that would hide the games.
 
 [build]
@@ -18,54 +18,94 @@
   status = 200
 
 [[redirects]]
-  from = "/nomercy"
-  to = "/UnoNoMercy.html"
+  from = "/rules"
+  to = "/rules.html"
   status = 200
 
 [[redirects]]
-  from = "/unonomercy"
-  to = "/UnoNoMercy.html"
+  from = "/flipside"
+  to = "/flipside.html"
   status = 200
 
 [[redirects]]
-  from = "/unoflip"
-  to = "/unoflip.html"
+  from = "/ruthless"
+  to = "/ruthless.html"
   status = 200
+
+[[redirects]]
+  from = "/powerplay"
+  to = "/powerplay.html"
+  status = 200
+
+# Old names: keep old links and bookmarks working
+[[redirects]]
+  from = "/unoflip.html"
+  to = "/flipside.html"
+  status = 301
 
 [[redirects]]
   from = "/UnoFlip.html"
-  to = "/unoflip.html"
-  status = 200
+  to = "/flipside.html"
+  status = 301
+
+[[redirects]]
+  from = "/unoflip"
+  to = "/flipside.html"
+  status = 301
 
 [[redirects]]
   from = "/flip"
-  to = "/unoflip.html"
-  status = 200
+  to = "/flipside.html"
+  status = 301
 
 [[redirects]]
-  from = "/flex"
-  to = "/UnoFlex.html"
-  status = 200
+  from = "/UnoNoMercy.html"
+  to = "/ruthless.html"
+  status = 301
+
+[[redirects]]
+  from = "/nomercy"
+  to = "/ruthless.html"
+  status = 301
+
+[[redirects]]
+  from = "/unonomercy"
+  to = "/ruthless.html"
+  status = 301
+
+[[redirects]]
+  from = "/UnoFlex.html"
+  to = "/powerplay.html"
+  status = 301
+
+[[redirects]]
+  from = "/unoflex.html"
+  to = "/powerplay.html"
+  status = 301
 
 [[redirects]]
   from = "/unoflex"
-  to = "/UnoFlex.html"
-  status = 200
+  to = "/powerplay.html"
+  status = 301
 
-# Old name (Switchback): keep old links working
+[[redirects]]
+  from = "/flex"
+  to = "/powerplay.html"
+  status = 301
+
 [[redirects]]
   from = "/Switchback.html"
-  to = "/UnoFlex.html"
+  to = "/powerplay.html"
   status = 301
 
 [[redirects]]
   from = "/switchback"
-  to = "/UnoFlex.html"
+  to = "/powerplay.html"
   status = 301
 
 [[redirects]]
   from = "/switchback.html"
-  to = "/UnoFlex.html"
+  to = "/powerplay.html"
   status = 301
 
 [[redirects]]

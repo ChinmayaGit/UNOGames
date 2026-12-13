@@ -12,11 +12,13 @@ Split out of the MiniGames project. The games, the shared kit and the deploy set
 | ---------------- | ---------------------------------- | ---------------------------------------------------- | ----------------------------------- |
 | **Hub**          | [index.html](index.html)           | Product surface / discovery                          | —                                   |
 | **Uno**          | [Uno.html](Uno.html)               | Draw-stack FSM, UNO catch window, NAT/reconnect      | [Uno.md](docs/Uno.md)               |
-| **UNO No Mercy** | [UnoNoMercy.html](UnoNoMercy.html) | Equal-or-higher draw stack, 7/0 hands, Mercy @ 25    | [UnoNoMercy.md](docs/UnoNoMercy.md) |
-| **Uno Flip**     | [unoflip.html](unoflip.html)       | Dual-face cards + O(1) global flip                   | [UnoFlip.md](docs/UnoFlip.md)       |
-| **UNO Flex**     | [UnoFlex.html](UnoFlex.html)       | Per-player power token gates each card's switch side | [UnoFlex.md](docs/UnoFlex.md)       |
+| **Ruthless** | [ruthless.html](ruthless.html) | Equal-or-higher draw stack, 7/0 hands, Mercy @ 25    | [Ruthless.md](docs/Ruthless.md) |
+| **Flipside**     | [flipside.html](flipside.html)       | Dual-face cards + O(1) global flip                   | [Flipside.md](docs/Flipside.md)       |
+| **Power Play**     | [powerplay.html](powerplay.html)       | Per-player power token gates each card's switch side | [PowerPlay.md](docs/PowerPlay.md)       |
 
 Each game uses its own Peer prefix (`unohost-`, `unofliphost-`, `switchbackhost-`, …), so tables never mix.
+
+Flipside, Ruthless and Power Play were called Flip, No Mercy and UNO Flex; old URLs redirect (see `_redirects` / `netlify.toml`). Their internal Peer prefixes and storage keys keep the old names so saved settings and rooms keep working. Full how-to-play for every game: [rules.html](rules.html).
 
 ---
 
@@ -26,17 +28,17 @@ Each game uses its own Peer prefix (`unohost-`, `unofliphost-`, `switchbackhost-
 
 Match **color** or **number**. Stack +2/+4 (house rules). Call **UNO!** at 2 cards or risk **Caught!**. Details: [Uno.md](docs/Uno.md). · [Play](Uno.html)
 
-### UNO No Mercy
+### Ruthless
 
-Brutal Uno — stack **+2/+4/+6/+10** (equal or higher), **7** swaps, **0** passes hands, **25+ cards = out**. Optional **No Mercy Expansion** (10 Play Again, Wild Discard All, Reverse +8, Final Attack, Sudden Death, Mercy / No Mercy coins). Details: [UnoNoMercy.md](docs/UnoNoMercy.md). · [Play](UnoNoMercy.html)
+Brutal Uno — stack **+2/+4/+6/+10** (equal or higher), **7** swaps, **0** passes hands, **25+ cards = out**. Optional **Ruthless Expansion** (10 Play Again, Wild Discard All, Reverse +8, Final Attack, Sudden Death, Mercy / Ruthless coins). Details: [Ruthless.md](docs/Ruthless.md). · [Play](ruthless.html)
 
-### Uno Flip
+### Flipside
 
-Double-sided deck; **Flip** turns the whole table Light↔Dark. Details: [UnoFlip.md](docs/UnoFlip.md). · [Play](unoflip.html)
+Double-sided deck; **Flip** turns the whole table Light↔Dark. Details: [Flipside.md](docs/Flipside.md). · [Play](flipside.html)
 
-### UNO Flex
+### Power Play
 
-Two-sided cards and a **power token** per player. While power is ON, play a card's switch side (another colour, Skip All, Target +4…), which turns it OFF. **⟲** flip-icon numbers and **Wild All Flip** recharge you. Details: [UnoFlex.md](docs/UnoFlex.md). · [Play](UnoFlex.html)
+Two-sided cards and a **power token** per player. While power is ON, play a card's switch side (another colour, Skip All, Target +4…), which turns it OFF. **⟲** flip-icon numbers and **Wild All Flip** recharge you. Details: [PowerPlay.md](docs/PowerPlay.md). · [Play](powerplay.html)
 
 ---
 
@@ -44,31 +46,31 @@ Two-sided cards and a **power token** per player. While power is ON, play a card
 
 ### Mobile
 
-**Flip** · [unoflip.html](unoflip.html)
+**Flipside** · [flipside.html](flipside.html)
 
-![Flip mobile 1](Pics/Mobile/flip1.png)![Flip mobile 2](Pics/Mobile/flip2.png)![Flip mobile 3](Pics/Mobile/flip3.png)
+![Flipside mobile 1](Pics/Mobile/flip1.png)![Flipside mobile 2](Pics/Mobile/flip2.png)![Flipside mobile 3](Pics/Mobile/flip3.png)
 
 **Uno** · [Uno.html](Uno.html)
 
 ![Uno mobile 1](Pics/Mobile/uno1.png)![Uno mobile 2](Pics/Mobile/uno2.png)
 
-**No Mercy** · [UnoNoMercy.html](UnoNoMercy.html)
+**Ruthless** · [ruthless.html](ruthless.html)
 
-![No Mercy mobile 1](Pics/Mobile/NM.png)![No Mercy mobile 2](Pics/Mobile/NM1.png)
+![Ruthless mobile 1](Pics/Mobile/NM.png)![Ruthless mobile 2](Pics/Mobile/NM1.png)
 
 ### Desktop
 
-**Flip** · [unoflip.html](unoflip.html)
+**Flipside** · [flipside.html](flipside.html)
 
-![Flip desktop 1](Pics/Desktop/flip1.png)![Flip desktop 2](Pics/Desktop/flip2.png)![Flip desktop 3](Pics/Desktop/flip3.png)
+![Flipside desktop 1](Pics/Desktop/flip1.png)![Flipside desktop 2](Pics/Desktop/flip2.png)![Flipside desktop 3](Pics/Desktop/flip3.png)
 
 **Uno** · [Uno.html](Uno.html)
 
 ![Uno desktop 1](Pics/Desktop/uno1.png)![Uno desktop 2](Pics/Desktop/uno2.png)
 
-**No Mercy** · [UnoNoMercy.html](UnoNoMercy.html)
+**Ruthless** · [ruthless.html](ruthless.html)
 
-![No Mercy desktop 1](Pics/Desktop/NM.png)![No Mercy desktop 2](Pics/Desktop/NM1.png)
+![Ruthless desktop 1](Pics/Desktop/NM.png)![Ruthless desktop 2](Pics/Desktop/NM1.png)
 
 ---
 

@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#141018" />
-  <meta name="description" content="Uno Games — card games in the browser: Uno, No Mercy, Flip and UNO Flex. Solo vs bots or with friends by room code." />
+  <meta name="description" content="Uno Games — card games in the browser: Uno, Flipside, Ruthless, Power Play and more. Solo vs bots or with friends by room code." />
   <title>Uno Games</title>
-  <link rel="stylesheet" href="shared/boot.css" />
+  <link rel="stylesheet" href="shared/boot.css?v=20261214b" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23141018'/><rect x='12' y='12' width='34' height='34' rx='8' fill='%23ffcc33'/><rect x='54' y='12' width='34' height='34' rx='8' fill='%23c41e3a'/><rect x='12' y='54' width='34' height='34' rx='8' fill='%232e8b3a'/><rect x='54' y='54' width='34' height='34' rx='8' fill='%231b5eaa'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -350,12 +350,10 @@
         #ffcc33;
     }
     .art.uno {
-      background: radial-gradient(ellipse at center, #3caf58 0%, #1f7a38 58%, #14602c 100%);
+      background: radial-gradient(ellipse at 50% 0%, #e03952 0%, #c41e3a 42%, #9b1228 100%);
     }
     .art.unonomercy {
-      background:
-        radial-gradient(ellipse at 50% 40%, #5a1018 0%, transparent 55%),
-        linear-gradient(160deg, #2a060c 0%, #0a0204 70%);
+      background: radial-gradient(ellipse at 50% 45%, #7a1220 0%, #4a0a14 32%, #1a0508 68%, #0a0204 100%);
     }
     .art.liar {
       background: radial-gradient(ellipse at 50% 45%, #6b2fb3 0%, #3a1470 60%, #210a44 100%);
@@ -366,8 +364,21 @@
     .art.teams {
       background: linear-gradient(90deg, #0b4f8a 0 50%, #a3122a 50%);
     }
+    .art.quick { background: radial-gradient(circle at 50% 50%, #ffd200 0 18%, transparent 18.5%), linear-gradient(135deg, #0b6b3a, #0a3f24); }
+    .art.golf { background: repeating-linear-gradient(90deg, #2f8f46 0 22px, #2a8240 22px 44px); }
+    .art.blast { background: radial-gradient(circle at 50% 60%, #ffb300 0%, #ff5a00 30%, #5a0d00 75%); }
+    .art.spin { background: conic-gradient(#e10600 0 16.6%, #ffd200 0 33.3%, #00a651 0 50%, #0077c8 0 66.6%, #e10600 0 83.3%, #ffd200 0); }
+    .art.faceoff { background: linear-gradient(115deg, #c41e3a 0 49%, #111 49% 51%, #1f9d55 51%); }
+    .art.triple { background: repeating-linear-gradient(90deg, #1b5eaa 0 33.3%, #c41e3a 33.3% 66.6%, #2e8b3a 66.6% 100%); }
+    .art.dare { background: radial-gradient(circle at 30% 30%, #ff4fa3 0%, #7c3aed 60%, #2b0a5a 100%); }
+    .art.remix { background: repeating-linear-gradient(45deg, #f5f0e6 0 14px, #e8dfcc 14px 28px); }
+    .art.party { background: radial-gradient(circle at 20% 30%, #ffd200 0 6px, transparent 7px), radial-gradient(circle at 70% 20%, #e10600 0 5px, transparent 6px), radial-gradient(circle at 85% 75%, #00a651 0 6px, transparent 7px), radial-gradient(circle at 35% 80%, #0077c8 0 5px, transparent 6px), linear-gradient(160deg, #3a1470, #160a2c); }
+    .art.robo { background: repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 2px, transparent 2px 22px), repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, transparent 2px 22px), radial-gradient(ellipse at 50% 30%, #3d5a80 0%, #1b263b 65%, #0d1321 100%); }
+    .art.light { background: radial-gradient(circle at 12% 18%, rgba(229,57,53,.55) 0 8%, transparent 26%), radial-gradient(circle at 88% 22%, rgba(30,136,229,.55) 0 8%, transparent 26%), radial-gradient(circle at 15% 85%, rgba(34,177,76,.5) 0 8%, transparent 26%), radial-gradient(circle at 85% 82%, rgba(255,210,0,.5) 0 8%, transparent 26%), radial-gradient(ellipse at 50% 35%, #3b3270 0%, #1d1838 55%, #0c0a1a 100%); }
+    .art.hot { background: repeating-linear-gradient(-45deg, rgba(255,200,0,.12) 0 16px, transparent 16px 32px), radial-gradient(circle at 50% 45%, #b23a00 0%, #5a1400 55%, #250600 100%); }
+    .art.stars { background: radial-gradient(circle at 12% 18%, #ffe9a8 0 2px, transparent 3px), radial-gradient(circle at 82% 14%, #ffe9a8 0 2px, transparent 3px), radial-gradient(circle at 70% 80%, #ffe9a8 0 1.5px, transparent 2.5px), radial-gradient(circle at 24% 76%, #ffe9a8 0 1.5px, transparent 2.5px), radial-gradient(ellipse at 50% 0%, #2b4c9b 0%, #13224d 60%, #0a1230 100%); }
     .art.unoflip {
-      background: linear-gradient(120deg, #3caf58 0 50%, #3b0764 50%);
+      background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.14), transparent 55%), linear-gradient(120deg, #c41e3a 0 50%, #3b0764 50%);
     }
     .art.switchback {
       background:
@@ -642,13 +653,26 @@
     </header>
 
     <nav class="jump" aria-label="Quick links">
-      <a href="UnoFlex.html">UNO Flex</a>
-      <a href="unoflip.html">Flip</a>
       <a href="Uno.html">Uno</a>
-      <a href="UnoNoMercy.html">No Mercy</a>
-      <a href="Uno.html?mode=liar">Liar's</a>
-      <a href="Uno.html?mode=allwild">All Wild</a>
-      <a href="Uno.html?mode=teams">Teams</a>
+      <a href="flipside.html">Flipside</a>
+      <a href="ruthless.html">Ruthless</a>
+      <a href="powerplay.html">Power Play</a>
+      <a href="Uno.html?mode=liar">Bluff</a>
+      <a href="Uno.html?mode=allwild">Wild Frenzy</a>
+      <a href="Uno.html?mode=teams">Partners</a>
+      <a href="Uno.html?mode=quick">Quick Play</a>
+      <a href="Uno.html?mode=golf">Low Score</a>
+      <a href="Uno.html?mode=blast">Blaster</a>
+      <a href="Uno.html?mode=spin">Spinner</a>
+      <a href="Uno.html?mode=faceoff">Face-Off</a>
+      <a href="Uno.html?mode=triple">Three Piles</a>
+      <a href="Uno.html?mode=dare">Dare</a>
+      <a href="Uno.html?mode=remix">House Rules</a>
+      <a href="Uno.html?mode=party">Big Table</a>
+      <a href="Uno.html?mode=robo">Robo Host</a>
+      <a href="Uno.html?mode=light">Light Box</a>
+      <a href="Uno.html?mode=hot">Hot Box</a>
+      <a href="Uno.html?mode=stars">All-Stars</a>
     </nav>
 
     <div class="toolbar">
@@ -668,54 +692,19 @@
     <section class="catalog-section" aria-labelledby="main-games-title">
       <div class="section-head">
         <h2 id="main-games-title">Main games</h2>
-        <p>Uno · No Mercy · Flip · UNO Flex · Liar's UNO · All Wild · Teams</p>
+        <p>Uno · Flipside · Ruthless · Power Play · Bluff · Wild Frenzy · Partners · Quick Play · Low Score · Blaster · Spinner · Face-Off · Three Piles · Dare · House Rules · Big Table · Robo Host · Light Box · Hot Box · All-Stars</p>
       </div>
       <main class="grid" id="game-catalog">
-        <a class="tile" href="UnoFlex.html">
-          <div class="art switchback" aria-hidden="true">
-            <div class="fan" data-fan="flex"></div>
-          </div>
-          <div class="body">
-            <h2>UNO Flex</h2>
-            <p>Two-sided cards. While your power is on, play a card's other side: a new colour, Skip All, Target +4. Flip icons recharge you.</p>
-            <div class="tags">
-              <span class="tag">Multiplayer</span>
-              <span class="tag">Solo vs bots</span>
-              <span class="tag">Power cards</span>
-              <span class="tag">Max 8 players</span>
-            </div>
-            <span class="play">Play UNO Flex</span>
-          </div>
-        </a>
-
-        <a class="tile" href="unoflip.html">
-          <div class="art unoflip" aria-hidden="true">
-            <div class="fan" data-fan="flip"></div>
-          </div>
-          <div class="body">
-            <h2>Flip</h2>
-            <p>Same table as Uno, plus a Flip card. Light and dark sides, +1 / +5, skip everyone.</p>
-            <div class="tags">
-              <span class="tag">Multiplayer</span>
-              <span class="tag">Solo vs bots</span>
-              <span class="tag">Flip</span>
-              <span class="tag">Max 10 players</span>
-            </div>
-            <span class="play">Play Flip</span>
-          </div>
-        </a>
-
         <a class="tile" href="Uno.html">
           <div class="art uno" aria-hidden="true">
             <div class="fan" data-fan="uno"></div>
           </div>
           <div class="body">
             <h2>Uno</h2>
-            <p>Match color or number. Stack +2 and +4 and call UNO. Modes: Liar's UNO, All Wild, Teams. Add-on packs: Reverse, Stack, Swap, Speed and more.</p>
+            <p>Match color or number. Stack +2 and +4 and call UNO. Add-on packs: Reverse, Stack, Swap, Speed and more.</p>
             <div class="tags">
               <span class="tag">Multiplayer</span>
               <span class="tag">Solo vs bots</span>
-              <span class="tag">4 modes</span>
               <span class="tag">Add-on packs</span>
               <span class="tag">Max 10 players</span>
             </div>
@@ -723,12 +712,29 @@
           </div>
         </a>
 
-        <a class="tile" href="UnoNoMercy.html">
+        <a class="tile" href="flipside.html">
+          <div class="art unoflip" aria-hidden="true">
+            <div class="fan" data-fan="flip"></div>
+          </div>
+          <div class="body">
+            <h2>Flipside</h2>
+            <p>Same table as Uno, plus a Flip card. Light and dark sides, +1 / +5, skip everyone.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Flip</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play Flipside</span>
+          </div>
+        </a>
+
+        <a class="tile" href="ruthless.html">
           <div class="art unonomercy" aria-hidden="true">
             <div class="fan" data-fan="nomercy"></div>
           </div>
           <div class="body">
-            <h2>UNO No Mercy</h2>
+            <h2>Ruthless</h2>
             <p>Stack +2/+4/+6/+10, swap on 7s, Discard All, Color Roulette. Hit 25 cards and you’re out. Optional expansion with Sudden Death and Mercy coins.</p>
             <div class="tags">
               <span class="tag">Multiplayer</span>
@@ -737,7 +743,24 @@
               <span class="tag">Expansion</span>
               <span class="tag">Max 6 players</span>
             </div>
-            <span class="play">Play No Mercy</span>
+            <span class="play">Play Ruthless</span>
+          </div>
+        </a>
+
+        <a class="tile" href="powerplay.html">
+          <div class="art switchback" aria-hidden="true">
+            <div class="fan" data-fan="flex"></div>
+          </div>
+          <div class="body">
+            <h2>Power Play</h2>
+            <p>Two-sided cards. While your power is on, play a card's other side: a new colour, Skip All, Target +4. Flip icons recharge you.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Power cards</span>
+              <span class="tag">Max 8 players</span>
+            </div>
+            <span class="play">Play Power Play</span>
           </div>
         </a>
 
@@ -746,7 +769,7 @@
             <div class="fan" data-fan="liar"></div>
           </div>
           <div class="body">
-            <h2>Liar's UNO</h2>
+            <h2>Bluff</h2>
             <p>Play cards face down and say what they are. Call out a bluff: a liar takes the card back and draws, but a wrong call costs you a card.</p>
             <div class="tags">
               <span class="tag">Multiplayer</span>
@@ -754,7 +777,7 @@
               <span class="tag">Bluffing</span>
               <span class="tag">Max 10 players</span>
             </div>
-            <span class="play">Play Liar's UNO</span>
+            <span class="play">Play Bluff</span>
           </div>
         </a>
 
@@ -763,7 +786,7 @@
             <div class="fan" data-fan="allwild"></div>
           </div>
           <div class="body">
-            <h2>UNO All Wild</h2>
+            <h2>Wild Frenzy</h2>
             <p>Every card is wild, so you can always play. Skip Two, Targeted Draw Two, Forced Swap and Wild Draw Four.</p>
             <div class="tags">
               <span class="tag">Multiplayer</span>
@@ -771,7 +794,7 @@
               <span class="tag">All wild</span>
               <span class="tag">Max 10 players</span>
             </div>
-            <span class="play">Play All Wild</span>
+            <span class="play">Play Wild Frenzy</span>
           </div>
         </a>
 
@@ -780,17 +803,238 @@
             <div class="fan" data-fan="teams"></div>
           </div>
           <div class="body">
-            <h2>UNO Teams</h2>
-            <p>2 against 2. Pass cards to your partner, help them with Team Play, and win when both of you are out.</p>
+            <h2>Partners</h2>
+            <p>Teams of two: 2 vs 2, three teams or four teams. Pass cards to your partner, help them with Team Play, and win when both of you are out.</p>
             <div class="tags">
               <span class="tag">Multiplayer</span>
               <span class="tag">Solo vs bots</span>
-              <span class="tag">2 vs 2</span>
-              <span class="tag">4 players</span>
+              <span class="tag">Teams of 2</span>
+              <span class="tag">4–8 players</span>
             </div>
-            <span class="play">Play Teams</span>
+            <span class="play">Play Partners</span>
           </div>
         </a>
+
+        <a class="tile" href="Uno.html?mode=quick">
+          <div class="art quick" aria-hidden="true">
+            <div class="fan" data-fan="quick"></div>
+          </div>
+          <div class="body">
+            <h2>Quick Play</h2>
+            <p>Five cards each, a small deck and a 10-second turn clock. A full game in a few minutes.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Fast</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play Quick Play</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=golf">
+          <div class="art golf" aria-hidden="true">
+            <div class="fan" data-fan="golf"></div>
+          </div>
+          <div class="body">
+            <h2>Low Score</h2>
+            <p>Nine rounds. When someone goes out, everyone else scores the cards left in hand. Lowest total wins.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">9 rounds</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play Low Score</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=blast">
+          <div class="art blast" aria-hidden="true">
+            <div class="fan" data-fan="blast"></div>
+          </div>
+          <div class="body">
+            <h2>Blaster</h2>
+            <p>No drawing: fire the launcher box instead. Usually nothing comes out, sometimes a burst of six cards.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Luck</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play Blaster</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=spin">
+          <div class="art spin" aria-hidden="true">
+            <div class="fan" data-fan="spin"></div>
+          </div>
+          <div class="body">
+            <h2>Spinner</h2>
+            <p>Spin cards turn a wheel: Colour Dump, Hand Swap, Free Turn, Gift Two and more.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Wheel</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play Spinner</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=faceoff">
+          <div class="art faceoff" aria-hidden="true">
+            <div class="fan" data-fan="faceoff"></div>
+          </div>
+          <div class="body">
+            <h2>Face-Off</h2>
+            <p>Face-Off cards pick a rival. Wait for the signal, tap first. Too slow or too early and you draw 3.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Reflexes</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play Face-Off</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=triple">
+          <div class="art triple" aria-hidden="true">
+            <div class="fan" data-fan="triple"></div>
+          </div>
+          <div class="body">
+            <h2>Three Piles</h2>
+            <p>Three discard piles, each with its own colour. Play on any pile you match, against a 10-second clock.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">3 piles</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play Three Piles</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=dare">
+          <div class="art dare" aria-hidden="true">
+            <div class="fan" data-fan="dare"></div>
+          </div>
+          <div class="body">
+            <h2>Dare</h2>
+            <p>Dare cards hand the next player a dare. Do it and the table votes, or refuse and draw 4.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Party</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play Dare</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=remix">
+          <div class="art remix" aria-hidden="true">
+            <div class="fan" data-fan="remix"></div>
+          </div>
+          <div class="body">
+            <h2>House Rules</h2>
+            <p>Blank cards: the first player to play one writes its rule, and it keeps that rule all game.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Custom cards</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play House Rules</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=party">
+          <div class="art party" aria-hidden="true">
+            <div class="fan" data-fan="party"></div>
+          </div>
+          <div class="body">
+            <h2>Big Table</h2>
+            <p>Up to 16 players, two decks shuffled together and a 15-second clock for big groups.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Big groups</span>
+              <span class="tag">Max 16 players</span>
+            </div>
+            <span class="play">Play Big Table</span>
+          </div>
+        </a>
+        <a class="tile" href="Uno.html?mode=robo">
+          <div class="art robo" aria-hidden="true">
+            <div class="fan" data-fan="robo"></div>
+          </div>
+          <div class="body">
+            <h2>Robo Host</h2>
+            <p>A robot host sits on the table. Every few plays it wakes up and gives an order: play a colour, swap hands, sit out.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Table gadget</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play Robo Host</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=light">
+          <div class="art light" aria-hidden="true">
+            <div class="fan" data-fan="light"></div>
+          </div>
+          <div class="body">
+            <h2>Light Box</h2>
+            <p>A light box flashes a colour. When it's lit on your turn, play that colour within 5 seconds or draw 2.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Table gadget</span>
+              <span class="tag">Fast</span>
+            </div>
+            <span class="play">Play Light Box</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=hot">
+          <div class="art hot" aria-hidden="true">
+            <div class="fan" data-fan="hot"></div>
+          </div>
+          <div class="body">
+            <h2>Hot Box</h2>
+            <p>A ticking box with a hidden fuse shakes harder and harder. Whoever is on turn when it pops draws 4.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Table gadget</span>
+              <span class="tag">Fast</span>
+            </div>
+            <span class="play">Play Hot Box</span>
+          </div>
+        </a>
+
+        <a class="tile" href="Uno.html?mode=stars">
+          <div class="art stars" aria-hidden="true">
+            <div class="fan" data-fan="stars"></div>
+          </div>
+          <div class="body">
+            <h2>All-Stars</h2>
+            <p>Everyone gets a hero card with a one-time power: block a draw, drop a card, pick the colour and more.</p>
+            <div class="tags">
+              <span class="tag">Multiplayer</span>
+              <span class="tag">Solo vs bots</span>
+              <span class="tag">Hero powers</span>
+              <span class="tag">Max 10 players</span>
+            </div>
+            <span class="play">Play All-Stars</span>
+          </div>
+        </a>
+
       </main>
     </section>
 
@@ -819,13 +1063,15 @@
     <footer>
       <span>Host anywhere static. Rooms stay in the browser.</span>
       <span>
-        <a href="docs/UnoFlex.md">UNO Flex notes</a>
-        ·
-        <a href="docs/UnoFlip.md">Flip notes</a>
+        <a href="rules.html">All rules</a>
         ·
         <a href="docs/Uno.md">Uno notes</a>
         ·
-        <a href="docs/UnoNoMercy.md">No Mercy notes</a>
+        <a href="docs/Flipside.md">Flipside notes</a>
+        ·
+        <a href="docs/Ruthless.md">Ruthless notes</a>
+        ·
+        <a href="docs/PowerPlay.md">Power Play notes</a>
       </span>
     </footer>
   </div>
@@ -843,6 +1089,8 @@
 
       // Card-fan artwork for each game tile (pure HTML/CSS/SVG, no image files)
       var ICO = {
+        bot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="12" cy="3" r="1" fill="currentColor"/><circle cx="9" cy="14" r="1.4" fill="currentColor"/><circle cx="15" cy="14" r="1.4" fill="currentColor"/></svg>',
+        bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15a7 7 0 0 1 14 0z"/><path d="M3 19h18"/><path d="M12 2v3M4.5 5.5l2 2M19.5 5.5l-2 2"/></svg>',
         skip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 18 18 6"/></svg>',
         reverse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H5"/><path d="m8 21-4-4 4-4"/><path d="M4 17h15"/></svg>',
         flip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="9" height="14" rx="2"/><path d="M15 7h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3"/><path d="m14 3 2 2-2 2"/></svg>',
@@ -851,6 +1099,11 @@
         users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2A5.5 5.5 0 0 1 21.5 20"/></svg>',
         target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg>',
         swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13"/><path d="m3 13 4 4 4-4"/><path d="M17 20V7"/><path d="m21 11-4-4-4 4"/></svg>',
+        flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3.5 5 5.5 5 11a5 5 0 0 1-10 0c0-2.6 1.3-4.2 2.5-5.5.3 1.8 1 2.7 2 3.2C11 8 11.5 5 12 2z"/></svg>',
+        wheel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3v6.8M12 14.2V21M3 12h6.8M14.2 12H21"/></svg>',
+        clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg>',
+        bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+        star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>',
         power: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg>'
       };
       var R = "#e10600", Y = "#ffd200", G = "#00a651", B = "#0077c8";
@@ -893,11 +1146,90 @@
           { wild: true, t: "+4" },
           { c: R, t: "8", k: "8" }
         ],
+        quick: [
+          { c: G, t: "5", k: "5" },
+          { c: Y, ico: "clock" },
+          { c: R, t: "3", k: "3" },
+          { wild: true, t: "+4" }
+        ],
+        golf: [
+          { c: B, t: "0", k: "0" },
+          { c: Y, t: "1", k: "1" },
+          { c: G, t: "2", k: "2" },
+          { c: R, t: "9", k: "9" }
+        ],
+        blast: [
+          { c: R, ico: "flame" },
+          { c: Y, t: "7", k: "7" },
+          { wild: true, ico: "flame" },
+          { c: B, ico: "flame" }
+        ],
+        spin: [
+          { c: G, ico: "wheel" },
+          { c: R, t: "4", k: "4" },
+          { c: B, ico: "wheel" },
+          { c: Y, ico: "wheel" }
+        ],
+        faceoff: [
+          { c: R, ico: "bolt" },
+          { c: Y, t: "6", k: "6" },
+          { c: G, ico: "bolt" },
+          { wild: true, t: "+4" }
+        ],
+        triple: [
+          { c: B, t: "2", k: "2" },
+          { c: R, t: "2", k: "2" },
+          { c: G, t: "7", k: "7" },
+          { wild: true, t: "W" }
+        ],
+        dare: [
+          { c: R, ico: "star" },
+          { c: B, t: "4", k: "4" },
+          { c: Y, ico: "star" },
+          { c: G, ico: "star" }
+        ],
+        remix: [
+          { c: R, t: "?", k: "?" },
+          { c: B, ico: "skip" },
+          { c: G, t: "?", k: "?" },
+          { c: Y, t: "+3", k: "+3" }
+        ],
+        robo: [
+          { c: B, ico: "bot" },
+          { c: R, t: "5", k: "5" },
+          { c: G, ico: "bot" },
+          { wild: true, t: "+4" }
+        ],
+        light: [
+          { c: G, ico: "bulb" },
+          { c: Y, t: "3", k: "3" },
+          { c: R, ico: "bulb" },
+          { c: B, ico: "bulb" }
+        ],
+        hot: [
+          { c: R, ico: "clock" },
+          { c: Y, t: "+2", k: "+2" },
+          { c: B, t: "8", k: "8" },
+          { c: G, ico: "flame" }
+        ],
+        stars: [
+          { c: Y, ico: "star" },
+          { c: B, t: "9", k: "9" },
+          { c: R, ico: "star" },
+          { wild: true, ico: "star" }
+        ],
+        party: [
+          { c: R, t: "7", k: "7" },
+          { c: Y, t: "+2", k: "+2" },
+          { c: G, ico: "reverse" },
+          { c: B, t: "7", k: "7" },
+          { wild: true, t: "+4" }
+        ],
         flex: [
           { split: true, c: R, c2: B, t: "5", k: "5" },
           { split: true, c: Y, c2: G, ico: "power" },
           { split: true, c: G, c2: R, ico: "reverse" },
-          { back: true, t: "FLEX" }
+          { back: true, t: "POWER" }
         ]
       };
       function cardHtml(d) {
@@ -952,7 +1284,7 @@
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === "_blank") return;
           e.preventDefault();
           var href = a.getAttribute("href") || "";
-          var name =  /UnoFlex/i.test(href) ? "UNO Flex" : /unoflip/i.test(href) ? "Flip" : /UnoNoMercy/i.test(href) ? "No Mercy" : /Uno/i.test(href) ? "Uno" : "the game";
+          var name = /powerplay/i.test(href) ? "Power Play" : /flipside/i.test(href) ? "Flipside" : /ruthless/i.test(href) ? "Ruthless" : /Uno/i.test(href) ? "Uno" : "the game";
           openGame(href, name);
         });
       });

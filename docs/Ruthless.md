@@ -1,6 +1,6 @@
-# UNO No Mercy (`UnoNoMercy.html`)
+# Ruthless (`ruthless.html`)
 
-Host-authoritative PeerJS fork of classic Uno with **Show ’Em No Mercy** rules.
+Host-authoritative PeerJS fork of classic Uno with brutal draw-stacking rules (similar in spirit to UNO Show ’Em No Mercy).
 
 ## Rules implemented
 
@@ -25,7 +25,7 @@ Host-authoritative PeerJS fork of classic Uno with **Show ’Em No Mercy** rules
 
 Uses `shared/kit.js` (`init` + `bindHome`) — invite `?room=` hides Create / Solo like every other game.
 
-## No Mercy Expansion (optional, Mattel JJB29 "Show 'Em No Mercy Expansion pack")
+## Ruthless Expansion (optional, Mattel JJB29 "Show 'Em Ruthless Expansion pack")
 
 The host turns it on in setup (`state.expansion`, stored as `uno-nm-expansion`, sent in the lobby snapshot as `xe`). The deck grows from 168 to 192 cards (`buildDeck(true)`).
 
@@ -37,6 +37,6 @@ The host turns it on in setup (`state.expansion`, stored as `uno-nm-expansion`, 
 | Wild Final Attack | 2 | `finalAttack`: next player draws 1 per action/wild card in your hand and loses their turn; 7+ → 25 for them, 5 for everyone else. The hand is shown to all (`g.reveal`) |
 | Wild Sudden Death | 2 | `suddenDeath`: every player draws up to 24 |
 
-**Coins** (one per player, once per game). Each player picks Mercy or No Mercy in setup (`uno-nm-coin`; guests send it with `join` / `coin`); bots pick at random. Sides are public in the lobby and on the table.
+**Coins** (one per player, once per game). Each player picks Mercy or Ruthless in setup (`uno-nm-coin`; guests send it with `join` / `coin`); bots pick at random. Sides are public in the lobby and on the table.
 - **Mercy** (`useMercyCoin`): on your turn, your whole hand goes to the bottom of the discard pile and you draw 7. `checkMercy` uses it automatically when you would reach 25 cards.
-- **No Mercy** (`hostCoin` arms it, `g.boostId` marks the card): your next Draw card's penalty is doubled (`amountFor`), and the doubled value is the new stacking step. An armed coin also counts when checking what you may stack.
+- **Ruthless** (`hostCoin` arms it, `g.boostId` marks the card): your next Draw card's penalty is doubled (`amountFor`), and the doubled value is the new stacking step. An armed coin also counts when checking what you may stack.

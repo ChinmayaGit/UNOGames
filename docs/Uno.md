@@ -3,7 +3,7 @@
 Real-time multiplayer [Uno](https://en.wikipedia.org/wiki/Uno_(card_game)) in one HTML file (`Uno.html`).  
 **Play:** [Uno.html](../Uno.html) · PeerJS online + bots · voice · shared kit in [`shared/`](../shared/README.md)
 
-Sister game: [Uno Flip](UnoFlip.md) ([`unoflip.html`](../unoflip.html)) — same networking, double-sided deck.
+Sister game: [Flipside](Flipside.md) ([`flipside.html`](../flipside.html)) — same networking, double-sided deck.
 
 Technical notes on the **authoritative turn engine**, **draw-stack state machine**, and **WebRTC resilience**.
 
@@ -202,23 +202,82 @@ Each pack adds 16 cards (108 + 16 per pack). The host's choice travels in the lo
   - Defense: Shield ×2 per colour (cancels a same-colour penalty; played normally it sets `player.shield`, which blocks the next forced draw of any kind, via `forceDraw` and `offerStackOrForce`), Wild Block (cancels any penalty), Wild Mirror (passes the penalty on unchanged).
   - Comeback: Catch Up ×2 per colour (fewest-card players other than you draw 2), Wild Fresh Start (if you held the most cards, every card of the chosen colour goes under the discard pile; `g.freshOk`), Wild Even Out (everyone with fewer cards than you draws 1).
 
-### Game modes (setup chips; `MODES`, `MODE_INFO`, `buildModeDeck`)
+### Game modes (one library tile each; `MODES`, `MODE_INFO`, `buildModeDeck`)
 
-The host picks one mode: Classic, Liar's UNO, All Wild or Teams. The mode travels in the lobby snapshot (`md`) and is stored as `g.mode`. Add-on packs and +2/+4 stacking apply only in Classic. Every mode deck has 112 cards.
+Each mode opens from its own tile (`Uno.html?mode=…`); plain `Uno.html` is Classic. Bluff (`liar`), Wild Frenzy (`allwild`) and Partners (`teams`) keep their old internal keys so links still work. The mode travels in the lobby snapshot (`md`) and is stored as `g.mode`. Add-on packs and +2/+4 stacking apply only in Classic. Every mode deck has 112 cards.
 
-- **Liar's UNO** (Mattel JLH43):
+- **Bluff (`liar`):**
   - Cards with the speech-bubble icon (`lr`) may be played face down with a claimed colour and value. The claim must match the top card.
   - Everyone else has 7 s to challenge (`g.claim`, `CLAIM_MS`). If the claim was a lie, the player takes the card back and draws 1. If it was true, the challenger draws 1, and the claimed effect then happens.
-  - Liar's 7 swaps hands with a chosen player. Liar's 0 passes every hand one seat.
-  - Wild Liar's Challenge (`g.liarRound`): everyone puts down a card face down. The challenge is resolved like a normal claim, and a player who empties their hand this way wins.
-- **All Wild** (Mattel HHL33): every card is wild, so any card can always be played. Wild Skip, Skip Two, Reverse, Draw Two, Draw Four, Targeted Draw Two and Forced Swap.
-  - The Mattel sheet gives no card counts, so the split is our own; see `buildModeDeck`.
-- **Teams** (Mattel HXT58 / JLG93): 2 teams of 2, with partners sitting opposite each other. Empty seats are filled by bots.
+  - A Bluff 7 swaps hands with a chosen player. a Bluff 0 passes every hand one seat.
+  - Wild Bluff Challenge (`g.liarRound`): everyone puts down a card face down. The challenge is resolved like a normal claim, and a player who empties their hand this way wins.
+- **Wild Frenzy (`allwild`):** every card is wild, so any card can always be played. Wild Skip, Skip Two, Reverse, Draw Two, Draw Four, Targeted Draw Two and Forced Swap.
+- **Partners (`teams`):** teams of 2 (see Team setups below), with partners sitting opposite each other. Empty seats are filled by bots.
   - Before play starts, everyone passes 1 card to their partner. Cards with a Passing Symbol make you pass 1 more.
   - When you go out, your partner gives you half of their cards (chosen at random), and you keep playing.
   - Wild Team Play: the turn goes straight to your partner (`g.teamPlay`). If your partner can't play, you draw 2.
   - Wild Team Draw Four: the next opponent and their partner each draw 2.
   - The team wins when both partners have emptied their hands. A partner may call UNO for you.
+
+### Our own modes (original rules; same `MODES` / `MODE_INFO` system)
+
+These modes are written for this site. They are not copies of any published product. Each has its own library tile (`Uno.html?mode=…`), and stacking is off in all of them except Big Table and the four gadget modes (Robo Host, Light Box, Hot Box, All-Stars).
+
+Full how-to-play text for every game and mode lives in `rules.html?game=<key>` (keys: `uno`, `flip`, `nomercy`, `flex` and the mode keys). Each game links to it from its home screen and its in-game help, and the page names the published game each one is similar to.
+
+- **Quick Play (`quick`):**
+  - A 76-card deck: per colour one 0, two each of 1–5, and two each of Skip, Reverse and +2; plus 4 Wild and 4 Wild +4. Everyone gets 5 cards.
+  - The host runs a 10-second clock (`quickTick`, keyed by `quickKeyOf`). When time runs out, `quickTimeout` makes the move for the player: they draw 1, and any colour or player choice is picked for them.
+  - Clients get the time left in `mx.left` and animate the `#turn-clock` bar.
+- **Low Score (`golf`):**
+  - 9 rounds. When someone goes out, `finishGame` calls `golfRoundOver`, which adds `handPoints` to everyone else's total. Numbers score their face value, colour actions score 20 and wilds score 50.
+  - Each new round gets a fresh `createGame` and the first player moves one seat. After round 9 the lowest total wins. The totals are shown in `#mode-strip` and on the end screen.
+- **Blaster (`blast`):**
+  - Drawing becomes `fireBlaster`: a weighted roll of 0–6 cards (`BLAST_ODDS`, 0 about half the time). Firing ends your turn.
+  - Blast (2 per colour, replacing +2): the next player fires and loses their turn.
+  - Wild Double Blast (replacing Wild +4): the next player fires twice and loses their turn.
+- **Spinner (`spin`):**
+  - The classic deck plus 2 Spin cards per colour. `spinWheel` picks one of six outcomes:
+    - Colour Dump: discard your cards of the current colour.
+    - Everyone Draws: every other player draws 1.
+    - Hand Swap: swap hands with a player you choose (`handSwap` prompt).
+    - Free Turn: you play again.
+    - Gift Two: give 2 random cards to the next player.
+    - Hunt the Colour: the next player draws until they get the current colour (at most 8) and loses their turn.
+
+- **Face-Off (`faceoff`):**
+  - The classic deck plus 2 Face-Off cards per colour. Playing one opens a `faceTarget` prompt to pick a rival.
+  - `startDuel` sets `goAt` 1.2–3 s ahead. Clients get `duel.goIn` and turn the button green at that moment.
+  - `hostTap` decides the duel: tapping before `goAt` loses, and otherwise the first tap wins. The loser draws 3. If nobody taps within 5 s, both draw 2.
+  - Bots tap 0.3–1.2 s after the signal.
+- **Three Piles (`triple`):**
+  - The classic deck and three piles. `g.piles` holds the piles, `g.pileColors` their colours and `g.activePile` the active one.
+  - `g.discard` is always the active pile's array (`selectPile`), so the rest of the engine works unchanged. `pilesFor` lists the piles a card fits.
+  - A play can name a pile. If a card fits more than one pile, the client asks the player to tap one (`state.pilePick`).
+  - `ensureDeck` reshuffles every pile except its top card. Turns have a 10 s clock.
+- **Dare (`dare`):**
+  - The classic deck plus 2 Dare cards per colour. The next player gets a `dare` prompt with a random line from `DARES`.
+  - Refusing means drawing 4. "I did it" starts `g.dare`, a 10 s vote by everyone else (`hostVote`; not voting counts as Yes). More No than Yes votes means drawing 4.
+  - The dared player's turn ends either way.
+- **House Rules (`remix`):**
+  - The classic deck plus 2 blank House Rule cards per colour. The first play opens a `houseRule` prompt, and the chosen effect is stored on the card itself (`card.hr`, sent as the 5th packed field).
+  - Later plays of that card apply the effect straight away (`applyHouseRule`). The effects are: skip two, everyone else draws 1, next player draws 3, swap hands, play again, everyone passes their hand.
+- **Gadget modes (`GADGET_MODES`: `robo`, `light`, `hot`, `stars`):**
+  - All four use the classic deck with the stacking house rule. `createGame` wraps `createGameBase` with `initGadgets`, which sets up each mode's state.
+  - A host-only `gadgetTick` (every 250 ms) drives the robot, the light and the fuse. `gadgetSettled` is true when nothing is waiting on anyone (no colour pick, prompt, stack, drawn card, vote or duel), which is when a fresh turn is in front of the current player.
+  - Orders that a player must obey are one shape, `g.demand {src, pid, color, until, seq}`. `demandAfterPlay` (in `hostPlay`) and the start of `hostDraw` apply the 2-card penalty (`DEMAND_DRAW`). Only the Light Box sets `until`; the tick enforces that timeout.
+  - Clients get each gadget's state in `mx` and draw it in `#gadget` (`renderGadget`, CSS-only art). `gOnce` makes sure an event animates once, not again on the first view after a reconnect.
+- **Robo Host (`robo`):** `g.robo {meter, need, seen, seq, said}`. Each new `playSeq` fills the meter; at `need` (3–5) `roboOrder` picks one of `ROBO_ORDERS`: a colour demand, everybody draws 1, swap the biggest and smallest hands, skip the current player, take a random card from them (to the bottom of the deck), or reverse.
+- **Light Box (`light`):** when a settled turn starts (`lightKey` = turn, playSeq, deck size), `LIGHT_CHANCE` (30%) lights the dome for that player with a 5 s demand (`LIGHT_MS`). While it's lit, `canPlayCard` lets that player's cards of the lit colour go on anything.
+- **Hot Box (`hot`):** `g.hot {start, until, heat, seq, boom}`, a hidden 20–45 s fuse that freezes while the game is paused. When it pops, `quickDecider(g)` (the player who has to act) draws `HOT_DRAW` (4). Clients only see `heat` 0–3, which sets how hard the box shakes.
+- **All-Stars (`stars`):** `initGadgets` deals each player a different hero from `HEROES` (Wall, Sprinter, Courier, Captain, Wizard, Rewind). A `power` message goes to `hostPower`, which checks `heroUsable` (your turn, unused, the hero's own condition). Wizard reuses the colour picker with `continueTurn = "hero"`, so the turn stays with the player. Bots use `botHero`.
+- **Blaster launcher:** `fireBlaster` records `g.blastFx {seq, pid, n}`. The client shakes the launcher box and sprays `n` cards out of it (a puff of smoke for 0). Tapping the box fires, like the deck.
+- **Big Table (`party`):**
+  - 2–16 players (`maxPlayersFor`), two classic decks (216 cards, renumbered ids), the classic stacking house rule and a 15 s clock.
+  - With more than 6 players, opponents shrink to name-and-count chips (`body.big-table`). Solo games can have up to 15 bots.
+- **Team setups (Teams mode):**
+  - 2 vs 2, three teams of 2 or four teams of 2 (`state.teamSetup`, chips on the setup screen).
+  - `team = seat % teamCount` and `partnerOf` = the seat `teamCount` places ahead, so partners always sit across. Empty seats get bots.
 
 ## Summary
 

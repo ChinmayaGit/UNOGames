@@ -1,18 +1,25 @@
 # Pretty / case-insensitive aliases. Exact files still win.
 # Do not add /* /index.html — that would break the games.
 
-/uno       /Uno.html     200
-/uno.html  /Uno.html     200
-/nomercy   /UnoNoMercy.html 200
-/unonomercy /UnoNoMercy.html 200
-/unoflip   /unoflip.html 200
-/UnoFlip.html /unoflip.html 200
-/flip      /unoflip.html 200
-/flex      /UnoFlex.html 200
-/unoflex   /UnoFlex.html 200
-/unoflex.html /UnoFlex.html 200
-# Old name (Switchback): keep old links working
-/Switchback.html /UnoFlex.html 301
-/switchback /UnoFlex.html 301
-/switchback.html /UnoFlex.html 301
-/docs      /docs/README.md 200
+/uno        /Uno.html        200
+/uno.html   /Uno.html        200
+/rules      /rules.html      200
+/flipside   /flipside.html   200
+/ruthless   /ruthless.html   200
+/powerplay  /powerplay.html  200
+# Old names: keep old links and bookmarks working
+/unoflip.html    /flipside.html   301
+/UnoFlip.html    /flipside.html   301
+/unoflip         /flipside.html   301
+/flip            /flipside.html   301
+/UnoNoMercy.html /ruthless.html   301
+/nomercy         /ruthless.html   301
+/unonomercy      /ruthless.html   301
+/UnoFlex.html    /powerplay.html  301
+/unoflex.html    /powerplay.html  301
+/unoflex         /powerplay.html  301
+/flex            /powerplay.html  301
+/Switchback.html /powerplay.html  301
+/switchback      /powerplay.html  301
+/switchback.html /powerplay.html  301
+/docs       /docs/README.md  200

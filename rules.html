@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rules · How to play</title>
+  <meta name="theme-color" content="#141018" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23141018'/><rect x='12' y='12' width='34' height='34' rx='8' fill='%23ffcc33'/><rect x='54' y='12' width='34' height='34' rx='8' fill='%23c41e3a'/><rect x='12' y='54' width='34' height='34' rx='8' fill='%232e8b3a'/><rect x='54' y='54' width='34' height='34' rx='8' fill='%231b5eaa'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #141018; --card: #1f1a22; --ink: #f4efe6; --muted: #b9b0a4; --yellow: #ffcc33; --line: rgba(255,255,255,.1); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Fredoka", system-ui, sans-serif; }
+    a { color: var(--yellow); }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 18px 18px 60px; }
+    .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .back { text-decoration: none; font-weight: 600; padding: 8px 0; }
+    .similar { margin-left: auto; text-align: right; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; max-width: 320px; }
+    .similar b { display: block; color: var(--yellow); font-size: 15px; }
+    .similar small { color: var(--muted); font-size: 12px; line-height: 1.35; display: block; }
+    h1 { font-size: clamp(30px, 7vw, 44px); line-height: 1.1; margin: 18px 0 6px; }
+    .lead { color: var(--muted); margin: 0 0 16px; font-size: 17px; }
+    .play { display: inline-block; background: var(--yellow); color: #1d1f2b; font-weight: 700; text-decoration: none; padding: 10px 20px; border-radius: 12px; box-shadow: 0 4px 0 rgba(0,0,0,.35); }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; margin-top: 16px; }
+    section h2 { margin: 0 0 8px; font-size: 20px; }
+    section ul { margin: 0; padding-left: 1.2em; }
+    section li { margin: 5px 0; }
+    .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .crd { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+    .crd.txt { border-left: 4px solid var(--yellow); }
+    .crd b { font-size: 16px; }
+    .crd i { color: var(--muted); font-style: normal; font-size: 13px; margin-left: 6px; }
+    .crd p { margin: 2px 0 0; font-size: 15px; }
+    .faces { display: flex; flex-shrink: 0; }
+    .faces .mc + .mc { margin-left: -14px; }
+    .mc { --c: #888; position: relative; width: 46px; height: 68px; border-radius: 8px; background: var(--c); border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.45); overflow: hidden; display: grid; place-items: center; }
+    .mc::before { content: ""; position: absolute; width: 84%; height: 60%; border-radius: 50%; background: #fff; transform: rotate(-30deg); }
+    .mc.w::before { background: conic-gradient(#d72631 0 25%, #1b5eaa 0 50%, #2e9a49 0 75%, #f2c418 0); }
+    .mc.wd::before { background: conic-gradient(#e2368e 0 25%, #12a39a 0 50%, #f07b1d 0 75%, #6a3aa8 0); }
+    .mc span { position: relative; display: flex; align-items: center; gap: 1px; color: var(--c); font: 700 20px/1 "Fredoka", system-ui, sans-serif; letter-spacing: -.5px; }
+    .mc span.m { font-size: 15px; }
+    .mc span.s { font-size: 11px; }
+    .mc span svg { width: 22px; height: 22px; }
+    .mc span.m svg { width: 17px; height: 17px; }
+    .mc.w span, .mc.wd span { color: #fff; filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 1px #000); }
+    .mc.r { --c: #d72631; } .mc.y { --c: #e8b400; } .mc.g { --c: #2e9a49; } .mc.b { --c: #1b5eaa; }
+    .mc.w { --c: #16141a; } .mc.wd { --c: #241634; }
+    .mc.pk { --c: #e2368e; } .mc.te { --c: #12a39a; } .mc.or { --c: #f07b1d; } .mc.pu { --c: #6a3aa8; }
+    .pick { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pick a { text-decoration: none; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; color: var(--ink); }
+    .pick a.on { background: var(--yellow); color: #1d1f2b; border-color: var(--yellow); }
+    .pick h3 { width: 100%; margin: 6px 0 0; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="index.html">← All games</a>
+      <div class="similar" id="similar" hidden></div>
+    </div>
+    <h1 id="title">Rules</h1>
+    <p class="lead" id="lead"></p>
+    <a class="play" id="play" href="index.html">Play</a>
+    <div id="body"></div>
+    <section>
+      <h2>Rules for other games</h2>
+      <div class="pick" id="pick"></div>
+    </section>
+    <p class="note">These are fan-made card games with our own rules, code and artwork. "Similar to" names a published game with a related idea, for reference only. Not affiliated with or endorsed by Mattel.</p>
+  </div>
+  <script>
+    (function () {
+      // Shared basics for every game built on the classic table (Uno.html modes)
+      var BASICS = [
+        "Goal: be the first to get rid of every card in your hand.",
+        "Everyone starts with 7 cards. One card is turned over to start the discard pile.",
+        "On your turn, play one card that matches the top card's colour, or its number or symbol. Wild cards can go on anything; you then pick the colour.",
+        "Can't play, or don't want to? Tap the draw pile and take 1 card. If it fits you may play it straight away, or keep it and end your turn.",
+        "Skip: the next player misses a turn. Reverse: play changes direction (with 2 players it works like Skip). +2: the next player draws 2 and misses a turn. Wild +4: pick a colour; the next player draws 4 and misses a turn.",
+        "Down to 2 cards? Tap UNO! before you play your second-to-last card. If you forget and someone taps Caught! before the next player starts their turn, you draw 2.",
+      ];
+      var CLASSIC_EXTRA = [
+        "Stacking (house rule): instead of drawing, you may answer a +2 with another +2, or a +2 or +4 with a +4. The next player then faces the total. You can't put a +2 on a +4.",
+        "Wild +4 may only be played when you hold no card of the current colour.",
+      ];
+
+      var G = {
+        uno: {
+          title: "Uno",
+          similar: "UNO (Mattel)",
+          play: "Uno.html",
+          lead: "The classic shedding game: match colours and numbers, use action cards, and empty your hand first.",
+          sections: [["How to play", BASICS], ["Extra rules", CLASSIC_EXTRA], ["Add-on packs (optional)", [
+            "Before the game the host can switch on add-on packs: Reverse, Stack, Swap and Speed, plus our own house-rule packs Frenemies, Defense and Comeback.",
+            "Each pack adds 16 cards. Tap the i next to a pack on the setup screen for its cards.",
+          ]]],
+        },
+        flip: {
+          title: "Flipside",
+          similar: "UNO Flip! (Mattel)",
+          play: "flipside.html",
+          lead: "Every card has a Light side and a Dark side. A Flip card turns the whole game over.",
+          sections: [["How to play", [
+            "Goal: be the first to empty your hand.",
+            "Play matches the current side: match the top card's colour, or its number or symbol, or play a Wild.",
+            "Flip card: every hand, the draw pile and the discard pile turn over to the other side. The Dark side has harsher cards.",
+            "No play? Draw 1. If it fits you may play it or keep it.",
+            "Down to 2 cards? Tap UNO! before you play, or risk being caught and drawing 2.",
+          ]]],
+          cards: [
+            ["+1", "Light side", "The next player draws 1 and misses a turn."],
+            ["Wild +2", "Light side", "Pick a colour. The next player draws 2 and misses a turn."],
+            ["+5", "Dark side", "The next player draws 5 and misses a turn."],
+            ["Skip Everyone", "Dark side", "Everyone else is skipped, so you go again."],
+            ["Wild Draw Colour", "Dark side", "Pick a colour. The next player draws until they get that colour."],
+            ["Stacking (house rule)", "", "+1 and Wild +2 stack on each other; +5 and Wild Draw Colour stack on each other."],
+          ],
+        },
+        nomercy: {
+          title: "Ruthless",
+          similar: "UNO Show 'Em No Mercy (Mattel)",
+          play: "ruthless.html",
+          lead: "The brutal one: bigger draw cards, stacking, hand swaps, and 25 cards knocks you out.",
+          sections: [["How to play", [
+            "Goal: empty your hand first, or be the last player standing.",
+            "Match colour, number or symbol. Wilds always play.",
+            "No play? Keep drawing until you get a card you can play, then play it or keep it.",
+            "Stacking: answer a draw card with one of equal or higher value (+2, +4, +6, +10). The total keeps growing until someone can't stack and draws it all.",
+            "Mercy rule: hold 25 cards or more and you are out of the game.",
+            "Down to 2 cards? Tap UNO! before you play.",
+          ]], ["Optional expansion", [
+            "The host can add the Ruthless Expansion: 10s (play again), Wild Discard All, Wild Reverse +8, Wild Final Attack, Wild Sudden Death, and one Mercy or Ruthless coin per player.",
+          ]]],
+          cards: [
+            ["7", "", "Swap hands with a player you choose."],
+            ["0", "", "Everyone passes their hand to the next player."],
+            ["Skip Everyone", "", "Everyone else misses a turn; you go again."],
+            ["Discard All", "", "Discard every card of that colour from your hand."],
+            ["Wild Reverse +4", "", "Reverse play; the next player draws 4."],
+            ["Wild +6 / Wild +10", "", "The next player draws 6 or 10, unless they stack."],
+            ["Wild Colour Roulette", "", "The next player picks a colour and flips cards until they hit it, keeping them all."],
+          ],
+        },
+        flex: {
+          title: "Power Play",
+          similar: "UNO Flex (Mattel)",
+          play: "powerplay.html",
+          lead: "Two-sided cards and a Power switch: while your power is on, you can play a card's stronger corner side.",
+          sections: [["How to play", [
+            "Goal: empty your hand first. Round winners score the cards left in other hands; first to 500 wins the match.",
+            "Match the top card's colour, number or symbol, or play a Wild. Numbers run 1 to 8.",
+            "No match? Tap the draw pile. If the drawn card fits you may play it or keep it.",
+            "Switch cards have a corner tab with a second colour or a stronger action. You can play the tab only while your Power is ON, and doing so turns it OFF.",
+            "Power comes back ON when you play a number with the flip icon, when someone plays Wild All Flip, or when every player is OFF at once.",
+            "Down to 2 cards? Tap Last card! before you play, or someone can catch you and you draw 2.",
+          ]]],
+          cards: [
+            ["Switch Skip", "tab", "Skip everyone: you go again."],
+            ["Switch Reverse", "tab", "Reverse, then skip the next player."],
+            ["Switch Draw 2", "tab", "Everyone else draws 1."],
+            ["Target Wild", "tab +2", "You pick who draws 2."],
+            ["Crowd Wild", "tab", "Everyone else draws 2."],
+            ["Wild +4", "tab: targeted +4", "Only honest if you hold none of the current colour and no other wild. The victim may challenge: a bluffer draws 4, otherwise the challenger draws 6."],
+          ],
+        },
+      };
+
+      // Uno.html modes: basics plus what changes
+      var MODES = {
+        liar: { title: "Bluff", similar: "Liar's UNO (Mattel)", lead: "Play cards face down and say what they are. Call out a bluff, but a wrong call costs you.", base: true,
+          sections: [["What's different", [
+            "112 cards: every number appears twice per colour, once as a normal card and once as a Bluff card (speech-bubble badge). Skip, Reverse, +2 and Wild Draw 4 are all Bluff cards.",
+            "Bluff cards always go down face down. If yours matches, say what it really is. If it doesn't, bluff: name any card that would match.",
+            "Anyone can tap Challenge before the next turn. Truth: the challenger draws 1. Bluff: the bluffer takes the card back, draws 1 and their turn ends.",
+            "No stacking.",
+          ]]],
+          cards: [
+            ["7", "", "Swap hands with a player you choose."],
+            ["0", "", "Everyone passes their hand to the next player."],
+            ["Wild Bluff Challenge", "4 cards", "Pick a colour. Everyone else puts a card down face down and says it's that colour. Challenge them one by one; bluffers take the card back and draw 1."],
+          ] },
+        allwild: { title: "Wild Frenzy", similar: "UNO All Wild! (Mattel)", lead: "Every card is wild, so you can always play.", base: true,
+          sections: [["What's different", [
+            "All 112 cards are wild: any card goes on any card and there are no colours to match.",
+            "You may still draw instead of playing. No stacking.",
+          ]]],
+          cards: [
+            ["Wild", "28", "No action."],
+            ["Wild Reverse", "12", "Reverse direction."],
+            ["Wild Skip / Skip Two", "12 each", "The next one or two players miss a turn."],
+            ["Wild Draw Two", "16", "The next player draws 2 and misses a turn."],
+            ["Wild Draw Four", "8", "The next player draws 4 and misses a turn."],
+            ["Wild Targeted Draw Two", "12", "A player you choose draws 2."],
+            ["Wild Forced Swap", "12", "Swap hands with a player you choose."],
+          ] },
+        teams: { title: "Partners", similar: "UNO Teams (Mattel)", lead: "Play in teams of two. Your team wins when both of you are out of cards.", base: true,
+          sections: [["What's different", [
+            "Setups: 2 vs 2, three teams of 2, or four teams of 2. Partners sit across from each other; empty seats get bots.",
+            "At the start everyone passes one card to their partner.",
+            "Go out and your partner passes you half their cards, so you keep playing until you both finish.",
+            "Your partner may call UNO for you. No stacking.",
+          ]]],
+          cards: [
+            ["Passing Symbol", "on some 2s, 5s, 8s", "You and your partner each pass the other 1 card."],
+            ["Wild Team Play", "4", "Play jumps straight to your partner. If they can't play, you draw 2."],
+            ["Wild Team Draw Four", "4", "The next player and their partner each draw 2."],
+          ] },
+        quick: { title: "Quick Play", similar: "UNO Express (Mattel)", lead: "Small deck, 5 cards each and a 10-second clock: a whole game in a few minutes.", base: true,
+          sections: [["What's different", [
+            "Everyone starts with 5 cards. The deck has 76 cards: numbers 0 to 5, Skip, Reverse, +2, Wild and Wild +4.",
+            "Every turn and every choice has a 10-second clock. Run out of time and you draw 1 and your turn ends.",
+            "No stacking.",
+          ]]] },
+        golf: { title: "Low Score", similar: "UNO Golf (Mattel)", lead: "Nine rounds. Keep your score low.", base: true,
+          sections: [["What's different", [
+            "Play 9 rounds. When someone goes out, everyone else scores the cards left in their hand.",
+            "Numbers score their face value, Skip / Reverse / +2 score 20, Wilds score 50. Going out scores 0.",
+            "After round 9 the lowest total wins. No stacking.",
+          ]]] },
+        blast: { title: "Blaster", similar: "UNO Attack! / UNO Blast (Mattel)", lead: "No drawing: fire the launcher box instead and hope nothing comes out.", base: true,
+          sections: [["What's different", [
+            "Instead of drawing 1, tap the launcher box or the deck (it says FIRE). About half the time you get nothing; otherwise 1 to 6 cards, bigger bursts rarer. Firing ends your turn.",
+            "No stacking.",
+          ]]],
+          cards: [
+            ["Blast", "2 per colour (replaces +2)", "The next player fires the blaster and misses a turn."],
+            ["Wild Double Blast", "4 (replaces Wild +4)", "Pick a colour. The next player fires twice and misses a turn."],
+          ] },
+        spin: { title: "Spinner", similar: "UNO Spin (Mattel)", lead: "Spin cards turn a wheel with six possible outcomes.", base: true,
+          sections: [["What's different", ["The classic deck plus 8 Spin cards (2 per colour). Play one and the wheel picks an outcome. No stacking."]]],
+          cards: [
+            ["Colour Dump", "", "You discard every card you hold of the current colour."],
+            ["Everyone Draws", "", "Every other player draws 1."],
+            ["Hand Swap", "", "Swap hands with a player you choose."],
+            ["Free Turn", "", "You play again."],
+            ["Gift Two", "", "Give 2 random cards to the next player."],
+            ["Hunt the Colour", "", "The next player draws until they get the current colour (at most 8) and misses a turn."],
+          ] },
+        faceoff: { title: "Face-Off", similar: "UNO Showdown (Mattel)", lead: "Face-Off cards start a duel: tap faster than your rival.", base: true,
+          sections: [["What's different", [
+            "The classic deck plus 8 Face-Off cards (2 per colour). Play one and pick a rival.",
+            "You both see Wait for it… then TAP! First to tap after the signal wins; tap too early and you lose. The loser draws 3.",
+            "If neither of you taps within 5 seconds, you both draw 2. No stacking.",
+          ]]] },
+        triple: { title: "Three Piles", similar: "UNO Triple Play (Mattel)", lead: "Three discard piles, each with its own colour, and a 10-second clock.", base: true,
+          sections: [["What's different", [
+            "There are three discard piles. Play on any pile your card matches. If it fits more than one, tap the pile you want.",
+            "A Wild or Wild +4 can go on any pile and changes only that pile's colour. Wild +4 is always allowed here.",
+            "Each turn has a 10-second clock. Run out of time and you draw 1. No stacking.",
+          ]]] },
+        dare: { title: "Dare", similar: "UNO Dare! (Mattel)", lead: "Dare cards hand the next player a dare.", base: true,
+          sections: [["What's different", [
+            "The classic deck plus 8 Dare cards (2 per colour). Play one and the next player gets a random dare.",
+            "They tap I did it, and everyone else has 10 seconds to vote. More No than Yes votes means they draw 4. Not voting counts as Yes.",
+            "Or they refuse and draw 4. Either way their turn ends. No stacking.",
+          ]]] },
+        remix: { title: "House Rules", similar: "UNO Remix (Mattel)", lead: "Blank cards you write the rules for.", base: true,
+          sections: [["What's different", [
+            "The classic deck plus 8 blank House Rule cards (2 per colour), showing ?.",
+            "The first time one is played, that player picks its effect. The card keeps that effect for the rest of the game, and its icon shows it.",
+            "No stacking.",
+          ]]],
+          cards: [
+            ["Skip two", "", "The next two players miss a turn."],
+            ["Everyone draws", "", "Everyone else draws 1."],
+            ["Next draws 3", "", "The next player draws 3 and misses a turn."],
+            ["Swap hands", "", "Swap hands with a player you choose."],
+            ["Play again", "", "Take another turn."],
+            ["Pass hands", "", "Everyone passes their hand along."],
+          ] },
+        robo: { title: "Robo Host", similar: "UNO Roboto (Mattel)", lead: "A robot host sits by the discard pile and gives orders between turns.", base: true,
+          sections: [["What's different", [
+            "Classic deck and the stacking house rule.",
+            "The robot's meter fills by one with every play. When it is full (every 3 to 5 plays) the robot wakes up and gives an order, usually to the player whose turn it is.",
+            "A colour order lasts for that player's turn: play a card of that colour, or draw 2 (after your play, or instead of drawing).",
+          ]]],
+          cards: [
+            ["Play a colour", "order", "Play the named colour this turn or draw 2."],
+            ["Everybody draws", "order", "Every player draws 1."],
+            ["Swap", "order", "The biggest and the smallest hands swap."],
+            ["Sit out", "order", "The player whose turn it is misses it."],
+            ["Take", "order", "The robot takes one random card from that player and puts it under the deck."],
+            ["Switch", "order", "Play changes direction."],
+          ] },
+        light: { title: "Light Box", similar: "UNO Flash (Mattel)", lead: "A light box on the table flashes a colour. Be quick.", base: true,
+          sections: [["What's different", [
+            "Classic deck and the stacking house rule.",
+            "At the start of about one turn in three, the dome lights up in a colour for the player whose turn it is.",
+            "While it's lit you have 5 seconds. A card of the light's colour fits on anything this turn.",
+            "Play another card, draw, or run out of time and you draw 2.",
+          ]]] },
+        hot: { title: "Hot Box", similar: "UNO Blitzo (Mattel)", lead: "A ticking box with a hidden fuse. Don't be holding it when it pops.", base: true,
+          sections: [["What's different", [
+            "Classic deck and the stacking house rule.",
+            "The box has a hidden fuse of 20 to 45 seconds and shakes harder as it burns down.",
+            "When it pops, whoever is taking their turn (or making a choice) draws 4. Then a new fuse starts.",
+          ]]] },
+        stars: { title: "All-Stars", similar: "UNO Elite (Mattel)", lead: "Everyone gets a hero card with a power you can use once per game.", base: true,
+          sections: [["What's different", [
+            "Classic deck and the stacking house rule.",
+            "At the start each player gets one hero. Tap Use power on your turn to use it; it works once per game.",
+            "Everyone can see which hero each player has, and whether it has been used.",
+          ]]],
+          cards: [
+            ["The Wall", "hero", "When you face a +2 or +4, block it: you draw nothing and your turn ends."],
+            ["Sprinter", "hero", "Drop one random card from your hand into the deck, then play on."],
+            ["Courier", "hero", "Hand 2 random cards to the next player, then play on."],
+            ["Captain", "hero", "Everyone else draws 1, then play on."],
+            ["Wizard", "hero", "Pick the colour, then take your turn."],
+            ["Rewind", "hero", "Reverse the direction, then take your turn."],
+          ] },
+        party: { title: "Big Table", similar: "UNO Party! (Mattel)", lead: "For big groups: up to 16 players.", base: true,
+          sections: [["What's different", [
+            "2 to 16 players, two full decks shuffled together (216 cards).",
+            "Each turn has a 15-second clock. Run out of time and you draw 1.",
+            "Stacking (house rule) is on, like classic: +2 on +2, +4 on +2 or +4.",
+          ]]] },
+      };
+
+      // ---- card pictures ----
+      // face = "colour:text" or "colour:i:icon[:extra]"; colours r y g b w (wild) pk te or pu wd (dark wild)
+      var ICONS = {
+        skip: '<circle cx="12" cy="12" r="9"/><path d="M5.6 18.4 18.4 5.6"/>',
+        reverse: '<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>',
+        skipAll: '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>',
+        discardAll: '<rect x="4" y="6" width="9" height="13" rx="1.6" transform="rotate(-14 8.5 12.5)"/><rect x="11" y="6" width="9" height="13" rx="1.6" transform="rotate(14 15.5 12.5)"/><path d="M12 2v6"/><path d="m9.5 5.5 2.5 2.5 2.5-2.5"/>',
+        roulette: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v6.6M12 14.4V21M3 12h6.6M14.4 12H21"/>',
+        palette: '<path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7h2A4.6 4.6 0 0 0 21 10.6C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7.2" r="1.3" fill="currentColor"/>',
+        refresh: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>',
+        trade: '<rect x="2.5" y="6" width="8" height="12" rx="1.6"/><rect x="13.5" y="6" width="8" height="12" rx="1.6"/><path d="M8 3h8l-2-2M16 21H8l2 2"/>',
+        swap: '<rect x="7" y="4" width="10" height="16" rx="2"/><path d="m3 9 3-3 3 3"/><path d="M6 6v8"/><path d="m21 15-3 3-3-3"/><path d="M18 18v-8"/>',
+        target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+        users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/>',
+        flame: '<path d="M12 2c1 3.5 5 5.5 5 11a5 5 0 0 1-10 0c0-2.6 1.3-4.2 2.5-5.5.3 1.8 1 2.8 2 3.3C11 8.6 11 5 12 2z"/>',
+        chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01" stroke-width="3"/>',
+        bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/>',
+        shield: '<path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+        speed: '<path d="M3 5v14l8-7z" fill="currentColor"/><path d="M12 5v14l8-7z" fill="currentColor"/>',
+        gift: '<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8"/><path d="M12 8v13"/><path d="M12 8C10 4 6 4 7 7c.5 1.2 5 1 5 1s4.5.2 5-1c1-3-3-3-5 1"/>',
+        ccw: '<path d="M3 12a9 9 0 1 0 2.64-6.36"/><path d="M3 3v6h6"/>',
+        cw: '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
+        hourglass: '<path d="M6 2h12M6 22h12"/><path d="M7 2c0 5 5 6.5 5 10S7 17 7 22"/><path d="M17 2c0 5-5 6.5-5 10s5 5 5 10"/>',
+      };
+      function svg(name) {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
+      }
+      function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+      function face(spec) {
+        var p = spec.split(":"), col = p[0], inner, size = "";
+        if (p[1] === "i") {
+          inner = svg(p[2]) + (p[3] ? esc(p[3]) : "");
+          if (p[3]) size = "m";
+        } else {
+          inner = esc(p[1] || "");
+          size = inner.length >= 4 ? "s" : inner.length === 3 ? "m" : "";
+        }
+        return '<div class="mc ' + col + '"><span class="' + size + '">' + inner + "</span></div>";
+      }
+
+      // The regular deck for games on the classic table
+      function baseDeck(o) {
+        o = o || {};
+        var x = o.x || 1, pts = o.points;
+        var d = [
+          { f: ["r:7", "y:3", "g:0", "b:9"], n: "Number cards", c: o.nums ? o.nums[1] * x : 76 * x,
+            d: (o.nums ? o.nums[0] : "0 to 9") + " in red, yellow, green and blue. Match the colour or the number." + (pts ? " Score: face value." : "") },
+          { f: ["g:i:skip"], n: "Skip", c: 8 * x, d: "The next player misses a turn." + (pts ? " Score: 20." : "") },
+          { f: ["b:i:reverse"], n: "Reverse", c: 8 * x, d: "Play changes direction. With 2 players it works like Skip." + (pts ? " Score: 20." : "") },
+        ];
+        if (!o.noDraw) d.push({ f: ["r:+2"], n: "+2", c: 8 * x, d: "The next player draws 2 and misses a turn." + (pts ? " Score: 20." : "") });
+        d.push({ f: ["w:"], n: "Wild", c: 4 * x, d: "Play it on anything, then pick the colour." + (pts ? " Score: 50." : "") });
+        if (!o.noDraw) d.push({ f: ["w:+4"], n: "Wild +4", c: 4 * x, d: "Pick a colour. The next player draws 4 and misses a turn." + (pts ? " Score: 50." : "") });
+        if (o.counts === false) d.forEach(function (e) { e.c = ""; });
+        return d.concat(o.extra || []);
+      }
+      var DECKS = {
+        uno: baseDeck(),
+        flip: [
+          { f: ["r:1", "y:5", "g:9", "b:3"], n: "Numbers, Light side", c: "", d: "1 to 9 in red, yellow, green and blue." },
+          { f: ["pk:2", "te:6", "or:8", "pu:4"], n: "Numbers, Dark side", c: "", d: "1 to 9 in pink, teal, orange and purple. The other face of every card." },
+          { f: ["y:i:skip"], n: "Skip", c: "Light side", d: "The next player misses a turn." },
+          { f: ["g:i:reverse", "or:i:reverse"], n: "Reverse", c: "both sides", d: "Play changes direction." },
+          { f: ["b:i:refresh", "pu:i:refresh"], n: "Flip", c: "both sides", d: "Turn every hand, the draw pile and the discard pile over to the other side." },
+          { f: ["w:", "wd:"], n: "Wild", c: "both sides", d: "Play it on anything, then pick the colour." },
+        ],
+        nomercy: [
+          { f: ["r:3", "y:5", "g:8", "b:9"], n: "Number cards", c: 80, d: "0 to 9, twice per colour. 7s and 0s do more (see below)." },
+          { f: ["y:i:skip"], n: "Skip", c: 12, d: "The next player misses a turn." },
+          { f: ["g:i:reverse"], n: "Reverse", c: 12, d: "Play changes direction." },
+          { f: ["r:+2"], n: "+2", c: 12, d: "The next player draws 2, unless they stack a draw card of equal or higher value." },
+          { f: ["b:+4"], n: "+4 (coloured)", c: 8, d: "The next player draws 4, unless they stack." },
+          { f: ["r:10"], n: "10: Play Again", c: "8, expansion", d: "Play another card straight away." },
+        ],
+        flex: [
+          { f: ["r:2", "y:5", "g:7", "b:4"], n: "Number cards", c: 64, d: "1 to 8 in four colours. Half have a corner tab in a second colour. Numbers with the flip mark turn your Power back ON." },
+          { f: ["y:i:skip"], n: "Skip", c: 8, d: "The next player misses a turn." },
+          { f: ["g:i:reverse"], n: "Reverse", c: 8, d: "Play changes direction." },
+          { f: ["b:+2"], n: "Draw 2", c: 8, d: "The next player draws 2 and misses a turn." },
+          { f: ["w:i:refresh"], n: "Wild All Flip", c: 4, d: "Pick a colour. Everyone's Power turns back ON." },
+        ],
+        liar: baseDeck({ counts: false }),
+        teams: baseDeck(),
+        quick: baseDeck({ nums: ["0 to 5", 44], extra: [] }).map(function (e) { if (e.n === "Skip" || e.n === "Reverse" || e.n === "+2") e.c = 8; return e; }),
+        golf: baseDeck({ points: true }),
+        blast: baseDeck({ noDraw: true }),
+        spin: baseDeck({ extra: [{ f: ["y:i:roulette"], n: "Spin", c: 8, d: "Spin the wheel. The six outcomes are below." }] }),
+        faceoff: baseDeck({ extra: [{ f: ["r:i:bolt"], n: "Face-Off", c: 8, d: "Pick a rival and duel: first to tap after the signal wins, the loser draws 3." }] }),
+        triple: baseDeck(),
+        dare: baseDeck({ extra: [{ f: ["b:i:chat"], n: "Dare", c: 8, d: "The next player gets a dare. Do it (and survive the vote) or draw 4." }] }),
+        remix: baseDeck({ extra: [{ f: ["g:?"], n: "House Rule", c: 8, d: "Blank until first played: that player picks its effect (options below), and it keeps it all game." }] }),
+        party: baseDeck({ x: 2 }),
+        robo: baseDeck(),
+        light: baseDeck(),
+        hot: baseDeck(),
+        stars: baseDeck(),
+      };
+      // pictures for the special cards (by game and card name)
+      var FACES = {
+        "flip|+1": ["b:+1"], "flip|Wild +2": ["w:+2"], "flip|+5": ["pk:+5"], "flip|Skip Everyone": ["te:i:skipAll"],
+        "flip|Wild Draw Colour": ["wd:i:palette"], "flip|Stacking (house rule)": ["b:+1", "w:+2", "pk:+5"],
+        "nomercy|7": ["r:7"], "nomercy|0": ["y:0"], "nomercy|Skip Everyone": ["g:i:skipAll"], "nomercy|Discard All": ["b:i:discardAll"],
+        "nomercy|Wild Reverse +4": ["w:i:reverse:+4"], "nomercy|Wild +6 / Wild +10": ["w:+6", "w:+10"], "nomercy|Wild Colour Roulette": ["w:i:roulette"],
+        "flex|Switch Skip": ["r:i:skipAll"], "flex|Switch Reverse": ["g:i:reverse:⊘"], "flex|Switch Draw 2": ["b:i:users:+1"],
+        "flex|Target Wild": ["w:i:target:+2"], "flex|Crowd Wild": ["w:i:users:+2"], "flex|Wild +4": ["w:+4", "w:i:target:+4"],
+        "liar|7": ["r:7"], "liar|0": ["y:0"], "liar|Wild Bluff Challenge": ["w:i:chat"],
+        "allwild|Wild": ["w:"], "allwild|Wild Reverse": ["w:i:reverse"], "allwild|Wild Skip / Skip Two": ["w:i:skip", "w:i:skipAll"],
+        "allwild|Wild Draw Two": ["w:+2"], "allwild|Wild Draw Four": ["w:+4"], "allwild|Wild Targeted Draw Two": ["w:i:target:+2"], "allwild|Wild Forced Swap": ["w:i:trade"],
+        "teams|Passing Symbol": ["g:i:swap"], "teams|Wild Team Play": ["w:i:users"], "teams|Wild Team Draw Four": ["w:i:users:+4"],
+        "blast|Blast": ["r:i:flame"], "blast|Wild Double Blast": ["w:i:flame:×2"],
+        "spin|Colour Dump": ["y:i:discardAll"], "spin|Everyone Draws": ["y:i:users:+1"], "spin|Hand Swap": ["y:i:trade"],
+        "spin|Free Turn": ["y:i:refresh"], "spin|Gift Two": ["y:+2"], "spin|Hunt the Colour": ["y:i:palette"],
+        "remix|Skip two": ["g:i:skip:×2"], "remix|Everyone draws": ["g:i:users:+1"], "remix|Next draws 3": ["g:+3"],
+        "remix|Swap hands": ["g:i:trade"], "remix|Play again": ["g:i:refresh"], "remix|Pass hands": ["g:i:cw"],
+      };
+      FACES["stars|The Wall"] = ["y:i:shield"]; FACES["stars|Sprinter"] = ["y:i:speed"]; FACES["stars|Courier"] = ["y:i:gift"];
+      FACES["stars|Captain"] = ["y:i:users"]; FACES["stars|Wizard"] = ["y:i:palette"]; FACES["stars|Rewind"] = ["y:i:ccw"];
+      FACES["robo|Play a colour"] = ["b:i:palette"]; FACES["robo|Everybody draws"] = ["b:i:users:+1"]; FACES["robo|Swap"] = ["b:i:trade"];
+      FACES["robo|Sit out"] = ["b:i:skip"]; FACES["robo|Take"] = ["b:i:discardAll"]; FACES["robo|Switch"] = ["b:i:reverse"];
+      var CARD_TITLES = { spin: "Wheel outcomes", remix: "House Rule effects", robo: "Robot orders", stars: "Heroes" };
+
+      Object.keys(MODES).forEach(function (k) {
+        var m = MODES[k];
+        G[k] = {
+          title: m.title, similar: m.similar, lead: m.lead, cards: m.cards,
+          play: "Uno.html?mode=" + k,
+          sections: [["Basics", BASICS.slice()]].concat(m.sections),
+        };
+      });
+      // Quick Play deals 5
+      G.quick.sections[0][1][1] = "Everyone starts with 5 cards. One card is turned over to start the discard pile.";
+
+      var ORDER = [["Main games", ["uno", "flip", "nomercy", "flex"]],
+        ["More ways to play", ["liar", "allwild", "teams", "quick", "golf", "blast", "spin", "faceoff", "triple", "dare", "remix", "party", "robo", "light", "hot", "stars"]]];
+
+      var key = new URLSearchParams(location.search).get("game") || "uno";
+      if (key === "classic") key = "uno";
+      if (!G[key]) key = "uno";
+      var g = G[key];
+      var $ = function (id) { return document.getElementById(id); };
+      document.title = g.title + " · Rules";
+      $("title").textContent = g.title + ": how to play";
+      $("lead").textContent = g.lead;
+      $("play").href = g.play;
+      $("play").textContent = "Play " + g.title;
+      var sim = $("similar");
+      sim.hidden = false;
+      sim.innerHTML = "<small>Similar to</small><b></b><small>Fan-made, our own rules. Not affiliated with Mattel.</small>";
+      sim.querySelector("b").textContent = g.similar;
+
+      var body = $("body");
+      g.sections.forEach(function (sec) {
+        var el = document.createElement("section");
+        var h = document.createElement("h2");
+        h.textContent = sec[0];
+        var ul = document.createElement("ul");
+        sec[1].forEach(function (t) {
+          var li = document.createElement("li");
+          li.textContent = t;
+          ul.append(li);
+        });
+        el.append(h, ul);
+        body.append(el);
+      });
+      function cardSection(title, list, getFaces) {
+        var el = document.createElement("section");
+        var h = document.createElement("h2");
+        h.textContent = title;
+        var box = document.createElement("div");
+        box.className = "cards";
+        list.forEach(function (c) {
+          var d = document.createElement("div");
+          var faces = getFaces(c);
+          d.className = "crd" + (faces ? "" : " txt");
+          if (faces) {
+            var fw = document.createElement("div");
+            fw.className = "faces";
+            fw.innerHTML = faces.map(face).join("");
+            d.append(fw);
+          }
+          var t = document.createElement("div");
+          var b = document.createElement("b");
+          b.textContent = c.n;
+          t.append(b);
+          if (c.c !== "" && c.c != null) {
+            var i = document.createElement("i");
+            i.textContent = typeof c.c === "number" ? "× " + c.c : c.c;
+            t.append(i);
+          }
+          var p = document.createElement("p");
+          p.textContent = c.d;
+          t.append(p);
+          d.append(t);
+          box.append(d);
+        });
+        el.append(h, box);
+        body.append(el);
+      }
+      if (DECKS[key] && DECKS[key].length) cardSection("The cards", DECKS[key], function (c) { return c.f; });
+      if (g.cards && g.cards.length) {
+        cardSection(CARD_TITLES[key] || "Special cards", g.cards.map(function (c) { return { n: c[0], c: c[1], d: c[2] }; }),
+          function (c) { return FACES[key + "|" + c.n] || null; });
+      }
+
+      var pick = $("pick");
+      ORDER.forEach(function (grp) {
+        var h = document.createElement("h3");
+        h.textContent = grp[0];
+        pick.append(h);
+        grp[1].forEach(function (k) {
+          var a = document.createElement("a");
+          a.href = "rules.html?game=" + k;
+          a.textContent = G[k].title;
+          if (k === key) a.className = "on";
+          pick.append(a);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

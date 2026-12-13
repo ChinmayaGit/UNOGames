@@ -5,7 +5,7 @@
 # site is untouched (shared/kit.js only turns its CrazyGames code on when the SDK is present).
 #
 #   scripts/build-crazygames.sh            # all games
-#   scripts/build-crazygames.sh Uno UnoFlex # just these
+#   scripts/build-crazygames.sh Uno powerplay # just these
 #
 # Test a zip locally: unzip it, serve the folder, open  /index.html?useLocalSdk=true
 set -euo pipefail
@@ -15,7 +15,7 @@ SDK_TAG='<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 
 GAMES=("$@")
 if [[ ${#GAMES[@]} -eq 0 ]]; then
-  GAMES=(Uno UnoNoMercy unoflip UnoFlex)
+  GAMES=(Uno ruthless flipside powerplay)
 fi
 
 mkdir -p "$OUT_DIR"
@@ -33,6 +33,8 @@ for game in "${GAMES[@]}"; do
     rsync -a --exclude '.DS_Store' "$ROOT/$dir" "$stage/$dir"
   done
   rmdir "$stage/assets" 2>/dev/null || true
+  # the in-game Rules links open rules.html
+  cp "$ROOT/rules.html" "$stage/rules.html"
 
   # the game becomes index.html, with the SDK loaded before any game script
   awk -v tag="$SDK_TAG" '{ print } /<head>/ && !done { print "  " tag; done = 1 }' "$src" > "$stage/index.html"
